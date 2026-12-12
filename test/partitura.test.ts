@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { groupWords } from '../shared/cues.ts';
 import type { Cut } from '../shared/types.ts';
-import { buildItems, captionAt, ticksOf, wavePath } from '../web/src/lib/partitura.ts';
+import {
+  buildItems,
+  captionAt,
+  piecesOf,
+  spanFor,
+  SPAN,
+  ticksOf,
+  wavePath,
+} from '../web/src/lib/partitura.ts';
 import { sampleWords } from './support/harness.ts';
 
 const cues = groupWords(sampleWords(200));
@@ -86,5 +94,28 @@ describe('legenda do quadro 9:16', () => {
 
   it('fora de qualquer fala não mostra nada', () => {
     expect(captionAt(cues, 0.5)).toEqual({ words: [], active: -1 });
+  });
+});
+
+describe('escala da partitura', () => {
+  const speech = (perSecond: number) => {
+    const words = Array.from({ length: perSecond * 10 }, (_, i) => ({
+      text: 'palavra',
+      start: i / perSecond,
+      end: (i + 1) / perSecond,
+    }));
+    return { id: 'a', start: 0, end: 10, text: words.map((w) => w.text).join(' '), words };
+  };
+
+  it('usa a escala cheia quando a fala é espaçada ou ainda não há largura', () => {
+    expect(spanFor([speech(1)], 2000)).toBe(SPAN);
+    expect(spanFor([speech(3)], 0)).toBe(SPAN);
+  });
+
+  it('encurta a fiada para a fala densa caber, até o mínimo de 4 s', () => {
+    expect(spanFor([speech(2)], 690)).toBe(5);
+    expect(spanFor([speech(8)], 690)).toBe(4);
+    const cut = { id: 'c', code: 'C01', title: 't', start: 0, end: 10, status: 'sugerido' as const, crop: 0 };
+    expect(piecesOf(speech(2), 0, cut, 5)).toHaveLength(2);
   });
 });

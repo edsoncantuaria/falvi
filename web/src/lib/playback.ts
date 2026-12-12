@@ -14,7 +14,11 @@ const SEEK_TOLERANCE = 0.25;
  * Reprodução do corte: o vídeo (proxy) quando existe, ou um relógio quando só há miniaturas.
  * `bench.time` é a única fonte de verdade; o vídeo segue o relógio quando está parado e o relógio segue o vídeo quando toca.
  */
-export function usePlayback({ video, canvas, cut }: Targets): { toggle: () => void; paint: () => void } {
+export function usePlayback({ video, canvas, cut }: Targets): {
+  toggle: () => void;
+  paint: () => void;
+  sync: () => void;
+} {
   let frame = 0;
   let last = 0;
 
@@ -36,6 +40,13 @@ export function usePlayback({ video, canvas, cut }: Targets): { toggle: () => vo
       c.width,
       c.height,
     );
+  }
+
+  /** Vídeo recém-carregado começa no zero; leva-o ao instante da bancada antes de desenhar. */
+  function sync(): void {
+    const v = video.value;
+    if (v && Math.abs(v.currentTime - bench.time) > SEEK_TOLERANCE / 10) v.currentTime = bench.time;
+    else paint();
   }
 
   function step(now: number): void {
@@ -94,5 +105,5 @@ export function usePlayback({ video, canvas, cut }: Targets): { toggle: () => vo
     bench.playing = false;
   });
 
-  return { toggle, paint };
+  return { toggle, paint, sync };
 }

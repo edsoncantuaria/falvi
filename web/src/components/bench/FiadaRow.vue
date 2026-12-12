@@ -70,7 +70,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import type { Cut, Word } from '@shared/types.ts';
-import { SPAN, ticksOf, wavePath, type PieceItem } from '../../lib/partitura.ts';
+import { ticksOf, wavePath, type PieceItem } from '../../lib/partitura.ts';
 import { mediaUrl } from '../../api/http.ts';
 import { tc } from '../../lib/format.ts';
 import { useElementWidth } from '../../lib/element-width.ts';
@@ -79,6 +79,7 @@ import TrimBracket from './TrimBracket.vue';
 const props = defineProps<{
   item: PieceItem;
   cut: Cut;
+  span: number;
   peaks: number[];
   projectId: string;
   picked: number | null;
@@ -89,7 +90,7 @@ const emit = defineEmits<{ pick: [word: Word]; edit: [cueId: string]; seek: [tim
 const body = ref<HTMLElement | null>(null);
 const bodyWidth = useElementWidth(body);
 const length = computed(() => props.item.end - props.item.start);
-const width = computed(() => ((length.value / SPAN) * 100).toFixed(2));
+const width = computed(() => ((length.value / props.span) * 100).toFixed(2));
 const wave = computed(() => wavePath(props.peaks, props.item.start, props.item.end));
 const ticks = computed(() => ticksOf(props.item.start, props.item.end));
 const thumbUrl = computed(() =>

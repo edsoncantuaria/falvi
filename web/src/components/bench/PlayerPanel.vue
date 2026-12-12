@@ -19,7 +19,7 @@
           :poster="thumb"
           preload="auto"
           playsinline
-          @loadeddata="paint"
+          @loadeddata="sync"
           @seeked="paint"
         ></video>
         <img
@@ -152,7 +152,7 @@ const caption = computed(() => captionAt(project.value.cues, bench.time));
 const progress = computed(() =>
   Math.max(0, Math.min(1, (bench.time - props.cut.start) / (props.cut.end - props.cut.start))),
 );
-const { toggle, paint } = usePlayback({ video, canvas, cut: toRef(props, 'cut') });
+const { toggle, paint, sync } = usePlayback({ video, canvas, cut: toRef(props, 'cut') });
 
 const isAt = (crop: number): boolean => Math.abs(props.cut.crop - crop) < 0.01;
 

@@ -371,3 +371,16 @@
     grid-column: 2;
   }
 }
+
+/* tela estreita: só zero, hoje e o fim, com "hoje" escrito antes da marca para não encostar no fim */
+@media (max-width: 600px) {
+  .ruler-ticks span:not(:first-child, .tick-now, .tick-end) {
+    display: none;
+  }
+  .ruler-ticks .tick-now {
+    transform: translateX(-100%);
+    border-left: 0;
+    border-right: 2px solid var(--ink);
+    padding-inline: 6px 4px;
+  }
+}

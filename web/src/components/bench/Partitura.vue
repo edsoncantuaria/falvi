@@ -1,5 +1,5 @@
 <template>
-  <section class="panel partitura" aria-labelledby="script-title">
+  <section ref="root" class="panel partitura" aria-labelledby="script-title">
     <header class="script-head">
       <div class="cut-tabs" role="group" aria-label="Cortes">
         <button
@@ -47,8 +47,10 @@
           >{{ tc(cut.start) }} → {{ tc(cut.end) }} · {{ dur(cut.end - cut.start) }}</span
         >
         <InfoPopover label="Como ler a partitura" left>
-          Cada fiada é um trecho de fala com o quadro, a onda e as palavras na mesma escala de tempo (14 s
-          cabem na largura). Os colchetes laranja marcam a entrada e a saída do corte: arraste as alças, use
+          Cada fiada é um trecho de fala com o quadro, a onda e as palavras na mesma escala de tempo ({{
+            span
+          }}
+          s cabem na largura). Os colchetes laranja marcam a entrada e a saída do corte: arraste as alças, use
           as setas do teclado ou toque numa palavra e escolha Entrar aqui ou Sair aqui. As quebras tracejadas
           são silêncios: toque numa para encaixar o corte nela.
         </InfoPopover>
@@ -68,6 +70,7 @@
           v-if="item.kind === 'piece'"
           :item="item"
           :cut="cut"
+          :span="span"
           :peaks="bench.peaks"
           :project-id="project.id"
           :picked="picked?.start ?? null"
@@ -76,7 +79,7 @@
           @edit="editing = $event"
           @seek="bench.time = $event"
         />
-        <PauseRow v-else-if="item.kind === 'pause'" :item="item" @fit="fitPause" />
+        <PauseRow v-else-if="item.kind === 'pause'" :item="item" :span="span" @fit="fitPause" />
         <CueEditor
           v-else-if="item.kind === 'editor'"
           :item="item"
@@ -109,12 +112,13 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue';
 import type { Cut, Word } from '@shared/types.ts';
-import { buildItems, type PieceItem } from '../../lib/partitura.ts';
+import { buildItems, spanFor, type PieceItem } from '../../lib/partitura.ts';
 import { cutChip } from '../../lib/status.ts';
 import { dur, ms as pauseMs, tc } from '../../lib/format.ts';
 import { bench, selectCut } from '../../state/bench.ts';
 import { trim } from '../../state/cut-actions.ts';
 import { showToast } from '../../state/toast.ts';
+import { useElementWidth } from '../../lib/element-width.ts';
 import InfoPopover from '../ui/InfoPopover.vue';
 import StateCard from '../ui/StateCard.vue';
 import CueEditor from './CueEditor.vue';
@@ -131,6 +135,12 @@ const editing = ref<string | null>(null);
 const picked = ref<Word | null>(null);
 const list = ref<HTMLElement | null>(null);
 
+const root = ref<HTMLElement | null>(null);
+const rootWidth = useElementWidth(root);
+/** Coluna do timecode, vão e margens que não entram na faixa das palavras. */
+const SIDE_PX = 160;
+const span = computed(() => spanFor(project.value.cues, rootWidth.value - SIDE_PX));
+
 const items = computed(() =>
   buildItems({
     cues: project.value.cues,
@@ -138,6 +148,7 @@ const items = computed(() =>
     cut: props.cut,
     query: query.value,
     editing: editing.value,
+    span: span.value,
   }),
 );
 

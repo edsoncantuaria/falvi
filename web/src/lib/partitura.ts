@@ -1,8 +1,12 @@
 import { PEAKS_PER_SECOND } from '@shared/limits.ts';
 import type { Cue, Cut, Silence, Word } from '@shared/types.ts';
 
-/** Segundos que cabem na largura inteira de uma fiada. */
+/** Segundos que cabem na largura inteira de uma fiada quando a fala é espaçada. */
 export const SPAN = 14;
+const MIN_SPAN = 4;
+/** Largura média de um caractere e folga por palavra, em pixels, no corpo da partitura. */
+const CHAR_PX = 8;
+const WORD_GAP_PX = 8;
 /** Acima disso a partitura mostra um salto em vez de linhas vazias. */
 export const GAP_SECONDS = 30;
 /** Quanto da fala antes e depois do corte aparece na partitura. */
@@ -48,9 +52,23 @@ export type Item = PieceItem | PauseItem | EditorItem | GapItem;
 const overlaps = (start: number, end: number, cut: Pick<Cut, 'start' | 'end'>): boolean =>
   end > cut.start && start < cut.end;
 
-/** Uma fala longa vira várias fiadas de até SPAN segundos, cada uma com as palavras que começam nela. */
-export function piecesOf(cue: Cue, index: number, cut: Cut): PieceItem[] {
-  const count = Math.max(1, Math.ceil((cue.end - cue.start) / SPAN));
+/**
+ * Escala da partitura: quantos segundos cabem na largura sem esmagar as palavras. Segue a fala mais densa
+ * (percentil 90), para todas as fiadas do projeto usarem a mesma régua.
+ */
+export function spanFor(cues: Cue[], rowWidth: number): number {
+  const needed = cues
+    .filter((c) => c.end > c.start)
+    .map((c) => c.words.reduce((px, w) => px + w.text.length * CHAR_PX + WORD_GAP_PX, 0) / (c.end - c.start))
+    .sort((a, b) => a - b);
+  const density = needed[Math.floor(needed.length * 0.9)] ?? needed.at(-1) ?? 0;
+  if (!density || rowWidth <= 0) return SPAN;
+  return Math.max(MIN_SPAN, Math.min(SPAN, Math.floor(rowWidth / density)));
+}
+
+/** Uma fala longa vira várias fiadas de até `span` segundos, cada uma com as palavras que começam nela. */
+export function piecesOf(cue: Cue, index: number, cut: Cut, span = SPAN): PieceItem[] {
+  const count = Math.max(1, Math.ceil((cue.end - cue.start) / span));
   const length = (cue.end - cue.start) / count;
   return Array.from({ length: count }, (_, part) => {
     const start = cue.start + part * length;
@@ -81,10 +99,11 @@ export interface BuildOptions {
   cut: Cut;
   query: string;
   editing: string | null;
+  span?: number;
 }
 
 /** Itens da partitura: falas em fiadas, silêncios como quebras e saltos onde não há fala. */
-export function buildItems({ cues, silences, cut, query, editing }: BuildOptions): Item[] {
+export function buildItems({ cues, silences, cut, query, editing, span }: BuildOptions): Item[] {
   const q = query.trim().toLowerCase();
   const matching = q
     ? cues.filter((c) => c.text.toLowerCase().includes(q)).slice(0, SEARCH_LIMIT)
@@ -92,7 +111,7 @@ export function buildItems({ cues, silences, cut, query, editing }: BuildOptions
   const items: Item[] = matching.flatMap((cue): Item[] =>
     editing === cue.id
       ? [{ kind: 'editor', key: `${cue.id}:edit`, cue, start: cue.start, end: cue.end }]
-      : piecesOf(cue, cues.indexOf(cue), cut),
+      : piecesOf(cue, cues.indexOf(cue), cut, span),
   );
   if (!q) {
     for (const s of silences) {

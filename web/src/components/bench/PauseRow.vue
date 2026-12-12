@@ -15,10 +15,10 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
-import { SPAN, type PauseItem } from '../../lib/partitura.ts';
+import type { PauseItem } from '../../lib/partitura.ts';
 import { ms, tc } from '../../lib/format.ts';
 
-const props = defineProps<{ item: PauseItem }>();
+const props = defineProps<{ item: PauseItem; span: number }>();
 const emit = defineEmits<{ fit: [at: number] }>();
-const width = computed(() => Math.min(100, (props.item.silence.ms / 1000 / SPAN) * 100).toFixed(2));
+const width = computed(() => Math.min(100, (props.item.silence.ms / 1000 / props.span) * 100).toFixed(2));
 </script>
