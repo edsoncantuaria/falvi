@@ -3,7 +3,8 @@ import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { z } from 'zod';
 import { rateLimit } from '../auth/rate-limit.ts';
 import { hashPassword, verifyPassword } from '../auth/crypto.ts';
-import { SESSION_COOKIE, requireAuth, requireCan } from '../auth/middleware.ts';
+import { SESSION_COOKIE, currentPrincipal, requireAuth, requireCan } from '../auth/middleware.ts';
+import type { Principal } from '../auth/policy.ts';
 import * as accounts from '../db/accounts.ts';
 import type { Deps } from '../deps.ts';
 import { HttpError, appUrl, readBody, type Env } from '../http.ts';
@@ -100,16 +101,21 @@ export function authRoutes(deps: Deps): Hono<Env> {
     return c.json({ ok: true });
   });
 
-  app.get('/me', requireAuth(deps), (c) => {
-    const p = c.get('principal');
-    return c.json({
-      id: p.userId,
-      name: p.name,
-      email: p.email,
-      role: p.role,
-      space: p.space,
-      workspace: p.workspaceName,
-    });
+  const describe = (p: Principal): Record<string, string> => ({
+    id: p.userId,
+    name: p.name,
+    email: p.email,
+    role: p.role,
+    space: p.space,
+    workspace: p.workspaceName,
+  });
+
+  app.get('/me', requireAuth(deps), (c) => c.json(describe(c.get('principal'))));
+
+  /** Para o front decidir a tela inicial: visitante recebe 200 com me nulo, sem erro no console. */
+  app.get('/session', (c) => {
+    const principal = currentPrincipal(deps, c);
+    return c.json({ me: principal ? describe(principal) : null });
   });
 
   app.delete('/account', requireAuth(deps), requireCan('team'), (c) => {

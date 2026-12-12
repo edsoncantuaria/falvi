@@ -1,16 +1,11 @@
 import { reactive } from 'vue';
 import type { Me } from '@shared/types.ts';
-import { api, ApiError } from '../api/http.ts';
+import { api } from '../api/http.ts';
 
 export const session = reactive<{ me: Me | null; loaded: boolean }>({ me: null, loaded: false });
 
 export async function loadMe(): Promise<void> {
-  try {
-    session.me = await api<Me>('GET', '/auth/me');
-  } catch (error) {
-    if (!(error instanceof ApiError) || error.status !== 401) throw error;
-    session.me = null;
-  }
+  session.me = (await api<{ me: Me | null }>('GET', '/auth/session')).me;
   session.loaded = true;
 }
 

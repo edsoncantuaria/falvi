@@ -1,16 +1,22 @@
+import type { Context } from 'hono';
 import { getCookie } from 'hono/cookie';
 import { createMiddleware } from 'hono/factory';
 import type { Deps } from '../deps.ts';
 import { principalForSession } from '../db/accounts.ts';
 import { HttpError, type Env } from '../http.ts';
-import { can, type Action } from './policy.ts';
+import { can, type Action, type Principal } from './policy.ts';
 
 export const SESSION_COOKIE = 'decupa_session';
 
+/** Quem está logado neste pedido, ou null para visitante. */
+export function currentPrincipal(deps: Deps, c: Context): Principal | null {
+  const token = getCookie(c, SESSION_COOKIE);
+  return token ? principalForSession(deps.db, token, deps.now()) : null;
+}
+
 export function requireAuth(deps: Deps) {
   return createMiddleware<Env>(async (c, next) => {
-    const token = getCookie(c, SESSION_COOKIE);
-    const principal = token ? principalForSession(deps.db, token, deps.now()) : null;
+    const principal = currentPrincipal(deps, c);
     if (!principal) throw new HttpError(401, 'DEC-401', 'Entre na sua conta para continuar.');
     c.set('principal', principal);
     await next();

@@ -194,6 +194,16 @@ describe('equipe e papéis', () => {
     expect((await owner.json('DELETE', `/api/team/${self?.id}`)).status).toBe(404);
   });
 
+  it('a sessão do visitante volta 200 com me nulo, e a do logado traz o perfil', async () => {
+    h = makeHarness();
+    const client = new TestClient(h);
+    const guest = await client.json<{ me: unknown }>('GET', '/api/auth/session');
+    expect(guest).toEqual({ status: 200, body: { me: null } });
+    await client.register();
+    const logged = await client.json<{ me: { role: string } }>('GET', '/api/auth/session');
+    expect(logged.body.me.role).toBe('Dona');
+  });
+
   it('apagar a conta remove tudo e encerra a sessão', async () => {
     h = makeHarness();
     const owner = new TestClient(h);
