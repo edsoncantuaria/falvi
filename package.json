@@ -23,7 +23,8 @@
     "check": "npm run typecheck && npm run lint",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "screenshots": "tsx scripts/screenshots.ts"
+    "screenshots": "npm run build && tsx scripts/screenshots.ts",
+    "docs:assets": "npm run build && tsx scripts/docs-assets.ts"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",
