@@ -199,7 +199,7 @@
   background: var(--sheet);
   border: 1.5px solid var(--ink-2);
   border-radius: var(--radius-surface);
-  box-shadow: 0 8px 24px rgba(17, 24, 21, 0.14);
+  box-shadow: 0 8px 24px rgba(13, 17, 20, 0.14);
 }
 .sel.is-open .sel-list {
   display: block;

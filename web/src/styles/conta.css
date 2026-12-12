@@ -15,7 +15,7 @@
   text-decoration: none;
 }
 .subnav a:hover {
-  background: rgba(18, 32, 27, 0.06);
+  background: rgba(255, 255, 255, 0.08);
   border-radius: var(--radius-btn);
 }
 .minutos {
@@ -97,7 +97,7 @@
   background: var(--cut-tint);
   border: 2px solid var(--cut);
   border-left: 0;
-  background-image: repeating-linear-gradient(135deg, rgba(176, 66, 8, 0.28) 0 2px, transparent 2px 9px);
+  background-image: repeating-linear-gradient(135deg, rgba(232, 106, 23, 0.28) 0 2px, transparent 2px 9px);
   transform-origin: left;
   display: flex;
   align-items: center;

@@ -78,11 +78,17 @@
 .btn-primary {
   background: var(--cut);
   border-color: var(--cut-press);
-  color: var(--sheet);
+  color: var(--on-cut);
+}
+
+.btn-primary:disabled {
+  background: transparent;
+  border-color: var(--grid);
+  color: var(--ink-2);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #9b3906;
+  background: #f27a2c;
   border-color: var(--cut-press);
 }
 
@@ -102,7 +108,7 @@
 }
 
 .btn-ghost:hover:not(:disabled) {
-  background: rgba(18, 32, 27, 0.06);
+  background: rgba(255, 255, 255, 0.08);
   border-color: var(--grid);
 }
 
@@ -110,11 +116,11 @@
 .btn-danger {
   background: var(--err);
   border-color: var(--err-press);
-  color: var(--sheet);
+  color: var(--on-cut);
 }
 
 .btn-danger:hover:not(:disabled) {
-  background: #9b1c13;
+  background: #ee5f9f;
 }
 
 .btn-sm {
@@ -181,13 +187,13 @@
 .cut-chip--active {
   border-left-color: var(--cut);
   background: var(--cut-tint);
-  color: var(--cut);
+  color: var(--cut-text);
 }
 
 .cut-chip--err {
   border-left-color: var(--err);
   background: var(--err-tint);
-  color: var(--err);
+  color: var(--err-text);
 }
 
 .cut-chip--demo {
@@ -247,7 +253,7 @@
 .textarea:focus {
   outline: none;
   border-color: var(--cut);
-  box-shadow: 0 0 0 2px rgba(176, 66, 8, 0.22);
+  box-shadow: 0 0 0 2px rgba(232, 106, 23, 0.4);
 }
 
 .input[aria-invalid='true'],
@@ -260,7 +266,7 @@
 .field-error {
   font-size: var(--text-sm);
   font-weight: 500;
-  color: var(--err);
+  color: var(--err-text);
   display: none;
 }
 
@@ -316,7 +322,7 @@
 
 .info-btn:hover {
   color: var(--ink);
-  background: rgba(18, 32, 27, 0.06);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .info-btn-glyph {
@@ -345,7 +351,7 @@
   color: var(--ink);
   font-size: var(--text-sm);
   line-height: 1.45;
-  box-shadow: 0 8px 24px rgba(17, 24, 21, 0.14);
+  box-shadow: 0 8px 24px rgba(13, 17, 20, 0.14);
   display: none;
 }
 
@@ -374,7 +380,7 @@
   background: var(--sheet);
   border: 1.5px solid var(--ink-2);
   border-radius: var(--radius-surface);
-  box-shadow: 0 10px 26px rgba(17, 24, 21, 0.16);
+  box-shadow: 0 10px 26px rgba(13, 17, 20, 0.16);
   display: none;
   flex-direction: column;
   gap: 2px;
@@ -406,7 +412,7 @@
 }
 
 .menu-item--danger {
-  color: var(--err);
+  color: var(--err-text);
   font-weight: 600;
 }
 
@@ -425,7 +431,7 @@
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: rgba(17, 24, 21, 0.62);
+  background: rgba(13, 17, 20, 0.62);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -508,7 +514,7 @@
   max-width: min(400px, calc(100vw - 32px));
   padding: 12px 16px;
   background: var(--monitor);
-  color: var(--sheet);
+  color: var(--ink);
   border-left: 4px solid var(--ok);
   border-radius: var(--radius-surface);
   font-size: var(--text-sm);
@@ -516,7 +522,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  box-shadow: 0 10px 24px rgba(17, 24, 21, 0.24);
+  box-shadow: 0 10px 24px rgba(13, 17, 20, 0.24);
   transform: translateY(8px);
   opacity: 0;
   transition:
@@ -530,11 +536,11 @@
 }
 
 .toast--warn {
-  border-left-color: #e09a1f;
+  border-left-color: #f2c94c;
 }
 
 .toast--err {
-  border-left-color: #e5534b;
+  border-left-color: #e5488c;
 }
 
 /* Estados desenhados como conjunto (§2A.10) */

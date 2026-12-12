@@ -114,7 +114,7 @@
   bottom: 0;
   width: 31.64%;
   border: 1.5px solid var(--cut);
-  background: rgba(176, 66, 8, 0.12);
+  background: rgba(232, 106, 23, 0.12);
 }
 .fiada-edit {
   align-self: flex-start;
@@ -178,7 +178,7 @@
   stroke-width: 2.4;
 }
 .fiada:not(.is-active) .fiada-wave path {
-  stroke: #7c9488;
+  stroke: #8fb3cc;
 }
 .fiada-head {
   position: absolute;
@@ -261,7 +261,7 @@
   top: -1px;
   bottom: -1px;
   border-block: 3px solid var(--cut);
-  background: rgba(176, 66, 8, 0.07);
+  background: rgba(232, 106, 23, 0.07);
   pointer-events: none;
   z-index: 2;
 }
@@ -323,14 +323,14 @@
   padding: 0 8px;
   border-radius: var(--radius-chip);
   background: var(--cut);
-  color: var(--sheet);
+  color: var(--on-cut);
   font-size: 12px;
   font-weight: 700;
   line-height: 22px;
   white-space: nowrap;
 }
 .fiada.is-active .fiada-side .fiada-tc {
-  color: var(--cut);
+  color: var(--cut-text);
 }
 
 .cue-editor {
@@ -379,8 +379,8 @@
   min-width: 6px;
   background: repeating-linear-gradient(
     135deg,
-    rgba(176, 66, 8, 0.55) 0 2px,
-    rgba(248, 251, 250, 0.8) 2px 5px
+    rgba(232, 106, 23, 0.55) 0 2px,
+    rgba(18, 63, 94, 0.8) 2px 5px
   );
 }
 .quebra-btn::after {
@@ -396,7 +396,7 @@
   order: 3;
 }
 .quebra-btn:hover {
-  color: var(--cut);
+  color: var(--cut-text);
 }
 .gap-row {
   align-items: center;

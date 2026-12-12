@@ -2,7 +2,7 @@ import { assTime, srtTime, tc, vttTime } from '../../shared/time.ts';
 import type { CaptionStyle, Cue, Cut, Word } from '../../shared/types.ts';
 
 const WORDS_PER_LINE = 5;
-const ACTIVE_COLOR = '&H0842B0&'; // #B04208 em BGR, a cor de ação do produto
+const ACTIVE_COLOR = '&H176AE8&'; // #E86A17 em BGR, a cor de ação do produto
 
 export interface CaptionLine {
   start: number;

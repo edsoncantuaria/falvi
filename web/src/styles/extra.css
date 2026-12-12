@@ -41,6 +41,9 @@ video.stage-scene {
   flex-direction: column;
   gap: 16px;
 }
+.review-page h1 {
+  line-height: 1.15;
+}
 .review-cut {
   display: grid;
   grid-template-columns: 160px minmax(0, 1fr);

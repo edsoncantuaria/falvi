@@ -37,7 +37,7 @@ describe('legendas do corte', () => {
   it('no estilo palavra, cada palavra falada ganha o evento com a cor de ação', () => {
     const ass = toAss(lines, 'palavra');
     expect(ass.match(/Dialogue:/g)).toHaveLength(7);
-    expect(ass).toContain('\\c&H0842B0&');
+    expect(ass).toContain('\\c&H176AE8&');
   });
 
   it('nos outros estilos há um evento por linha', () => {
