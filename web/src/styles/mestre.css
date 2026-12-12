@@ -103,7 +103,7 @@
   line-height: 14px;
   white-space: nowrap;
 }
-.mestre-scale span:last-child {
+.mestre-scale span.is-end {
   padding-left: 0;
   padding-right: 4px;
   border-left: 0;
@@ -222,7 +222,7 @@ body[data-view='bancada'] .mestre-rule::after {
     height: var(--mobile-bar-h);
     min-height: 0;
     padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
-    grid-template-columns: 66px minmax(0, 1fr) 98px;
+    grid-template-columns: 68px minmax(0, 1fr) 108px;
     border-top: 1px solid var(--ink-2);
     background: var(--sheet);
   }
@@ -254,10 +254,11 @@ body[data-view='bancada'] .mestre-rule::after {
   }
   .mestre-head {
     left: 10px;
-    bottom: 0;
+    bottom: 18px;
+    height: 24px;
   }
   .mestre-scale span {
-    font-size: 10px;
+    font-size: 11px;
   }
   .mestre-scale span.is-minor {
     visibility: hidden;

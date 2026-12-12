@@ -21,7 +21,7 @@
           <span
             v-for="t in ticks"
             :key="t"
-            :class="{ 'is-minor': t % (step * 2) }"
+            :class="{ 'is-minor': ticks.length > 3 && t % (step * 2), 'is-end': pct(t) > 88 }"
             :style="{ left: `${pct(t)}%` }"
             >{{ t ? `${t / 60} min` : '0' }}</span
           >
