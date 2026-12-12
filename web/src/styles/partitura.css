@@ -78,6 +78,10 @@
   padding-block: 8px;
   align-items: start;
 }
+/* a alça de saída avança 23 px além da faixa: a margem direita a acomoda sem rolagem lateral */
+.partitura .fiada {
+  padding-right: 26px;
+}
 .fiada-side {
   display: flex;
   flex-direction: column;
@@ -223,6 +227,14 @@
 }
 .fiada:not(.is-active) .word {
   color: var(--ink-2);
+}
+/* na bancada as palavras correm como texto; o tempo fica na onda, na régua e na agulha */
+.partitura .fiada-words {
+  flex-wrap: wrap;
+}
+.partitura .word {
+  flex: 0 0 auto;
+  padding-inline: 4px;
 }
 .word:hover {
   background: var(--mat);
@@ -445,15 +457,29 @@
   }
 }
 @media (max-width: 767px) {
+  /* o conteúdo rola acima da barra de ações e da régua-mestre: nada passa por baixo delas */
+  #view-bancada {
+    flex: 1;
+    min-height: 0;
+    padding: 0;
+    gap: 0;
+  }
   .bench {
-    gap: 10px;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    align-content: start;
+    grid-auto-rows: max-content;
+    gap: 8px;
+    padding: 8px 12px;
   }
   .partitura {
     max-height: none;
     overflow: visible;
   }
   .script-head {
-    padding: 6px 10px;
+    gap: 4px 12px;
+    padding: 4px 10px 6px;
   }
   .script-head .cut-tabs {
     display: grid;
@@ -462,11 +488,16 @@
     flex-basis: 100%;
     overflow-x: auto;
   }
-  .script-actions {
+  .script-actions,
+  .script-title .cut-tc {
     display: none;
   }
   .script-title {
     order: -1;
+    flex-wrap: nowrap;
+  }
+  .script-title .info-btn {
+    margin-left: auto;
   }
   .fiadas {
     flex: none;
@@ -478,8 +509,11 @@
   .quebra,
   .gap-row {
     grid-template-columns: minmax(0, 1fr);
-    padding: 0 24px 0 24px;
+    padding: 0 24px;
     row-gap: 2px;
+  }
+  .partitura .fiada {
+    padding: 0 24px;
   }
   .fiada-side {
     flex-direction: row;
@@ -510,7 +544,8 @@
     padding: 3px 3px;
     min-height: 44px;
   }
-  .fiada-cut {
+  .fiada-cut,
+  .fiada-head {
     bottom: auto;
     height: 54px;
   }
@@ -525,21 +560,15 @@
   }
   .word-bar.is-ready {
     display: flex;
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: calc(var(--mobile-bar-h) + var(--dock-h));
-    z-index: 75;
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
     border-top: 2px solid var(--cut);
   }
-  /* dock fixa na zona do polegar, acima da régua-mestre */
+  /* barra de decisão na zona do polegar, em fluxo entre a partitura e a régua-mestre */
   .dock {
     display: flex;
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: var(--mobile-bar-h);
-    z-index: 74;
+    flex: none;
     height: var(--dock-h);
     align-items: center;
     gap: 8px;
@@ -559,17 +588,13 @@
     left: 0;
     right: auto;
   }
-  #view-bancada {
-    padding-bottom: calc(var(--dock-h) + 24px);
-  }
-  .has-pick #view-bancada {
-    padding-bottom: calc(var(--dock-h) + 96px);
-  }
 }
 
 /* coluna do 9:16 (fica à vista enquanto a partitura rola): o quadro vertical é a peça maior e os controles ficam ao lado dele */
-.player-row {
-  grid-template-columns: 196px minmax(0, 1fr);
+@media (min-width: 768px) {
+  .player-row {
+    grid-template-columns: 196px minmax(0, 1fr);
+  }
 }
 .screen--out .clip-out {
   width: 100%;

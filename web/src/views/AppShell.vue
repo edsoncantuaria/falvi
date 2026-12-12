@@ -57,6 +57,7 @@ watch(
   (path) => {
     document.body.dataset.view = path.split('/').pop() ?? '';
     window.scrollTo({ top: 0 });
+    document.getElementById('app-main')?.scrollTo({ top: 0 });
   },
   { immediate: true },
 );

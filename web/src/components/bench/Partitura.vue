@@ -112,7 +112,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue';
 import type { Cut, Word } from '@shared/types.ts';
-import { buildItems, spanFor, type PieceItem } from '../../lib/partitura.ts';
+import { buildItems, rulerSpan, type PieceItem } from '../../lib/partitura.ts';
 import { cutChip } from '../../lib/status.ts';
 import { dur, ms as pauseMs, tc } from '../../lib/format.ts';
 import { bench, selectCut } from '../../state/bench.ts';
@@ -139,7 +139,16 @@ const root = ref<HTMLElement | null>(null);
 const rootWidth = useElementWidth(root);
 /** Coluna do timecode, vão e margens que não entram na faixa das palavras. */
 const SIDE_PX = 160;
-const span = computed(() => spanFor(project.value.cues, rootWidth.value - SIDE_PX));
+/** No celular as palavras quebram linha: a fiada comporta até duas linhas antes de se dividir. */
+const WRAPS_BELOW_PX = 600;
+const WRAP_SIDE_PX = 50;
+const WRAP_LINES = 2;
+const span = computed(() => {
+  const width = rootWidth.value;
+  const wraps = width > 0 && width < WRAPS_BELOW_PX;
+  const room = wraps ? (width - WRAP_SIDE_PX) * WRAP_LINES : width - SIDE_PX;
+  return rulerSpan(project.value.cues, room);
+});
 
 const items = computed(() =>
   buildItems({

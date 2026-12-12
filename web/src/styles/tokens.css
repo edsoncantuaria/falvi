@@ -105,7 +105,7 @@
   /* Layout */
   --rail-w: 64px;
   --ctx-h: 52px;
-  --mobile-bar-h: 64px;
+  --mobile-bar-h: calc(80px + env(safe-area-inset-bottom, 0px));
   --dock-h: 64px;
   --container-max: 1280px;
 }

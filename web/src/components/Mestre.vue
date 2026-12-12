@@ -63,7 +63,7 @@ const live = liveCuts;
 
 /** Marcas da régua a cada 5, 10 ou 20 min conforme o tamanho do vídeo, sempre cabendo em 4 a 5 marcas. */
 const step = computed(
-  () => [300, 600, 1200, 1800].find((s) => (project.value?.durationS ?? 0) / s <= 5) ?? 3600,
+  () => [60, 120, 300, 600, 1200, 1800].find((s) => (project.value?.durationS ?? 0) / s <= 5) ?? 3600,
 );
 const ticks = computed(() => {
   const total = project.value?.durationS ?? 0;

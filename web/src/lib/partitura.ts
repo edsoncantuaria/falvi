@@ -66,6 +66,13 @@ export function spanFor(cues: Cue[], rowWidth: number): number {
   return Math.max(MIN_SPAN, Math.min(SPAN, Math.floor(rowWidth / density)));
 }
 
+/** Régua das fiadas: a fala mais longa do projeto ocupa a largura toda, sem passar da escala que cabe. */
+export function rulerSpan(cues: Cue[], rowWidth: number): number {
+  const longest = cues.reduce((max, c) => Math.max(max, c.end - c.start), 0);
+  const fits = spanFor(cues, rowWidth);
+  return longest ? Math.max(MIN_SPAN, Math.min(fits, longest)) : fits;
+}
+
 /** Uma fala longa vira várias fiadas de até `span` segundos, cada uma com as palavras que começam nela. */
 export function piecesOf(cue: Cue, index: number, cut: Cut, span = SPAN): PieceItem[] {
   const count = Math.max(1, Math.ceil((cue.end - cue.start) / span));

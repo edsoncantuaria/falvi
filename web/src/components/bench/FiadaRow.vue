@@ -40,7 +40,6 @@
             type="button"
             class="word"
             :class="wordClass(w)"
-            :style="{ flexGrow: (w.end - w.start).toFixed(3) }"
             :title="tc(w.start)"
             @click="emit('pick', w)"
           >

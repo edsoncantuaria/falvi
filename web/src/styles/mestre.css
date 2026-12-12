@@ -221,6 +221,7 @@ body[data-view='bancada'] .mestre-rule::after {
     margin: 0;
     height: var(--mobile-bar-h);
     min-height: 0;
+    padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
     grid-template-columns: 66px minmax(0, 1fr) 98px;
     border-top: 1px solid var(--ink-2);
     background: var(--sheet);
@@ -253,6 +254,7 @@ body[data-view='bancada'] .mestre-rule::after {
   }
   .mestre-head {
     left: 10px;
+    bottom: 0;
   }
   .mestre-scale span {
     font-size: 10px;

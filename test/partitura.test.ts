@@ -6,6 +6,7 @@ import {
   captionAt,
   piecesOf,
   spanFor,
+  rulerSpan,
   SPAN,
   ticksOf,
   wavePath,
@@ -117,5 +118,11 @@ describe('escala da partitura', () => {
     expect(spanFor([speech(8)], 690)).toBe(4);
     const cut = { id: 'c', code: 'C01', title: 't', start: 0, end: 10, status: 'sugerido' as const, crop: 0 };
     expect(piecesOf(speech(2), 0, cut, 5)).toHaveLength(2);
+  });
+
+  it('a fala mais longa ocupa a fiada inteira, sem passar da escala que cabe', () => {
+    expect(rulerSpan([speech(1)], 2000)).toBe(10);
+    expect(rulerSpan([speech(2)], 690)).toBe(5);
+    expect(rulerSpan([], 690)).toBe(SPAN);
   });
 });

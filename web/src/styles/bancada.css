@@ -291,7 +291,7 @@
     font-size: 11px;
   }
 }
-@media (max-width: 1023px) {
+@media (min-width: 768px) and (max-width: 1023px) {
   .player-row {
     grid-template-columns: 180px minmax(0, 1fr);
   }

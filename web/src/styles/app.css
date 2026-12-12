@@ -110,8 +110,26 @@ a.menu-item {
   .esteira-project strong {
     font-size: 13px;
   }
-  body {
+  /* casca de altura fixa: o miolo rola entre o cabeçalho e a régua-mestre, nunca por baixo dela */
+  body[data-view] {
+    height: 100dvh;
+    overflow: hidden;
+  }
+  body[data-view] #app {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
     padding-bottom: var(--mobile-bar-h);
+  }
+  body[data-view] #app-main {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+  }
+  body[data-view='bancada'] #app-main {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
   }
   .app-view {
     padding: 10px 12px 16px;
