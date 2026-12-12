@@ -10,14 +10,18 @@ import type { Mail } from '../server/providers/types.ts';
 import { hmacHex } from '../server/providers/signature.ts';
 import { JobQueue } from '../server/services/jobs.ts';
 import { fakePayments, fakeTranscriber, WEBHOOK_SECRET } from '../test/support/harness.ts';
-import { makeSampleVideo } from '../test/support/media.ts';
+import { makeSampleVideo, makeShowcaseVideo } from '../test/support/media.ts';
+import { showcaseWords } from '../test/support/showcase.ts';
 
 /**
  * Servidor só para os testes de ponta a ponta: o app real, com o provedor de pagamento, o e-mail e a
  * transcrição trocados por dublês. A caixa de saída e o aviso de pagamento assinado ficam em /__e2e.
+ * Com E2E_SHOWCASE=1 (usado pelas capturas), o vídeo e a fala são os de demonstração, com fotos reais.
  */
-const PORT = Number(process.env.E2E_PORT ?? 8791);
-const SECONDS = 100;
+const PORT = Number(process.env.E2E_PORT ?? 8871);
+const SHOWCASE = process.env.E2E_SHOWCASE === '1';
+/** A demonstração é mais longa para a sugestão achar dois cortes que não se encostam. */
+const SECONDS = SHOWCASE ? 160 : 100;
 const dir = join(process.cwd(), '.e2e-data');
 rmSync(dir, { recursive: true, force: true });
 mkdirSync(dir, { recursive: true });
@@ -41,7 +45,9 @@ const deps: Deps = {
   db: new Db(join(dir, 'decupa.db')),
   config,
   mailer: { send: (mail) => Promise.resolve(void outbox.push(mail)) },
-  transcriber: fakeTranscriber(SECONDS),
+  transcriber: SHOWCASE
+    ? { transcribe: () => Promise.resolve(showcaseWords(SECONDS)) }
+    : fakeTranscriber(SECONDS),
   curator: null,
   payments: new Map([['fake', payments]]),
   activePayment: 'fake',
@@ -65,7 +71,7 @@ root.post('/__e2e/pay/:id', async (c) => {
 });
 root.all('*', (c) => app.fetch(c.req.raw));
 
-const sample = makeSampleVideo(dir, SECONDS);
+const sample = (SHOWCASE ? makeShowcaseVideo : makeSampleVideo)(dir, SECONDS);
 serve({ fetch: root.fetch, port: PORT }, () => {
   console.info(`e2e em ${origin}`);
 });

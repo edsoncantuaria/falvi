@@ -50,7 +50,7 @@ export async function seedAccount(browser: Browser, baseURL: string): Promise<Se
   });
   const page = await context.newPage();
   await register(page, uniqueEmail('tour'));
-  await uploadAndWait(page, 'Entrevista Estúdio 04');
+  await uploadAndWait(page, 'Entrevista Estúdio 04 · demonstração');
   await approveFirstCuts(page);
 
   await page.goto('/app/lote');
@@ -72,5 +72,11 @@ export async function seedAccount(browser: Browser, baseURL: string): Promise<Se
 export async function openScreen(page: Page, screen: Screen): Promise<void> {
   await page.goto(screen.path);
   await page.locator(screen.ready).first().waitFor();
-  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    // o vídeo terminou de ir ao instante certo e nenhuma transição está pela metade
+    for (const video of document.querySelectorAll('video'))
+      while (video.readyState < 2 || video.seeking) await new Promise((r) => setTimeout(r, 100));
+    await Promise.all(document.getAnimations().map((a) => a.finished));
+  });
 }
