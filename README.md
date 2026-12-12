@@ -1,13 +1,13 @@
 <a id="readme-top"></a>
 <p align="center">
-  <img src="web/public/favicon.svg" width="96" alt="Decupa logo">
+  <img src="web/public/favicon.svg" width="96" alt="Snipa logo">
 </p>
-<h1 align="center">Decupa</h1>
+<h1 align="center">Snipa</h1>
 <p align="center">Turns a long recording into 9:16 Shorts that you review before publishing.<br>For creators, podcasters and editing agencies. It does not post anything for you.</p>
 <p align="center"><a href="#quickstart">Quickstart</a> · <a href="#what-it-is">What it is</a> · <a href="#configuration">Configuration</a> · <a href="#how-to-test">Tests</a> · <a href="LICENSE">License</a></p>
 <p align="center">[English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)</p>
 <p align="center">
-  <img src="https://github.com/edsoncantuaria/decupa/actions/workflows/ci.yml/badge.svg" alt="CI">
+  <img src="https://github.com/edsoncantuaria/snipa/actions/workflows/ci.yml/badge.svg" alt="CI">
   <img src="https://img.shields.io/badge/license-MIT-12201B" alt="MIT">
 </p>
 
@@ -18,7 +18,7 @@
 
 ## What it is
 
-You upload a recording (.mp4, .mov or .mkv, up to 4 GB), optionally with your own .srt/.vtt. Decupa extracts the audio, finds silences, transcribes, and proposes cuts. On the review bench each sentence is a row with the frame, the waveform and the words on the same time scale; you drag the handles or pick a word to set start and end, slide the 9:16 window over the speaker, fix captions and approve. Approved cuts are rendered as 1080×1920 MP4 with burned-in captions and packed in a ZIP with .srt, .vtt, .edl and .csv.
+You upload a recording (.mp4, .mov or .mkv, up to 4 GB), optionally with your own .srt/.vtt. Snipa extracts the audio, finds silences, transcribes, and proposes cuts. On the review bench each sentence is a row with the frame, the waveform and the words on the same time scale; you drag the handles or pick a word to set start and end, slide the 9:16 window over the speaker, fix captions and approve. Approved cuts are rendered as 1080×1920 MP4 with burned-in captions and packed in a ZIP with .srt, .vtt, .edl and .csv.
 
 ## What it is not
 
@@ -27,7 +27,7 @@ It does not post to YouTube, TikTok or Instagram, does not download third-party 
 ## Quickstart
 
 ```bash
-git clone https://github.com/edsoncantuaria/decupa.git && cd decupa
+git clone https://github.com/edsoncantuaria/snipa.git && cd snipa
 cp .env.example .env
 docker compose up --build
 ```
@@ -35,10 +35,10 @@ docker compose up --build
 Open http://localhost:8787 and create an account. The server prints:
 
 ```
-Decupa em http://localhost:8787 (porta 8787)
+Snipa em http://localhost:8787 (porta 8787)
 ```
 
-If port 8787 is taken: `DECUPA_PORT=8797 docker compose up` and set `APP_URL` to match.
+If port 8787 is taken: `SNIPA_PORT=8797 docker compose up` and set `APP_URL` to match.
 
 ## Command line
 
@@ -111,12 +111,12 @@ Transcription works with any server that implements `POST /audio/transcriptions`
 ## Deploy
 
 1. A Linux server with Docker. Clone, create `.env` with `APP_URL=https://your.domain`, `COOKIE_SECURE=1` and `TRUST_PROXY=1`.
-2. `docker compose up -d --build`. Data lives in the `decupa-data` volume.
+2. `docker compose up -d --build`. Data lives in the `snipa-data` volume.
 3. Put a reverse proxy with HTTPS in front (Caddy, Nginx or a tunnel) that appends `X-Forwarded-For` and accepts uploads up to 4 GB. Do not expose port 8787 directly while `TRUST_PROXY=1`.
 4. Register the webhook at the payment provider:
    - Mercado Pago: `https://your.domain/api/webhooks/mercadopago`, topic _payments_; copy the secret to `MERCADOPAGO_WEBHOOK_SECRET`.
    - Stripe: `https://your.domain/api/webhooks/stripe`, events `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`. Card installments depend on your Stripe account; Mercado Pago is the safer choice for Brazil.
-5. Back up the volume (`decupa.db` and `projects/`).
+5. Back up the volume (`snipa.db` and `projects/`).
 
 One process only: the render queue and the rate limit live in memory.
 
@@ -144,7 +144,7 @@ npm run test:e2e
 
 ## Time and cost
 
-Measured here, not a benchmark: one 35 s clip from a 1080p source rendered in about 4 s on an AMD Ryzen 5 5500 (ffmpeg 8.0.1). Higher resolutions and slower CPUs take longer. Money cost is your transcription provider (per audio minute) and, if enabled, the language model; Decupa stores the token count of each curation.
+Measured here, not a benchmark: one 35 s clip from a 1080p source rendered in about 4 s on an AMD Ryzen 5 5500 (ffmpeg 8.0.1). Higher resolutions and slower CPUs take longer. Money cost is your transcription provider (per audio minute) and, if enabled, the language model; Snipa stores the token count of each curation.
 
 ## Decisions
 

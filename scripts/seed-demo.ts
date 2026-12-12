@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 /**
- * Cria uma conta de demonstração com um vídeo já decupado, falando com um servidor em execução.
+ * Cria uma conta de demonstração com um vídeo já analisado, falando com um servidor em execução.
  * Opcional: o app não tem modo demo. As credenciais vêm do ambiente, nunca do código.
  *   SEED_EMAIL=... SEED_PASSWORD=... [APP_URL=http://localhost:8787] npm run seed:demo
  */
@@ -76,7 +76,7 @@ function sampleVideo(dir: string): string {
   return out;
 }
 
-const dir = mkdtempSync(join(tmpdir(), 'decupa-seed-'));
+const dir = mkdtempSync(join(tmpdir(), 'snipa-seed-'));
 try {
   const registered = await call('POST', '/auth/register', {
     name: 'Estúdio de demonstração',

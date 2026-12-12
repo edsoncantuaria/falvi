@@ -1,7 +1,7 @@
 <template>
   <ModalDialog
     :open="open"
-    title="Enviar vídeo para decupagem"
+    title="Enviar vídeo para análise"
     title-id="ingest-title-h"
     @close="emit('close')"
   >

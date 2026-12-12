@@ -45,7 +45,7 @@ export async function probe(path: string): Promise<Probe> {
     '-show_streams',
     path,
   ]);
-  if (code !== 0) throw new MediaError('DEC-415', 'O arquivo não é um vídeo que o Decupa consiga ler.');
+  if (code !== 0) throw new MediaError('DEC-415', 'O arquivo não é um vídeo que o Snipa consiga ler.');
   const info = JSON.parse(stdout) as ProbeJson;
   const video = info.streams?.find((s) => s.codec_type === 'video');
   const durationS = Number(info.format?.duration);

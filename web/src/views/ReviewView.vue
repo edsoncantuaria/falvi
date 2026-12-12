@@ -1,7 +1,7 @@
 <template>
   <main class="review-page" aria-labelledby="review-heading">
     <header class="landing-header-inner" style="padding: 0">
-      <RouterLink class="brand-link" to="/"><BrandMark /><span>Decupa</span></RouterLink>
+      <RouterLink class="brand-link" to="/"><BrandMark /><span>Snipa</span></RouterLink>
     </header>
     <StateCard v-if="failure" tone="err" title="Link de revisão indisponível" :text="failure" />
     <StateCard

@@ -35,7 +35,7 @@
     <div class="batch">
       <section class="panel folha" aria-labelledby="folha-title">
         <header class="folha-head">
-          <h2 id="folha-title">Folha de decupagem</h2>
+          <h2 id="folha-title">Folha de cortes</h2>
           <InfoPopover label="Como ler a folha" left>
             Uma tira por clipe, na ordem do vídeo. A barra mostra onde o corte está na gravação. A parte
             hachurada da prévia é o que o app da plataforma cobre com abas, botões e descrição: mantenha rosto
@@ -120,7 +120,7 @@
     >
       <p class="modal-body">
         Para quem automatiza o lote fora do navegador: baixe o ZIP “Só legendas e tempos”, extraia o
-        cortes.csv e rode no servidor do Decupa.
+        cortes.csv e rode no servidor do Snipa.
       </p>
       <pre class="cli-code" tabindex="0" aria-label="Comando">{{ cliCommand }}</pre>
       <div class="modal-actions">
@@ -241,7 +241,7 @@ const copyCli = (): Promise<void> => copy(cliCommand.value.replace(/\\\n\s*/g, '
 function downloadText(): void {
   const link = document.createElement('a');
   link.href = `/api/projects/${project.value?.id}/export/text?cuts=${chosen.value.map((c) => c.id).join(',')}`;
-  link.download = 'decupa-legendas-e-tempos.zip';
+  link.download = 'snipa-legendas-e-tempos.zip';
   link.click();
   showToast('Legendas e tempos baixados.');
 }

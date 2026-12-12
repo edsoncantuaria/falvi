@@ -27,7 +27,7 @@ async function shoot(page: Page, name: string, file: string, size = DESKTOP): Pr
 async function recordGif(page: Page): Promise<void> {
   await page.setViewportSize({ width: 1280, height: 800 });
   await openScreen(page, screen('bancada'));
-  const frames = mkdtempSync(join(tmpdir(), 'decupa-gif-'));
+  const frames = mkdtempSync(join(tmpdir(), 'snipa-gif-'));
   let count = 0;
   const hold = async (times: number): Promise<void> => {
     for (let i = 0; i < times; i += 1) {
@@ -73,7 +73,7 @@ async function socialImage(browser: Browser): Promise<void> {
     body{margin:0;width:1280px;height:640px;overflow:hidden;background:#dce8e1;color:#12201b;font-family:H}
     h1{margin:44px 64px 0;font-size:64px;letter-spacing:-.03em}p{margin:4px 64px 28px;font-size:28px;color:#41564d}
     img{display:block;margin:0 64px;width:1152px;border:1px solid #b7cbc0}
-  </style><h1>Decupa</h1><p>Vídeo longo em Shorts 9:16 que você revisa antes de publicar.</p>
+  </style><h1>Snipa</h1><p>Vídeo longo em Shorts 9:16 que você revisa antes de publicar.</p>
   <img src="data:image/png;base64,${shot}">`);
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: 'web/public/og.png' });

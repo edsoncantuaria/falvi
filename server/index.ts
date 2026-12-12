@@ -13,5 +13,5 @@ if (!deps.transcriber)
   console.warn('Transcrição automática não configurada: só vídeos com legenda .srt/.vtt serão processados.');
 
 serve({ fetch: app.fetch, port: deps.config.PORT }, (info) => {
-  console.info(`Decupa em ${deps.config.APP_URL} (porta ${info.port})`);
+  console.info(`Snipa em ${deps.config.APP_URL} (porta ${info.port})`);
 });

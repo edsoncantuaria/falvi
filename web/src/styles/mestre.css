@@ -1,4 +1,4 @@
-/* Decupa — régua-mestre: origem, cortes sobre os 42 min e lote na mesma faixa; navegação sem abas nem trilho lateral */
+/* Snipa — régua-mestre: origem, cortes sobre os 42 min e lote na mesma faixa; navegação sem abas nem trilho lateral */
 .mestre {
   grid-column: 1 / -1;
   display: grid;

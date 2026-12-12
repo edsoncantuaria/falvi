@@ -74,7 +74,7 @@ export function authRoutes(deps: Deps): Hono<Env> {
       try {
         await deps.mailer.send({
           to: user.email,
-          subject: 'Redefinir sua senha do Decupa',
+          subject: 'Redefinir sua senha do Snipa',
           text: `Use o link abaixo para criar uma nova senha. Ele vale uma vez e expira em 30 minutos.\n\n${appUrl(deps, `/redefinir?token=${token}`)}\n\nSe não foi você, ignore esta mensagem.`,
         });
       } catch (error) {

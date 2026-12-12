@@ -41,7 +41,7 @@ async function approveFirstCuts(page: Page): Promise<void> {
   }
 }
 
-/** Conta nova com um vídeo decupado, dois cortes aprovados, lote renderizado, uma compra paga e um link de revisão. */
+/** Conta nova com um vídeo analisado, dois cortes aprovados, lote renderizado, uma compra paga e um link de revisão. */
 export async function seedAccount(browser: Browser, baseURL: string): Promise<Seeded> {
   const context = await browser.newContext({
     baseURL,

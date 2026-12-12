@@ -1,4 +1,4 @@
-/* Decupa — peças do app real sobre o mockup: vídeo no lugar da foto, canvas do 9:16 e estados de envio */
+/* Snipa — peças do app real sobre o mockup: vídeo no lugar da foto, canvas do 9:16 e estados de envio */
 video.stage-scene {
   object-fit: cover;
   background: var(--monitor);

@@ -52,7 +52,7 @@ const STYLES: Record<CaptionStyle, string> = {
 function styleLine(style: CaptionStyle): string {
   const values = Object.fromEntries(STYLES[style].split(',').map((p) => p.split('=') as [string, string]));
   return [
-    'Style: Decupa',
+    'Style: Snipa',
     'Arial',
     64,
     values.PrimaryColour,
@@ -108,7 +108,7 @@ export function toAss(lines: CaptionLine[], style: CaptionStyle): string {
 }
 
 function event(start: number, end: number, text: string): string {
-  return `Dialogue: 0,${assTime(start)},${assTime(end)},Decupa,,0,0,0,,${text.replace(/\n/g, ' ')}`;
+  return `Dialogue: 0,${assTime(start)},${assTime(end)},Snipa,,0,0,0,,${text.replace(/\n/g, ' ')}`;
 }
 
 export function toCsv(cuts: Cut[]): string {

@@ -1,5 +1,5 @@
 <template>
-  <div class="hero-bench" aria-label="Prévia interativa da bancada Decupa">
+  <div class="hero-bench" aria-label="Prévia interativa da bancada Snipa">
     <figure class="hero-source">
       <figcaption class="hero-cap">
         <span class="hero-bench-title">{{ DEMO_FILE }}</span><span class="cut-chip cut-chip--demo"

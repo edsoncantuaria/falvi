@@ -1,7 +1,7 @@
 <template>
   <a class="skip-link" href="#app-main">Pular para o conteúdo</a>
   <header class="esteira">
-    <RouterLink class="esteira-brand" to="/" aria-label="Decupa — página inicial"
+    <RouterLink class="esteira-brand" to="/" aria-label="Snipa — página inicial"
       ><BrandMark :size="20"
     /></RouterLink>
     <div class="esteira-project">

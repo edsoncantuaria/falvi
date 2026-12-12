@@ -1,8 +1,8 @@
 {
-  "name": "decupa",
+  "name": "snipa",
   "version": "1.0.0",
   "private": true,
-  "description": "Decupa — vídeo longo em Shorts 9:16 revisáveis: transcrição, cortes por silêncio, legendas e lote com ffmpeg. Vue 3 + Hono + SQLite.",
+  "description": "Snipa — vídeo longo em Shorts 9:16 revisáveis: transcrição, cortes por silêncio, legendas e lote com ffmpeg. Vue 3 + Hono + SQLite.",
   "license": "MIT",
   "type": "module",
   "engines": {
@@ -14,7 +14,7 @@
     "dev:web": "vite",
     "build": "vue-tsc --noEmit -p web/tsconfig.json && vite build",
     "start": "tsx --env-file-if-exists=.env server/index.ts",
-    "cli": "tsx cli/decupa.ts",
+    "cli": "tsx cli/snipa.ts",
     "seed:demo": "tsx scripts/seed-demo.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json && vue-tsc --noEmit -p web/tsconfig.json",
     "lint": "eslint .",

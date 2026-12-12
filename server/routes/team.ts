@@ -48,7 +48,7 @@ export function teamRoutes(deps: Deps): Hono<Env> {
     try {
       await deps.mailer.send({
         to: body.email,
-        subject: `${p.name} convidou você para o Decupa`,
+        subject: `${p.name} convidou você para o Snipa`,
         text: `Você foi convidado(a) para ${p.workspaceName} como ${body.role}. Crie sua senha em até 7 dias:\n\n${appUrl(deps, `/convite/${result.token}`)}`,
       });
     } catch (error) {

@@ -1,7 +1,7 @@
 <template>
   <main class="auth-page">
     <header class="auth-head">
-      <RouterLink class="brand-link" to="/"><BrandMark /><span>Decupa</span></RouterLink>
+      <RouterLink class="brand-link" to="/"><BrandMark /><span>Snipa</span></RouterLink>
       <h1>{{ title }}</h1>
     </header>
     <section class="auth-form-side" aria-label="Formulários de acesso">

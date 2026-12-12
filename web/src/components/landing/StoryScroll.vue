@@ -10,7 +10,7 @@
         <div style="display: flex; align-items: center; gap: 6px">
           <p class="section-lead">Role para avançar ou voltar o gabarito — ou clique em um estágio.</p>
           <InfoPopover label="Como funcionam os critérios de corte" left>
-            O Decupa detecta pausas no áudio do vídeo, combina com os tempos da transcrição e sugere pontos de
+            O Snipa detecta pausas no áudio do vídeo, combina com os tempos da transcrição e sugere pontos de
             entrada e saída revisáveis — sem nota opaca de viralização.
           </InfoPopover>
         </div>

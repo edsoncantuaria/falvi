@@ -17,7 +17,7 @@ export async function sampleVideoPath(page: Page): Promise<string> {
   return ((await res.json()) as { path: string }).path;
 }
 
-/** Envia o vídeo de amostra pela interface e espera a decupagem terminar. */
+/** Envia o vídeo de amostra pela interface e espera a análise terminar. */
 export async function uploadAndWait(page: Page, title: string): Promise<void> {
   await page.goto('/app/projetos');
   await page

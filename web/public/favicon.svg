@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Decupa">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Snipa">
   <rect width="64" height="64" rx="10" fill="#111815"/>
   <!-- Gabarito 9:16 com cantoneiras de registro -->
   <path d="M21 16H16V21M43 16H48V21M21 48H16V43M43 48H48V43" fill="none" stroke="#DCE8E1" stroke-width="3" stroke-linecap="square"/>

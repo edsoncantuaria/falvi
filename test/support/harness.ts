@@ -76,7 +76,7 @@ export interface Harness {
 }
 
 export function makeHarness(overrides: Partial<Deps> = {}): Harness {
-  const dir = mkdtempSync(join(tmpdir(), 'decupa-test-'));
+  const dir = mkdtempSync(join(tmpdir(), 'snipa-test-'));
   const outbox: Mail[] = [];
   const payments = fakePayments();
   const clock = { now: Date.parse('2026-12-11T12:00:00Z') };

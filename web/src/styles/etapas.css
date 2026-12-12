@@ -1,4 +1,4 @@
-/* Decupa — ingestão (rolos com quadro, progresso e falha) e peças comuns às etapas */
+/* Snipa — ingestão (rolos com quadro, progresso e falha) e peças comuns às etapas */
 .reels {
   display: flex;
   flex-direction: column;

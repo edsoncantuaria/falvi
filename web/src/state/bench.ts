@@ -3,7 +3,7 @@ import type { Cut, ProjectDetail, ProjectSummary } from '@shared/types.ts';
 import { api, ApiError } from '../api/http.ts';
 import { showToast } from './toast.ts';
 
-const STORAGE_KEY = 'decupa.project';
+const STORAGE_KEY = 'snipa.project';
 const POLL_MS = 1200;
 const USABLE = ['sugerido', 'revisando', 'exportado'];
 

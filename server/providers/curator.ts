@@ -12,7 +12,7 @@ interface ChatResponse {
 }
 
 const ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions';
-/** Teto de saída e de espera por modelo: a sugestão é um extra, não pode travar a decupagem. */
+/** Teto de saída e de espera por modelo: a sugestão é um extra, não pode travar a análise. */
 const MAX_TOKENS = 800;
 const TIMEOUT_MS = 30_000;
 

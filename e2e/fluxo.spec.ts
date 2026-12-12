@@ -21,7 +21,7 @@ test('cadastro, envio, revisão, lote, pagamento e recibo', async ({ page }) => 
   await expect(page.getByText(/1 de \d+ aprovados/)).toBeVisible();
 
   await page.goto('/app/lote');
-  await expect(page.getByRole('heading', { name: 'Folha de decupagem' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Folha de cortes' })).toBeVisible();
   await page.getByRole('button', { name: 'Renderizar e baixar ZIP' }).click();
   await expect(page.getByText('Lote renderizado')).toBeVisible({ timeout: 90_000 });
 

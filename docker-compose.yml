@@ -1,13 +1,13 @@
 services:
-  decupa:
+  snipa:
     build: .
     ports:
-      - '${DECUPA_PORT:-8787}:8787'
+      - '${SNIPA_PORT:-8787}:8787'
     env_file:
       - path: .env
         required: false
     volumes:
-      - decupa-data:/data
+      - snipa-data:/data
 
   # Linha de comando: docker compose run --rm cli cut --input aula.mp4 --cuts cortes.csv
   # Os caminhos são relativos à pasta ./exemplos-locais do seu computador.
@@ -16,9 +16,9 @@ services:
     profiles: [cli]
     working_dir: /work
     user: '${UID:-1000}:${GID:-1000}'
-    entrypoint: ['/app/node_modules/.bin/tsx', '/app/cli/decupa.ts']
+    entrypoint: ['/app/node_modules/.bin/tsx', '/app/cli/snipa.ts']
     volumes:
       - ./exemplos-locais:/work
 
 volumes:
-  decupa-data:
+  snipa-data:

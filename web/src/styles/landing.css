@@ -1,4 +1,4 @@
-/* Decupa — Landing page (tapete de corte + scroll reversível Crop & Slice) */
+/* Snipa — Landing page (tapete de corte + scroll reversível Crop & Slice) */
 
 .landing-header {
   position: sticky;
@@ -189,10 +189,10 @@ img.stage-scene {
 }
 
 .clip-out.is-cutting {
-  animation: decupa-out 320ms var(--ease-out);
+  animation: snipa-out 320ms var(--ease-out);
 }
 
-@keyframes decupa-out {
+@keyframes snipa-out {
   from {
     opacity: 0.2;
     transform: translateY(8px);
@@ -333,10 +333,10 @@ img.stage-scene {
 }
 
 .blade-line.is-slicing {
-  animation: decupa-slice 420ms var(--ease-out);
+  animation: snipa-slice 420ms var(--ease-out);
 }
 
-@keyframes decupa-slice {
+@keyframes snipa-slice {
   0% {
     transform: scaleY(0.1);
     opacity: 1;

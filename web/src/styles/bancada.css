@@ -1,4 +1,4 @@
-/* Decupa — bancada: quadros 9:16 fixos ao lado da partitura (partitura.css) e peças do player */
+/* Snipa — bancada: quadros 9:16 fixos ao lado da partitura (partitura.css) e peças do player */
 /* ——— quadros: 9:16 fixo ao lado do roteiro ——— */
 .player {
   grid-area: player;

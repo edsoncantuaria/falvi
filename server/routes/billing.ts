@@ -49,7 +49,7 @@ export function billingRoutes(deps: Deps): Hono<Env> {
       throw new HttpError(
         503,
         'DEC-503',
-        'O pagamento não está configurado neste servidor. Fale com quem administra o Decupa.',
+        'O pagamento não está configurado neste servidor. Fale com quem administra o Snipa.',
       );
     const payment = billing.getPayment(deps.db, paymentId);
     if (!payment || payment.workspace_id !== p.workspaceId) throw notFound('Cobrança');
@@ -57,7 +57,7 @@ export function billingRoutes(deps: Deps): Hono<Env> {
     try {
       const charge = await provider.createCheckout({
         paymentId,
-        title: `Decupa · ${plan.name} · ${plan.minutes} min`,
+        title: `Snipa · ${plan.name} · ${plan.minutes} min`,
         amountCents: payment.amount_cents,
         method: payment.method,
         installments: payment.installments,
@@ -83,7 +83,7 @@ export function billingRoutes(deps: Deps): Hono<Env> {
       throw new HttpError(
         503,
         'DEC-503',
-        'O pagamento não está configurado neste servidor. Fale com quem administra o Decupa.',
+        'O pagamento não está configurado neste servidor. Fale com quem administra o Snipa.',
       );
     const { firstPaymentId } = billing.createOrder(deps.db, {
       ...body,

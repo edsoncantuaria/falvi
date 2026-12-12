@@ -1,4 +1,4 @@
-/* Decupa — conta: uma só régua de minutos em escala real, compra, equipe e recibos */
+/* Snipa — conta: uma só régua de minutos em escala real, compra, equipe e recibos */
 .subnav {
   display: flex;
   align-items: center;
@@ -108,9 +108,9 @@
   white-space: nowrap;
 }
 .seg--new.is-fresh {
-  animation: decupa-anexa 320ms var(--ease-out);
+  animation: snipa-anexa 320ms var(--ease-out);
 }
-@keyframes decupa-anexa {
+@keyframes snipa-anexa {
   from {
     transform: scaleX(0.4);
     opacity: 0.2;

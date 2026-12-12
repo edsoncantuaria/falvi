@@ -1,6 +1,6 @@
-/* Decupa — Componentes compartilhados (botões, chips, inputs, popover ⓘ, menu, modal alertdialog, estados) */
+/* Snipa — Componentes compartilhados (botões, chips, inputs, popover ⓘ, menu, modal alertdialog, estados) */
 
-/* Marca Decupa */
+/* Marca Snipa */
 .brand-link {
   display: inline-flex;
   align-items: center;
@@ -141,10 +141,10 @@
   border-right-color: transparent;
   border-radius: 50%;
   display: inline-block;
-  animation: decupa-spin 650ms linear infinite;
+  animation: snipa-spin 650ms linear infinite;
 }
 
-@keyframes decupa-spin {
+@keyframes snipa-spin {
   to {
     transform: rotate(360deg);
   }
@@ -583,10 +583,10 @@
   background: linear-gradient(90deg, var(--mat) 0%, var(--sheet-tint) 50%, var(--mat) 100%);
   background-size: 200% 100%;
   border-radius: var(--radius-chip);
-  animation: decupa-skel 1.4s ease-in-out infinite;
+  animation: snipa-skel 1.4s ease-in-out infinite;
 }
 
-@keyframes decupa-skel {
+@keyframes snipa-skel {
   0% {
     background-position: 200% 0;
   }

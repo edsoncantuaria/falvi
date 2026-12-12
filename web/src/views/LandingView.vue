@@ -2,7 +2,7 @@
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <header class="landing-header">
     <div class="landing-header-inner">
-      <RouterLink class="brand-link" to="/"><BrandMark /><span>Decupa</span></RouterLink>
+      <RouterLink class="brand-link" to="/"><BrandMark /><span>Snipa</span></RouterLink>
       <nav class="landing-nav" aria-label="Navegação principal">
         <a href="#como-funciona">Como funciona</a>
         <a href="#formatos">Arquivos exportados</a>
@@ -88,7 +88,7 @@
   <footer class="landing-footer">
     <div class="footer-inner">
       <div>
-        <strong>Decupa</strong> · Construído por
+        <strong>Snipa</strong> · Construído por
         <a href="https://edsondev.com.br" rel="noopener noreferrer">Edson Cantuaria</a>
       </div>
       <div class="footer-links">
@@ -115,7 +115,7 @@ const DELIVERABLES = [
 
 const HONESTY = [
   {
-    title: 'O que o Decupa faz',
+    title: 'O que o Snipa faz',
     does: true,
     items: [
       'Detecta silêncios, transcreve com tempos e sugere cortes revisáveis.',
@@ -124,7 +124,7 @@ const HONESTY = [
     ],
   },
   {
-    title: 'O que o Decupa não faz',
+    title: 'O que o Snipa não faz',
     does: false,
     items: [
       'Não posta automaticamente em contas de YouTube, TikTok ou Instagram.',

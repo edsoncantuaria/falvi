@@ -1,4 +1,4 @@
-/* Decupa — controles próprios (escolha, interruptor/caixa, seletor) na gramática dos botões:
+/* Snipa — controles próprios (escolha, interruptor/caixa, seletor) na gramática dos botões:
    raio 6px, borda 1px, base tátil de 3px. Marcado = tinta laranja suave + borda de corte; o laranja cheio fica só na ação primária. */
 .aj-group {
   display: flex;

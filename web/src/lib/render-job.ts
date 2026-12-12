@@ -69,6 +69,6 @@ export function useRenderJob(projectId: Ref<string | undefined>): {
 export function downloadZip(projectId: string, renderId: string): void {
   const link = document.createElement('a');
   link.href = `/api/projects/${projectId}/render/${renderId}/zip`;
-  link.download = 'decupa-lote.zip';
+  link.download = 'snipa-lote.zip';
   link.click();
 }

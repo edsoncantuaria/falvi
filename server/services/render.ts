@@ -148,6 +148,6 @@ export async function finishRender(ctx: RenderContext, cuts: Cut[], dir: string)
   if (!allDone) return renders.setRenderState(ctx.db, ctx.renderId, 'failed');
   const manifests = writeManifests(dir, cuts, ctx.settings.fps, ctx.project.title);
   const names = cuts.flatMap((c) => [`${c.code}.mp4`, `${c.code}.srt`, `${c.code}.vtt`]).concat(manifests);
-  await buildZip(dir, names, join(dir, 'decupa-lote.zip'));
+  await buildZip(dir, names, join(dir, 'snipa-lote.zip'));
   renders.setRenderState(ctx.db, ctx.renderId, 'done', true);
 }

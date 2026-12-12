@@ -37,7 +37,7 @@ describe('cortes.csv da linha de comando', () => {
 describe('npm run cli -- cut', () => {
   let dir = '';
   beforeAll(() => {
-    dir = mkdtempSync(join(tmpdir(), 'decupa-cli-'));
+    dir = mkdtempSync(join(tmpdir(), 'snipa-cli-'));
   });
   afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
@@ -47,13 +47,13 @@ describe('npm run cli -- cut', () => {
       join(dir, 'cortes.csv'),
       toCsv([{ id: 'x', code: 'C01', title: 'Teste', start: 2, end: 9, status: 'aprovado', crop: 0.3 }]),
     );
-    writeFileSync(join(dir, 'legenda.srt'), '1\n00:00:02,000 --> 00:00:08,000\nolá mundo da decupagem\n');
+    writeFileSync(join(dir, 'legenda.srt'), '1\n00:00:02,000 --> 00:00:08,000\nolá mundo da análise\n');
     const out = join(dir, 'lote');
     const run = spawnSync(
       'npx',
       [
         'tsx',
-        'cli/decupa.ts',
+        'cli/snipa.ts',
         'cut',
         '--input',
         video,
@@ -79,7 +79,7 @@ describe('npm run cli -- cut', () => {
   it('sai com erro claro quando falta o vídeo', () => {
     const run = spawnSync(
       'npx',
-      ['tsx', 'cli/decupa.ts', 'cut', '--input', join(dir, 'nao-existe.mp4'), '--cuts', 'x.csv'],
+      ['tsx', 'cli/snipa.ts', 'cut', '--input', join(dir, 'nao-existe.mp4'), '--cuts', 'x.csv'],
       { encoding: 'utf8' },
     );
     expect(run.status).toBe(1);

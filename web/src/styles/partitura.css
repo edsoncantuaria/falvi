@@ -1,4 +1,4 @@
-/* Decupa — partitura: fiadas com quadro, onda e palavras na mesma escala; colchetes de corte com alças dentro da fiada */
+/* Snipa — partitura: fiadas com quadro, onda e palavras na mesma escala; colchetes de corte com alças dentro da fiada */
 .bench {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 360px;

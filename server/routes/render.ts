@@ -88,9 +88,9 @@ export function renderRoutes(deps: Deps): Hono<Env> {
       throw new HttpError(409, 'DEC-409', 'O ZIP só fica pronto quando todos os clipes terminam.');
     return serveFile(
       c,
-      join(new ProjectFiles(deps.config.DATA_DIR, row.id).renderDir(job.id), 'decupa-lote.zip'),
+      join(new ProjectFiles(deps.config.DATA_DIR, row.id).renderDir(job.id), 'snipa-lote.zip'),
       'application/zip',
-      'decupa-lote.zip',
+      'snipa-lote.zip',
     );
   });
 
@@ -115,7 +115,7 @@ export function renderRoutes(deps: Deps): Hono<Env> {
     return new Response(Buffer.from(zipSync(entries)), {
       headers: {
         'Content-Type': 'application/zip',
-        'Content-Disposition': 'attachment; filename="decupa-legendas-e-tempos.zip"',
+        'Content-Disposition': 'attachment; filename="snipa-legendas-e-tempos.zip"',
       },
     });
   });
