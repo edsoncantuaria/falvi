@@ -12,6 +12,9 @@ interface ChatResponse {
 }
 
 const ENDPOINT = 'https://openrouter.ai/api/v1/chat/completions';
+/** Teto de saída e de espera por modelo: a sugestão é um extra, não pode travar a decupagem. */
+const MAX_TOKENS = 800;
+const TIMEOUT_MS = 30_000;
 
 function buildPrompt(candidates: CurationInput[], count: number): string {
   const list = candidates
@@ -48,8 +51,10 @@ export function createCurator(options: CuratorOptions, fetchImpl: typeof fetch =
             body: JSON.stringify({
               model,
               temperature: 0.2,
+              max_tokens: MAX_TOKENS,
               messages: [{ role: 'user', content: buildPrompt(candidates, count) }],
             }),
+            signal: AbortSignal.timeout(TIMEOUT_MS),
           });
           if (!response.ok)
             throw new MediaError('DEC-503', `O modelo ${model} respondeu ${response.status}.`);
