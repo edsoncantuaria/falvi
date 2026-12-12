@@ -70,9 +70,9 @@ async function socialImage(browser: Browser): Promise<void> {
   const page = await browser.newPage({ viewport: { width: 1280, height: 640 } });
   await page.setContent(`<style>
     @font-face{font-family:H;src:url(data:font/woff2;base64,${font})}
-    body{margin:0;width:1280px;height:640px;overflow:hidden;background:#dce8e1;color:#12201b;font-family:H}
-    h1{margin:44px 64px 0;font-size:64px;letter-spacing:-.03em}p{margin:4px 64px 28px;font-size:28px;color:#41564d}
-    img{display:block;margin:0 64px;width:1152px;border:1px solid #b7cbc0}
+    body{margin:0;width:1280px;height:640px;overflow:hidden;background:#17517a;color:#eef5f9;font-family:H}
+    h1{margin:44px 64px 0;font-size:64px;letter-spacing:-.03em}p{margin:4px 64px 28px;font-size:28px;color:#bcd0de}
+    img{display:block;margin:0 64px;width:1152px;border:1px solid #3f7aa1}
   </style><h1>Snipa</h1><p>Vídeo longo em Shorts 9:16 que você revisa antes de publicar.</p>
   <img src="data:image/png;base64,${shot}">`);
   await page.evaluate(() => document.fonts.ready);

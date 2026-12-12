@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Renamed from Decupa to Snipa: new blue cutting-mat identity, black monitor and blade-orange action, new cyan / yellow / magenta status trio, new landing built around the cutting bench.
+- Status is shown with an icon besides the color; the landing bench uses the full width; master ruler labels are readable on phones.
+- Renamed internals: `cli/snipa.ts`, `SNIPA_PORT`, `snipa.db`, the `snipa_session` cookie and the `snipa-data` Compose volume. Existing installs: rename `decupa.db` to `snipa.db` inside the data directory (the old cookie simply asks for a new sign-in).
+
 ## 1.0.0
 
 - On phones the content scrolls between the header and the master ruler, so neither the ruler nor the decision bar covers it.

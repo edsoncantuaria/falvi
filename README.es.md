@@ -7,8 +7,8 @@
 <p align="center"><a href="#inicio-rápido">Inicio rápido</a> · <a href="#qué-es">Qué es</a> · <a href="#configuración">Configuración</a> · <a href="#cómo-probar">Pruebas</a> · <a href="LICENSE">Licencia</a></p>
 <p align="center">[English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)</p>
 <p align="center">
-  <img src="https://github.com/edsoncantuaria/snipa/actions/workflows/ci.yml/badge.svg" alt="CI">
-  <img src="https://img.shields.io/badge/license-MIT-12201B" alt="MIT">
+  <img src="https://github.com/edsoncantuaria/decupa/actions/workflows/ci.yml/badge.svg" alt="CI">
+  <img src="https://img.shields.io/badge/license-MIT-17517A" alt="MIT">
 </p>
 
 > [!IMPORTANT]
@@ -26,8 +26,10 @@ No publica en YouTube, TikTok ni Instagram, no descarga videos de terceros, no p
 
 ## Inicio rápido
 
+El repositorio en GitHub todavía usa el nombre anterior del proyecto, `decupa`; el comando de abajo lo clona en la carpeta `snipa`.
+
 ```bash
-git clone https://github.com/edsoncantuaria/snipa.git && cd snipa
+git clone https://github.com/edsoncantuaria/decupa.git snipa && cd snipa
 cp .env.example .env
 docker compose up --build
 ```
