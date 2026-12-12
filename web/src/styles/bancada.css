@@ -269,9 +269,10 @@
   }
   .player-controls .frame-positions {
     flex-direction: row;
+    flex-wrap: wrap;
   }
   .pos-btn {
-    flex: 1;
+    flex: 1 0 auto;
     padding: 0 6px;
   }
   .monitor-switch {

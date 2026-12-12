@@ -21,6 +21,8 @@ export interface RulerLayout {
 
 const STEPS = [50, 100, 150, 200, 300];
 const MAX_TICKS = 8;
+/** Distância mínima, em % da régua, entre o texto de uma marca e o de "hoje" ou do fim. */
+const MIN_TICK_GAP = 7;
 
 /** Os três primeiros projetos ocupam um segmento cada, os demais somam no terceiro. */
 function groupUsed(used: { title: string; minutes: number }[]): { label: string; minutes: number }[] {
@@ -57,8 +59,11 @@ export function rulerLayout(
 
   const step = STEPS.find((s) => total / s <= MAX_TICKS) ?? 300;
   const ticks: RulerTick[] = [];
+  // marca comum que encostaria no rótulo de "hoje" ou do fim some, para os textos não se sobreporem
+  const crowded = (at: number): boolean =>
+    Math.abs(share(at) - share(cycle)) < MIN_TICK_GAP || Math.abs(share(at) - 100) < MIN_TICK_GAP;
   for (let at = 0; at < total; at += step)
-    if (at !== cycle) ticks.push({ at, left: share(at), kind: 'plain', label: String(at) });
+    if (at === 0 || !crowded(at)) ticks.push({ at, left: share(at), kind: 'plain', label: String(at) });
   ticks.push({ at: cycle, left: share(cycle), kind: 'now', label: `hoje ${cycle}` });
   ticks.push({ at: total, left: 100, kind: 'end', label: `${total} min` });
   return { total, cycle, segments, ticks };

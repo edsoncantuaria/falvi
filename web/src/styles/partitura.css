@@ -208,7 +208,7 @@
 .word {
   flex: 1 1 0;
   min-width: 0;
-  min-height: 30px;
+  min-height: 44px;
   padding: 3px 0;
   border: 0;
   background: transparent;
@@ -218,7 +218,8 @@
   color: var(--ink);
   text-align: left;
   white-space: nowrap;
-  overflow: visible;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .fiada:not(.is-active) .word {
   color: var(--ink-2);
@@ -506,7 +507,7 @@
   .word {
     flex: 0 0 auto;
     padding: 3px 3px;
-    min-height: 32px;
+    min-height: 44px;
   }
   .fiada-cut {
     bottom: auto;

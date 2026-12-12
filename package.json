@@ -23,7 +23,7 @@
     "check": "npm run typecheck && npm run lint",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "screenshots": "node scripts/screenshots.mjs"
+    "screenshots": "tsx scripts/screenshots.ts"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",

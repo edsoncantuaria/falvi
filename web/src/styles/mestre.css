@@ -115,29 +115,36 @@
   left: 18px;
   right: 18px;
   bottom: 18px;
-  height: 22px;
+  height: 44px;
 }
 .mestre-cut {
   position: absolute;
   top: 0;
-  height: 22px;
+  height: 44px;
   min-width: 14px;
   padding: 0;
   border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.mestre-cut::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 22px;
   border-top: 4px solid var(--warn);
   background: var(--sheet);
   outline: 1px solid var(--ink-2);
   outline-offset: -1px;
-  cursor: pointer;
 }
-.mestre-cut--aprovado {
+.mestre-cut--aprovado::before {
   border-top-color: var(--ok);
 }
-.mestre-cut--descartado {
+.mestre-cut--descartado::before {
   border-top-color: var(--err);
   background: var(--err-tint);
 }
-.mestre-cut.is-selected {
+.mestre-cut.is-selected::before {
   background: var(--cut);
   border-top-color: var(--cut);
   outline: 2px solid var(--cut-press);
