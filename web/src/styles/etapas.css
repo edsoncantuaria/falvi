@@ -1,0 +1,202 @@
+/* Decupa — ingestão (rolos com quadro, progresso e falha) e peças comuns às etapas */
+.reels {
+  display: flex;
+  flex-direction: column;
+}
+.reel {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr) auto;
+  gap: 4px 20px;
+  padding: 16px 20px;
+  background: var(--sheet);
+  border: 1px solid var(--grid);
+  align-items: start;
+}
+.reel + .reel {
+  border-top: 0;
+}
+.reel-poster {
+  grid-row: 1 / span 2;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-surface);
+  background: var(--monitor);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-2);
+  font-size: 12px;
+}
+.reel-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.reel-poster span {
+  color: #a9bdb2;
+}
+.reel-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.reel-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.reel-title {
+  font-size: 1rem;
+}
+.reel-meta {
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+}
+.reel-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.cut-map {
+  position: relative;
+  height: 36px;
+  margin-top: 8px;
+  background:
+    repeating-linear-gradient(90deg, var(--ink-2) 0 1px, transparent 1px 10%) bottom / 100% 8px no-repeat,
+    var(--mat);
+}
+.cut-map span {
+  position: absolute;
+  top: 4px;
+  width: 2.2%;
+  height: 24px;
+  background: var(--warn);
+}
+.cut-map span.is-ok {
+  background: var(--ok);
+}
+.skel-poster {
+  grid-row: 1 / span 2;
+  aspect-ratio: 16 / 9;
+}
+.skel-line {
+  height: 20px;
+  width: 60%;
+}
+.skel-track {
+  height: 36px;
+  margin-top: 8px;
+}
+/* transcrição em andamento: quatro etapas emendadas, cada uma com o seu avanço */
+.proc {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 3px;
+  margin-top: 8px;
+}
+.proc-step {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px;
+  min-height: 52px;
+  background: var(--mat);
+  border-bottom: 4px solid var(--grid);
+  font-size: 12px;
+}
+.proc-step b {
+  position: relative;
+  z-index: 1;
+  font-size: 13px;
+}
+.proc-step em {
+  position: relative;
+  z-index: 1;
+  font-style: normal;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.proc-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--cut-tint);
+  transform-origin: left;
+  transition: transform 900ms linear;
+}
+.proc-step.is-now {
+  border-bottom-color: var(--cut);
+}
+.proc-step.is-done {
+  border-bottom-color: var(--ok);
+}
+.proc-step.is-done .proc-fill {
+  background: var(--ok-tint);
+}
+.reel--failed {
+  border-left: 4px solid var(--err);
+}
+.reel--busy {
+  border-left: 4px solid var(--cut);
+}
+.reel-error {
+  margin-top: 6px;
+  padding: 8px 12px;
+  background: var(--err-tint);
+  border-left: 3px solid var(--err);
+  font-size: var(--text-sm);
+}
+
+.pending {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 6px 6px 14px;
+  background: var(--warn-tint);
+  border-left: 3px solid var(--warn);
+  font-size: var(--text-sm);
+}
+.done {
+  max-width: none;
+  padding: 14px 20px;
+}
+.inline {
+  display: flex;
+  gap: 8px;
+}
+.settings-more {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+#cli-text {
+  margin: 0;
+}
+
+@media (max-width: 1023px) {
+  .reel {
+    grid-template-columns: 112px minmax(0, 1fr);
+  }
+  .reel-actions {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+  }
+}
+@media (max-width: 767px) {
+  .reel {
+    grid-template-columns: 84px minmax(0, 1fr);
+    padding: 14px;
+    gap: 8px 12px;
+  }
+  .proc {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .view-tools {
+    width: 100%;
+  }
+}

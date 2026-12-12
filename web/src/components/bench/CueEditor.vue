@@ -1,0 +1,62 @@
+<template>
+  <li class="fiada is-active is-editing">
+    <div class="fiada-side">
+      <span class="fiada-tc tabular">{{ tc(item.cue.start) }}</span>
+    </div>
+    <div class="cue-editor">
+      <label for="caption-input"
+        >Editando a legenda de {{ tc(item.cue.start) }} a {{ tc(item.cue.end) }}</label
+      >
+      <textarea
+        id="caption-input"
+        ref="field"
+        v-model="text"
+        class="textarea"
+        rows="3"
+        :aria-invalid="Boolean(error)"
+        aria-describedby="caption-err"
+      ></textarea>
+      <span id="caption-err" class="field-error" :class="{ 'is-visible': Boolean(error) }" role="alert">{{
+        error
+      }}</span>
+      <div class="cue-editor-actions">
+        <button type="button" class="btn btn-ghost btn-sm" @click="emit('cancel')">Cancelar</button>
+        <button type="button" class="btn btn-secondary btn-sm" :disabled="saving" @click="save">
+          Salvar legenda
+        </button>
+      </div>
+    </div>
+  </li>
+</template>
+
+<script setup lang="ts">
+import { onMounted, ref } from 'vue';
+import type { EditorItem } from '../../lib/partitura.ts';
+import { tc } from '../../lib/format.ts';
+import { saveCue } from '../../state/cut-actions.ts';
+import { showToast } from '../../state/toast.ts';
+
+const props = defineProps<{ item: EditorItem }>();
+const emit = defineEmits<{ cancel: []; saved: [] }>();
+const text = ref(props.item.cue.text);
+const error = ref('');
+const saving = ref(false);
+const field = ref<HTMLTextAreaElement | null>(null);
+
+onMounted(() => field.value?.focus());
+
+async function save(): Promise<void> {
+  const value = text.value.trim();
+  if (!value) {
+    error.value = 'A legenda não pode ficar vazia.';
+    return;
+  }
+  error.value = '';
+  saving.value = true;
+  const ok = await saveCue(props.item.cue, value);
+  saving.value = false;
+  if (!ok) return;
+  showToast('Legenda salva. Os tempos das palavras foram recalculados.');
+  emit('saved');
+}
+</script>

@@ -5,6 +5,8 @@ export const FRAME_RATIO = 0.3164;
 export const MIN_CUT_SECONDS = 5;
 export const MAX_CUT_SECONDS = 90;
 export const MAX_CROP = 1 - FRAME_RATIO;
+/** Amostras da forma de onda por segundo; servidor e partitura usam a mesma escala. */
+export const PEAKS_PER_SECOND = 8;
 
 export function clampCrop(value: number): number {
   return Math.max(0, Math.min(MAX_CROP, value));

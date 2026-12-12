@@ -1,0 +1,114 @@
+/* Decupa — peças do app real sobre o mockup: vídeo no lugar da foto, canvas do 9:16 e estados de envio */
+video.stage-scene {
+  object-fit: cover;
+  background: var(--monitor);
+}
+.out-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.file-drop {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.file-name {
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+  overflow-wrap: anywhere;
+}
+.upload-bar {
+  height: 6px;
+  background: var(--mat);
+  overflow: hidden;
+}
+.upload-bar i {
+  display: block;
+  height: 100%;
+  background: var(--cut);
+  transform-origin: left;
+  transition: transform var(--dur-fast) linear;
+}
+.review-page {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 24px 16px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.review-cut {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px;
+}
+.review-cut .clip-out {
+  width: 160px;
+}
+.review-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.pay-wait {
+  margin: 0;
+}
+@media (max-width: 767px) {
+  .review-cut {
+    grid-template-columns: 110px minmax(0, 1fr);
+  }
+  .review-cut .clip-out {
+    width: 110px;
+  }
+}
+.btn-block {
+  width: 100%;
+}
+.auth-foot {
+  padding-top: 12px;
+  border-top: 1px solid var(--grid);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+.auth-foot a {
+  color: var(--ink-2);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+}
+.state-card--tight {
+  padding: 14px;
+}
+.sent-note {
+  color: var(--ok);
+  font-weight: 600;
+}
+.notfound-title {
+  font-size: 1.75rem;
+  line-height: 1.15;
+}
+.notfound-text {
+  color: var(--ink-2);
+  max-width: 48ch;
+}
+.notfound-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+}
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}

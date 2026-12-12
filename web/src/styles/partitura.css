@@ -1,0 +1,592 @@
+/* Decupa — partitura: fiadas com quadro, onda e palavras na mesma escala; colchetes de corte com alças dentro da fiada */
+.bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  grid-template-areas: 'partitura player';
+  gap: 12px;
+  height: max(620px, calc(100dvh - 164px));
+}
+.partitura {
+  grid-area: partitura;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.script-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding: 8px 14px 6px;
+  border-bottom: 1px solid var(--grid);
+}
+.script-head .cut-tabs {
+  margin-right: auto;
+}
+.script-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.script-actions .search-wrap {
+  width: 168px;
+}
+.script-title {
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  min-width: 0;
+}
+.script-title h2 {
+  font-size: 1.0625rem;
+}
+.cut-tc {
+  font-size: 13px;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.script-title .info-btn {
+  margin-left: -6px;
+}
+
+.fiadas {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 4px 0 24px;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink-2) var(--mat);
+}
+.fiada,
+.quebra,
+.gap-row,
+.fiadas > .state-card {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  column-gap: 14px;
+  padding: 0 18px 0 14px;
+}
+.fiada {
+  padding-block: 8px;
+  align-items: start;
+}
+.fiada-side {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.fiada-tc {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-2);
+  line-height: 18px;
+}
+.fiada-thumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--radius-surface);
+  background: var(--monitor);
+}
+.fiada-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.fiada-thumb i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 31.64%;
+  border: 1.5px solid var(--cut);
+  background: rgba(176, 66, 8, 0.12);
+}
+.fiada-edit {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.fiada-band {
+  width: var(--w);
+  min-width: 0;
+}
+.fiada-ticks {
+  position: relative;
+  height: 16px;
+  border-bottom: 1px solid var(--ink-2);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.fiada-ticks i {
+  position: absolute;
+  bottom: 0;
+  height: 4px;
+  border-left: 1px solid var(--ink-2);
+}
+.fiada-ticks i.is-major {
+  height: 9px;
+}
+.fiada-ticks span {
+  position: absolute;
+  left: 3px;
+  bottom: 5px;
+  white-space: nowrap;
+  font-style: normal;
+  line-height: 11px;
+}
+.fiada-body {
+  position: relative;
+}
+.fiada-wavebox {
+  height: 38px;
+  background: var(--mat);
+  cursor: text;
+}
+.fiada-wave {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.fiada-wave path {
+  fill: none;
+  stroke: var(--ink-2);
+  stroke-width: 2.4;
+}
+.fiada:not(.is-active) .fiada-wave path {
+  stroke: #7c9488;
+}
+.fiada-head {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1px;
+  width: 2px;
+  background: var(--ink);
+  pointer-events: none;
+  z-index: 3;
+}
+.fiada-head::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 0;
+  border: 6px solid transparent;
+  border-top-color: var(--ink);
+}
+.fiada-head[hidden] {
+  display: none;
+}
+
+.fiada-words {
+  display: flex;
+  margin: 0;
+  padding-top: 2px;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.word {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 30px;
+  padding: 3px 0;
+  border: 0;
+  background: transparent;
+  border-radius: 2px;
+  cursor: pointer;
+  font: inherit;
+  color: var(--ink);
+  text-align: left;
+  white-space: nowrap;
+  overflow: visible;
+}
+.fiada:not(.is-active) .word {
+  color: var(--ink-2);
+}
+.word:hover {
+  background: var(--mat);
+}
+.word.is-out {
+  color: var(--ink-2);
+  text-decoration: line-through;
+}
+.word.is-now {
+  background: var(--ink);
+  color: var(--sheet);
+}
+.word.is-picked {
+  box-shadow: 0 0 0 2px var(--cut);
+}
+.word.is-in.is-now,
+.word.is-end.is-now {
+  background: var(--ink);
+}
+
+/* colchete do corte: abraça onda e palavras, com alças de 44 px nas pontas */
+.fiada-cut {
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  border-block: 3px solid var(--cut);
+  background: rgba(176, 66, 8, 0.07);
+  pointer-events: none;
+  z-index: 2;
+}
+.fiada-cut.has-in {
+  border-left: 3px solid var(--cut);
+}
+.fiada-cut.has-out {
+  border-right: 3px solid var(--cut);
+}
+.trim {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: ew-resize;
+  touch-action: none;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  pointer-events: auto;
+  z-index: 4;
+}
+.trim--in {
+  left: -23px;
+}
+.trim--out {
+  right: -23px;
+}
+.trim i {
+  width: 14px;
+  background: var(--cut);
+  border-radius: 3px;
+  position: relative;
+}
+.trim i::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 50%;
+  width: 4px;
+  height: 18px;
+  margin-top: -9px;
+  border-inline: 1px solid var(--sheet);
+}
+.trim:hover i {
+  background: var(--cut-press);
+}
+.fiada-foot {
+  position: relative;
+  height: 26px;
+  margin-top: 4px;
+}
+.flag {
+  position: absolute;
+  top: 0;
+  padding: 0 8px;
+  border-radius: var(--radius-chip);
+  background: var(--cut);
+  color: var(--sheet);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 22px;
+  white-space: nowrap;
+}
+.fiada.is-active .fiada-side .fiada-tc {
+  color: var(--cut);
+}
+
+.cue-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  padding-block: 4px;
+}
+.cue-editor label {
+  font-size: 12px;
+  font-weight: 700;
+}
+.cue-editor-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+/* silêncios são quebras da partitura: a barra hachurada tem a largura proporcional à duração */
+.quebra {
+  align-items: center;
+}
+.quebra .fiada-tc {
+  align-self: center;
+}
+.quebra-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+}
+.quebra-bar {
+  flex: none;
+  height: 14px;
+  min-width: 6px;
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(176, 66, 8, 0.55) 0 2px,
+    rgba(248, 251, 250, 0.8) 2px 5px
+  );
+}
+.quebra-btn::after {
+  content: '';
+  flex: 1;
+  border-top: 1px dashed var(--ink-2);
+}
+.quebra-btn span {
+  order: 2;
+  white-space: nowrap;
+}
+.quebra-btn::after {
+  order: 3;
+}
+.quebra-btn:hover {
+  color: var(--cut);
+}
+.gap-row {
+  align-items: center;
+  min-height: 44px;
+  font-size: 12px;
+  color: var(--ink-2);
+  border-block: 1px dotted var(--grid);
+  background: var(--mat);
+}
+.gap-row span:first-child {
+  font-weight: 700;
+}
+
+.word-bar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 14px;
+  border-top: 1px solid var(--grid);
+  background: var(--sheet);
+}
+.word-bar span {
+  flex: 1;
+  min-width: 140px;
+  font-size: 13px;
+  color: var(--ink-2);
+  line-height: 1.3;
+}
+.word-bar.is-ready {
+  background: var(--cut-tint);
+  border-top-color: var(--cut);
+}
+.word-bar.is-ready .btn {
+  border-color: var(--cut);
+  background: var(--sheet);
+}
+
+.dock,
+.mobile-actions {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .bench {
+    height: auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'player' 'partitura';
+  }
+  .partitura {
+    max-height: 640px;
+  }
+  .fiada,
+  .quebra,
+  .gap-row {
+    grid-template-columns: 96px minmax(0, 1fr);
+  }
+}
+@media (max-width: 767px) {
+  .bench {
+    gap: 10px;
+  }
+  .partitura {
+    max-height: none;
+    overflow: visible;
+  }
+  .script-head {
+    padding: 6px 10px;
+  }
+  .script-head .cut-tabs {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(52px, 1fr);
+    flex-basis: 100%;
+    overflow-x: auto;
+  }
+  .script-actions {
+    display: none;
+  }
+  .script-title {
+    order: -1;
+  }
+  .fiadas {
+    flex: none;
+    max-height: 460px;
+    padding-bottom: 20px;
+  }
+  /* no celular a fiada ocupa a largura toda: onda no alto, palavras quebram em linhas, alças de 44 px sobre a onda */
+  .fiada,
+  .quebra,
+  .gap-row {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0 24px 0 24px;
+    row-gap: 2px;
+  }
+  .fiada-side {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+  .fiada-thumb {
+    display: none;
+  }
+  .fiada-edit {
+    margin-left: auto;
+    min-height: 44px;
+  }
+  .fiada-band {
+    width: 100% !important;
+  }
+  .fiada-wavebox {
+    height: 52px;
+  }
+  .fiada-words {
+    flex-wrap: wrap;
+    padding-top: 6px;
+    font-size: 16px;
+  }
+  .word {
+    flex: 0 0 auto;
+    padding: 3px 3px;
+    min-height: 32px;
+  }
+  .fiada-cut {
+    bottom: auto;
+    height: 54px;
+  }
+  .fiada-foot {
+    height: 26px;
+  }
+  .quebra .fiada-tc {
+    display: none;
+  }
+  .word-bar {
+    display: none;
+  }
+  .word-bar.is-ready {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(var(--mobile-bar-h) + var(--dock-h));
+    z-index: 75;
+    border-top: 2px solid var(--cut);
+  }
+  /* dock fixa na zona do polegar, acima da régua-mestre */
+  .dock {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: var(--mobile-bar-h);
+    z-index: 74;
+    height: var(--dock-h);
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    background: var(--sheet);
+    border-top: 1px solid var(--grid);
+  }
+  .dock .btn-primary {
+    flex: 1.5;
+  }
+  .dock [data-skip] {
+    flex: 1;
+  }
+  .menu-list--up {
+    top: auto;
+    bottom: calc(100% + 6px);
+    left: 0;
+    right: auto;
+  }
+  #view-bancada {
+    padding-bottom: calc(var(--dock-h) + 24px);
+  }
+  .has-pick #view-bancada {
+    padding-bottom: calc(var(--dock-h) + 96px);
+  }
+}
+
+/* coluna do 9:16 (fica à vista enquanto a partitura rola): o quadro vertical é a peça maior e os controles ficam ao lado dele */
+.player-row {
+  grid-template-columns: 196px minmax(0, 1fr);
+}
+.screen--out .clip-out {
+  width: 100%;
+  height: auto;
+}
+@media (min-width: 1024px) {
+  .player {
+    align-self: start;
+    position: sticky;
+    top: 0;
+  }
+  .player-row {
+    flex: none;
+    align-items: start;
+  }
+  .screen--out {
+    display: block;
+  }
+}
+.fiada-words .word:first-child {
+  padding-left: 8px;
+}

@@ -1,0 +1,607 @@
+/* Decupa — Componentes compartilhados (botões, chips, inputs, popover ⓘ, menu, modal alertdialog, estados) */
+
+/* Marca Decupa */
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  min-height: 44px;
+}
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--monitor);
+  border-radius: 5px;
+}
+
+/* Superfície padrão (folha sobre o tapete) */
+.sheet {
+  background: var(--sheet);
+  border: 1px solid var(--grid);
+  border-radius: var(--radius-surface);
+}
+
+/* Botões — gramática única: raio 6px, base tátil de 2px, sem sombra difusa */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius-btn);
+  border: 1px solid var(--ink-2);
+  border-bottom-width: 3px;
+  background: var(--sheet);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    transform var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    opacity var(--dur-fast) var(--ease-out);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--sheet-tint);
+  transform: translateY(-1px);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  opacity: 0.48;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Ação primária única (corte-acao) */
+.btn-primary {
+  background: var(--cut);
+  border-color: var(--cut-press);
+  color: var(--sheet);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: #9b3906;
+  border-color: var(--cut-press);
+}
+
+/* Ação secundária neutra */
+.btn-secondary {
+  background: var(--sheet);
+  border-color: var(--ink-2);
+  color: var(--ink);
+}
+
+/* Ação discreta */
+.btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  border-bottom-width: 1px;
+  color: var(--ink);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: rgba(18, 32, 27, 0.06);
+  border-color: var(--grid);
+}
+
+/* Ação destrutiva (só dentro de menu ou modal de confirmação) */
+.btn-danger {
+  background: var(--err);
+  border-color: var(--err-press);
+  color: var(--sheet);
+}
+
+.btn-danger:hover:not(:disabled) {
+  background: #9b1c13;
+}
+
+.btn-sm {
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: var(--text-sm);
+}
+
+.btn-icon {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+}
+
+/* Estado loading preserva rótulo e largura */
+.btn.is-loading {
+  pointer-events: none;
+}
+
+.btn .btn-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  animation: decupa-spin 650ms linear infinite;
+}
+
+@keyframes decupa-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Chips de estado e timecode — canto 2px + filete esquerdo 3px (não parecem botão) */
+.cut-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: var(--radius-chip);
+  border-left: 3px solid var(--ink-2);
+  background: var(--mat);
+  color: var(--ink);
+  font-size: var(--text-micro);
+  font-weight: 600;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+
+.cut-chip--ok {
+  border-left-color: var(--ok);
+  background: var(--ok-tint);
+  color: var(--ok);
+}
+
+.cut-chip--warn {
+  border-left-color: var(--warn);
+  background: var(--warn-tint);
+  color: var(--warn);
+}
+
+.cut-chip--active {
+  border-left-color: var(--cut);
+  background: var(--cut-tint);
+  color: var(--cut);
+}
+
+.cut-chip--err {
+  border-left-color: var(--err);
+  background: var(--err-tint);
+  color: var(--err);
+}
+
+.cut-chip--demo {
+  border-left-color: var(--ink-2);
+  background: var(--sheet-tint);
+  color: var(--ink-2);
+}
+
+/* Campos de formulário com contraste AA nas bordas (tinta-secundaria) */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.field-hint {
+  font-size: var(--text-micro);
+  color: var(--ink-2);
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--ink-2);
+  border-radius: var(--radius-surface);
+  background: var(--sheet);
+  color: var(--ink);
+  font-size: var(--text-base);
+  line-height: 1.4;
+  transition:
+    border-color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--ink-2);
+  opacity: 0.85;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--cut);
+  box-shadow: 0 0 0 2px rgba(176, 66, 8, 0.22);
+}
+
+.input[aria-invalid='true'],
+.select[aria-invalid='true'],
+.textarea[aria-invalid='true'] {
+  border-color: var(--err);
+  background: var(--err-tint);
+}
+
+.field-error {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--err);
+  display: none;
+}
+
+.field-error.is-visible {
+  display: block;
+}
+
+/* Campo de busca compartilhado */
+.search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.search-wrap svg {
+  position: absolute;
+  left: 12px;
+  width: 16px;
+  height: 16px;
+  color: var(--ink-2);
+  pointer-events: none;
+}
+
+.search-wrap .input {
+  padding-left: 36px;
+  font-size: var(--text-sm);
+}
+
+/* Popover ⓘ (regra do Edson: explicação longa vira popover) */
+.info-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.info-btn {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-btn);
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    background-color var(--dur-fast) var(--ease-out);
+}
+
+.info-btn:hover {
+  color: var(--ink);
+  background: rgba(18, 32, 27, 0.06);
+}
+
+.info-btn-glyph {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.info-popover {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 80;
+  width: min(300px, calc(100vw - 32px));
+  padding: 14px 16px;
+  background: var(--sheet);
+  border: 1.5px solid var(--ink-2);
+  border-radius: var(--radius-surface);
+  color: var(--ink);
+  font-size: var(--text-sm);
+  line-height: 1.45;
+  box-shadow: 0 8px 24px rgba(17, 24, 21, 0.14);
+  display: none;
+}
+
+.info-popover--left {
+  right: auto;
+  left: 0;
+}
+
+.info-popover.is-open {
+  display: block;
+}
+
+/* Menu de ações (⋯) — ações destrutivas sempre dentro de menu */
+.menu-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.menu-list {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 90;
+  min-width: 210px;
+  padding: 6px;
+  background: var(--sheet);
+  border: 1.5px solid var(--ink-2);
+  border-radius: var(--radius-surface);
+  box-shadow: 0 10px 26px rgba(17, 24, 21, 0.16);
+  display: none;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.menu-list.is-open {
+  display: flex;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--radius-chip);
+  background: transparent;
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu-item:hover {
+  background: var(--sheet-tint);
+}
+
+.menu-item--danger {
+  color: var(--err);
+  font-weight: 600;
+}
+
+.menu-item--danger:hover {
+  background: var(--err-tint);
+}
+
+.menu-sep {
+  height: 1px;
+  background: var(--grid);
+  margin: 4px 0;
+}
+
+/* Modal próprio acessível (dialog / alertdialog) — nunca alert/confirm/prompt */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(17, 24, 21, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    visibility var(--dur-fast);
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.modal-box {
+  width: min(480px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  background: var(--sheet);
+  border: 1.5px solid var(--ink-2);
+  border-radius: var(--radius-surface);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transform: translateY(8px);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.modal-backdrop.is-open .modal-box {
+  transform: translateY(0);
+}
+
+.modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.modal-title {
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+.modal-body {
+  color: var(--ink-2);
+  font-size: var(--text-base);
+  line-height: 1.5;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 8px;
+  border-top: 1px solid var(--grid);
+}
+
+/* Toast de feedback (sucesso / ação confirmada) */
+.toast-region {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 220;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  min-width: 260px;
+  max-width: min(400px, calc(100vw - 32px));
+  padding: 12px 16px;
+  background: var(--monitor);
+  color: var(--sheet);
+  border-left: 4px solid var(--ok);
+  border-radius: var(--radius-surface);
+  font-size: var(--text-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 10px 24px rgba(17, 24, 21, 0.24);
+  transform: translateY(8px);
+  opacity: 0;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.toast.is-open {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast--warn {
+  border-left-color: #e09a1f;
+}
+
+.toast--err {
+  border-left-color: #e5534b;
+}
+
+/* Estados desenhados como conjunto (§2A.10) */
+.state-card {
+  padding: 32px 24px;
+  background: var(--sheet);
+  border: 1px dashed var(--ink-2);
+  border-radius: var(--radius-surface);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  max-width: 560px;
+}
+
+.state-card--err {
+  border-style: solid;
+  border-color: var(--err);
+  background: var(--err-tint);
+}
+
+.state-card--ok {
+  border-style: solid;
+  border-color: var(--ok);
+  background: var(--ok-tint);
+}
+
+.state-card h3 {
+  font-size: 1.125rem;
+}
+
+.state-card p {
+  font-size: var(--text-sm);
+  color: var(--ink-2);
+  max-width: 52ch;
+}
+
+.state-meta {
+  font-size: var(--text-micro);
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Skeleton com o formato real */
+.skel {
+  background: linear-gradient(90deg, var(--mat) 0%, var(--sheet-tint) 50%, var(--mat) 100%);
+  background-size: 200% 100%;
+  border-radius: var(--radius-chip);
+  animation: decupa-skel 1.4s ease-in-out infinite;
+}
+
+@keyframes decupa-skel {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .toast-region {
+    right: 12px;
+    left: 12px;
+    bottom: calc(var(--mobile-bar-h) + 12px);
+  }
+  .toast {
+    max-width: 100%;
+  }
+}

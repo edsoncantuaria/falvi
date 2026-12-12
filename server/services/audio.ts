@@ -1,8 +1,8 @@
 import { spawn } from 'node:child_process';
 import type { Silence } from '../../shared/types.ts';
+import { PEAKS_PER_SECOND } from '../../shared/limits.ts';
 import { MediaError } from './ffmpeg.ts';
 
-export const PEAKS_PER_SECOND = 8;
 const SAMPLE_RATE = 8000;
 const SAMPLES_PER_PEAK = SAMPLE_RATE / PEAKS_PER_SECOND;
 export const SILENCE_NOISE_DB = -35;

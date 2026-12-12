@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Decupa">
+  <rect width="64" height="64" rx="10" fill="#111815"/>
+  <!-- Gabarito 9:16 com cantoneiras de registro -->
+  <path d="M21 16H16V21M43 16H48V21M21 48H16V43M43 48H48V43" fill="none" stroke="#DCE8E1" stroke-width="3" stroke-linecap="square"/>
+  <rect x="22" y="13" width="20" height="38" rx="1.5" fill="none" stroke="#B7CBC0" stroke-opacity="0.45" stroke-width="1.5"/>
+  <!-- Linha da lâmina de corte -->
+  <line x1="32" y1="9" x2="32" y2="55" stroke="#B04208" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="32" cy="11" r="2.6" fill="#F8FBFA"/>
+</svg>
