@@ -5,7 +5,7 @@
 <h1 align="center">Snipa</h1>
 <p align="center">Transforma uma gravação longa em Shorts 9:16 que você revisa antes de publicar.<br>Para criadores, podcasters e agências de cortes. Ele não publica nada por você.</p>
 <p align="center"><a href="#começo-rápido">Começo rápido</a> · <a href="#o-que-é">O que é</a> · <a href="#configuração">Configuração</a> · <a href="#como-testar">Testes</a> · <a href="LICENSE">Licença</a></p>
-<p align="center">[English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)</p>
+<p align="center"><a href="README.md">English</a> · <b>Português</b> · <a href="README.es.md">Español</a></p>
 <p align="center">
   <img src="https://github.com/edsoncantuaria/snipa/actions/workflows/ci.yml/badge.svg" alt="CI">
   <img src="https://img.shields.io/badge/license-MIT-17517A" alt="MIT">
@@ -87,12 +87,11 @@ Cada corte vira `lote/C01.mp4`, `lote/C01.srt` e `lote/C01.vtt`. Um quadro do re
 
 ## Telas
 
-|                                                          |                                                 |
-| -------------------------------------------------------- | ----------------------------------------------- |
+| Bancada de revisão | Lote 9:16 |
+| --- | --- |
 | ![Bancada de revisão](docs/screenshots/bancada.png)      | ![Lote 9:16](docs/screenshots/lote.png)         |
-| Bancada de revisão                                       | Lote 9:16                                       |
+| Minutos, equipe e recibos | Página inicial |
 | ![Minutos, equipe e recibos](docs/screenshots/conta.png) | ![Página inicial](docs/screenshots/landing.png) |
-| Minutos, equipe e recibos                                | Página inicial                                  |
 
 <p align="center"><img src="docs/screenshots/bancada-mobile.png" width="260" alt="Bancada no celular"><br>Bancada no celular</p>
 

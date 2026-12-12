@@ -5,7 +5,7 @@
 <h1 align="center">Snipa</h1>
 <p align="center">Turns a long recording into 9:16 Shorts that you review before publishing.<br>For creators, podcasters and editing agencies. It does not post anything for you.</p>
 <p align="center"><a href="#quickstart">Quickstart</a> · <a href="#what-it-is">What it is</a> · <a href="#configuration">Configuration</a> · <a href="#how-to-test">Tests</a> · <a href="LICENSE">License</a></p>
-<p align="center">[English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)</p>
+<p align="center"><b>English</b> · <a href="README.pt-BR.md">Português</a> · <a href="README.es.md">Español</a></p>
 <p align="center">
   <img src="https://github.com/edsoncantuaria/snipa/actions/workflows/ci.yml/badge.svg" alt="CI">
   <img src="https://img.shields.io/badge/license-MIT-17517A" alt="MIT">
@@ -87,12 +87,11 @@ Each cut becomes `lote/C01.mp4`, `lote/C01.srt` and `lote/C01.vtt`. A frame of t
 
 ## Screenshots
 
-|                                                           |                                               |
-| --------------------------------------------------------- | --------------------------------------------- |
+| Review bench | 9:16 batch |
+| --- | --- |
 | ![Review bench](docs/screenshots/bancada.png)             | ![9:16 batch](docs/screenshots/lote.png)      |
-| Review bench                                              | 9:16 batch                                    |
+| Minutes, team and receipts | Landing page |
 | ![Minutes, team and receipts](docs/screenshots/conta.png) | ![Landing page](docs/screenshots/landing.png) |
-| Minutes, team and receipts                                | Landing page                                  |
 
 <p align="center"><img src="docs/screenshots/bancada-mobile.png" width="260" alt="Bench on a phone"><br>Bench on a phone</p>
 
