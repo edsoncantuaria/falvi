@@ -10,7 +10,7 @@
   font-size: 1.125rem;
   letter-spacing: -0.02em;
   color: var(--ink);
-  min-height: 44px;
+  min-height: 40px;
 }
 
 .brand-mark {
@@ -38,7 +38,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: 40px;
   padding: 0 18px;
   border-radius: var(--radius-btn);
   border: 1px solid var(--ink-2);
@@ -124,14 +124,14 @@
 }
 
 .btn-sm {
-  min-height: 44px;
+  min-height: 40px;
   padding: 0 14px;
   font-size: var(--text-sm);
 }
 
 .btn-icon {
   min-width: 44px;
-  min-height: 44px;
+  min-height: 40px;
   padding: 0;
 }
 
@@ -224,7 +224,7 @@
 .select,
 .textarea {
   width: 100%;
-  min-height: 44px;
+  min-height: 40px;
   padding: 10px 12px;
   border: 1.5px solid var(--ink-2);
   border-radius: var(--radius-surface);
@@ -395,7 +395,7 @@
   align-items: center;
   gap: 10px;
   width: 100%;
-  min-height: 44px;
+  min-height: 40px;
   padding: 8px 12px;
   border: 0;
   border-radius: var(--radius-chip);

@@ -1,4 +1,5 @@
 <template>
+  <div class="landing-root">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <header class="landing-header">
     <div class="landing-header-inner">
@@ -98,6 +99,7 @@
       </div>
     </div>
   </footer>
+  </div>
 </template>
 
 <script setup lang="ts">

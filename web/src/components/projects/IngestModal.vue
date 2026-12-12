@@ -20,17 +20,14 @@
         placeholder="Ex.: Mesa Aberta"
         hint="Quem tem acesso só a um cliente vê apenas os vídeos dele."
       />
-      <div class="field">
-        <label class="field-label" for="ingest-file">Arquivo .mp4, .mov ou .mkv de até 4 GB</label>
-        <input
-          id="ingest-file"
-          class="input"
-          type="file"
-          accept=".mp4,.mov,.mkv,video/*"
-          :aria-invalid="Boolean(errors.file)"
-          aria-describedby="ingest-file-err"
-          @change="file = ($event.target as HTMLInputElement).files?.[0] ?? null"
-        />
+      <FileField
+        id="ingest-file"
+        v-model="file"
+        label="Arquivo .mp4, .mov ou .mkv de até 4 GB"
+        accept=".mp4,.mov,.mkv,video/*"
+        :invalid="Boolean(errors.file)"
+        described-by="ingest-file-err"
+      >
         <span
           id="ingest-file-err"
           class="field-error"
@@ -38,21 +35,18 @@
           role="alert"
           >{{ errors.file }}</span
         >
-      </div>
-      <div class="field">
-        <label class="field-label" for="ingest-subs">Legenda .srt ou .vtt (opcional)</label>
-        <input
-          id="ingest-subs"
-          class="input"
-          type="file"
-          accept=".srt,.vtt"
-          aria-describedby="ingest-subs-hint"
-          @change="subs = ($event.target as HTMLInputElement).files?.[0] ?? null"
-        />
+      </FileField>
+      <FileField
+        id="ingest-subs"
+        v-model="subs"
+        label="Legenda .srt ou .vtt (opcional)"
+        accept=".srt,.vtt"
+        described-by="ingest-subs-hint"
+      >
         <span id="ingest-subs-hint" class="field-hint"
           >Com a legenda, os cortes saem das pausas do áudio e nenhuma transcrição por IA é usada.</span
         >
-      </div>
+      </FileField>
       <p v-if="failure" class="field-error is-visible" role="alert">{{ failure }}</p>
       <div class="modal-actions">
         <button type="button" class="btn btn-secondary" @click="emit('close')">Cancelar</button>
@@ -70,6 +64,7 @@ import { checkTitle, hasErrors } from '../../lib/validate.ts';
 import { startUpload } from '../../state/uploads.ts';
 import ModalDialog from '../ui/ModalDialog.vue';
 import TextField from '../ui/TextField.vue';
+import FileField from '../ui/FileField.vue';
 
 defineProps<{ open: boolean }>();
 const emit = defineEmits<{ close: []; sent: [] }>();
