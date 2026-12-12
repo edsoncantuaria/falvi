@@ -16,7 +16,7 @@
             id="project-search"
             v-model="query"
             class="input"
-            type="search"
+            type="text" inputmode="search"
             placeholder="Título ou arquivo"
           />
         </div>

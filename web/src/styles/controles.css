@@ -23,7 +23,7 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 44px;
+  min-height: 40px;
   padding: 0 16px;
   border: 1px solid var(--ink-2);
   border-bottom-width: 3px;
@@ -89,7 +89,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  min-height: 44px;
+  min-height: 40px;
   padding: 0 4px;
   border: 0;
   background: transparent;
@@ -162,7 +162,7 @@
   justify-content: space-between;
   gap: 12px;
   width: 100%;
-  min-height: 44px;
+  min-height: 40px;
   padding: 0 14px;
   border: 1px solid var(--ink-2);
   border-bottom-width: 3px;
@@ -207,7 +207,7 @@
 .sel-list li {
   display: flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 40px;
   padding: 0 12px;
   border-radius: 4px;
   font-size: var(--text-sm);

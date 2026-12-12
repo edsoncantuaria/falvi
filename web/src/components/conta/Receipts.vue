@@ -13,7 +13,7 @@
           id="invoice-search"
           v-model="query"
           class="input"
-          type="search"
+          type="text" inputmode="search"
           placeholder="Código ou plano"
         />
       </div>

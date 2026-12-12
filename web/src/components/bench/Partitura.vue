@@ -26,7 +26,7 @@
             id="transcript-search"
             v-model="query"
             class="input"
-            type="search"
+            type="text" inputmode="search"
             placeholder="Buscar palavra"
           />
         </div>

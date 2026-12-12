@@ -1,3 +1,23 @@
+.landing-root {
+  --mat: #0d3452;
+  --mat-deep: #0a2a43;
+  --sheet: #113a5c;
+  --sheet-tint: #174a73;
+  --grid: #2e648f;
+  --ink: #eef5f9;
+  --ink-2: #bcd0de;
+  --cut-tint: #1d425f;
+  --ok-tint: #11505a;
+  --warn-tint: #3f4a43;
+  --err-tint: #4d2b52;
+  background-color: var(--mat);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+  min-height: 100dvh;
+}
+
 /* Snipa — Landing page (tapete de corte + scroll reversível Crop & Slice) */
 
 .landing-header {
@@ -5,7 +25,7 @@
   top: 0;
   z-index: 60;
   padding-inline: 32px;
-  background: rgba(23, 81, 122, 0.94);
+  background: rgba(13, 52, 82, 0.94);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--grid);
 }
