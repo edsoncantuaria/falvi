@@ -26,27 +26,37 @@ export function videoFilter(crop: number): string {
   return `crop=w=floor(ih*9/16/2)*2:h=ih:x='min(iw-ow,round(iw*${x}))':y=0,scale=${OUTPUT.width}:${OUTPUT.height},ass=captions.ass`;
 }
 
-async function renderClip(ctx: RenderContext, cut: Cut, dir: string): Promise<void> {
-  const files = new ProjectFiles(ctx.dataDir, ctx.project.id);
-  const clipDir = join(dir, cut.code);
-  mkdirSync(clipDir, { recursive: true });
-  const lines = captionLines(ctx.project.cues, cut);
-  writeFileSync(join(clipDir, 'captions.ass'), toAss(lines, ctx.settings.style));
+export interface ClipJob {
+  /** Arquivo de vídeo de origem. */
+  source: string;
+  cut: Pick<Cut, 'code' | 'start' | 'end' | 'crop'>;
+  cues: Cue[];
+  settings: RenderSettings;
+  /** Pasta que recebe <código>.mp4, .srt e .vtt. */
+  dir: string;
+}
+
+/** Gera o mp4 9:16 legendado, o .srt e o .vtt de um corte. Não depende do banco: o servidor e a linha de comando usam o mesmo caminho. */
+export async function encodeClip(job: ClipJob, onSeconds?: (seconds: number) => void): Promise<void> {
+  const { cut, dir } = job;
+  const workDir = join(dir, cut.code);
+  mkdirSync(workDir, { recursive: true });
+  const lines = captionLines(job.cues, cut);
+  writeFileSync(join(workDir, 'captions.ass'), toAss(lines, job.settings.style));
   writeFileSync(join(dir, `${cut.code}.srt`), toSrt(lines));
   writeFileSync(join(dir, `${cut.code}.vtt`), toVtt(lines));
-  const length = cut.end - cut.start;
   await runFfmpeg(
     [
       '-ss',
       String(cut.start),
       '-t',
-      String(length),
+      String(cut.end - cut.start),
       '-i',
-      files.source(ctx.project.file),
+      job.source,
       '-vf',
       videoFilter(cut.crop),
       '-r',
-      String(ctx.settings.fps),
+      String(job.settings.fps),
       '-af',
       `loudnorm=I=${OUTPUT.loudness}:TP=-1.5:LRA=11`,
       '-c:v',
@@ -65,12 +75,26 @@ async function renderClip(ctx: RenderContext, cut: Cut, dir: string): Promise<vo
       '+faststart',
       join(dir, `${cut.code}.mp4`),
     ],
+    onSeconds,
+    workDir,
+  );
+}
+
+function renderClip(ctx: RenderContext, cut: Cut, dir: string): Promise<void> {
+  const length = cut.end - cut.start;
+  return encodeClip(
+    {
+      source: new ProjectFiles(ctx.dataDir, ctx.project.id).source(ctx.project.file),
+      cut,
+      cues: ctx.project.cues,
+      settings: ctx.settings,
+      dir,
+    },
     (s) =>
       renders.setClip(ctx.db, ctx.renderId, cut.id, {
         state: 'rendering',
         pct: Math.min(99, Math.round((s / length) * 100)),
       }),
-    clipDir,
   );
 }
 

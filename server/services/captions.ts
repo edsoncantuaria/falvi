@@ -114,9 +114,9 @@ function event(start: number, end: number, text: string): string {
 export function toCsv(cuts: Cut[]): string {
   const rows = cuts.map(
     (c) =>
-      `${c.code},${tc(c.start)},${tc(c.end)},${(c.end - c.start).toFixed(1)},"${c.title.replace(/"/g, '""')}"`,
+      `${c.code},${tc(c.start)},${tc(c.end)},${(c.end - c.start).toFixed(1)},${c.crop.toFixed(4)},"${c.title.replace(/"/g, '""')}"`,
   );
-  return ['codigo,entrada,saida,duracao_s,titulo', ...rows].join('\n');
+  return ['codigo,entrada,saida,duracao_s,recorte,titulo', ...rows].join('\n');
 }
 
 const frames = (seconds: number, fps: number): string => {
