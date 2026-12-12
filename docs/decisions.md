@@ -33,5 +33,5 @@ em linhas, porque a largura não comporta a proporção exata.
 
 ## Código
 
-`medir_codigo.py`: 75 arquivos de produção, nenhum acima de 300 linhas, sem escapes de tipo, sem
+`medir_codigo.py`: nenhum arquivo de produção acima de 300 linhas, sem escapes de tipo, sem
 depuração e sem TODO. Não houve refatoração estrutural a registrar com antes e depois.
