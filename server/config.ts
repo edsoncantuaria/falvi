@@ -11,6 +11,7 @@ const schema = z.object({
   DATA_DIR: z.string().default('./data'),
   SESSION_DAYS: z.coerce.number().default(30),
   COOKIE_SECURE: flag,
+  TRUST_PROXY: flag,
   FREE_TRIAL_MINUTES: z.coerce.number().default(30),
   RATE_LIMIT_PER_MINUTE: z.coerce.number().default(10),
 

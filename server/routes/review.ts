@@ -2,7 +2,7 @@ import { Hono } from 'hono';
 import { z } from 'zod';
 import { requireAuth, requireCan } from '../auth/middleware.ts';
 import { hashToken, newToken } from '../auth/crypto.ts';
-import { rateLimit } from '../auth/rate-limit.ts';
+import { limits, rateLimit } from '../auth/rate-limit.ts';
 import * as projects from '../db/projects.ts';
 import type { Deps } from '../deps.ts';
 import { HttpError, appUrl, readBody, type Env } from '../http.ts';
@@ -34,7 +34,7 @@ export function reviewLinkRoutes(deps: Deps): Hono<Env> {
 /** Rotas públicas da revisão: o token do link é a única credencial e só alcança cortes aprovados. */
 export function reviewRoutes(deps: Deps): Hono<Env> {
   const app = new Hono<Env>();
-  app.use(rateLimit('review', deps.config.RATE_LIMIT_PER_MINUTE * 6, deps.now));
+  app.use(rateLimit('review', limits(deps, 6)));
 
   const projectFor = (token: string): NonNullable<ReturnType<typeof projects.getProject>> => {
     const link = deps.db.get<{ project_id: string }>(
@@ -65,8 +65,11 @@ export function reviewRoutes(deps: Deps): Hono<Env> {
   app.post('/:token/cuts/:cutId', async (c) => {
     const row = projectFor(c.req.param('token'));
     const body = await readBody(c, z.object({ decision: z.enum(['aprovado', 'descartado']) }));
-    const cut = projects.updateCut(deps.db, row.id, c.req.param('cutId'), { status: body.decision });
-    if (!cut) throw new HttpError(404, 'DEC-404', 'Corte não encontrado.');
+    // o link decide só o que ele mostra: um corte que ainda é sugestão não saiu da bancada
+    const current = projects.getCut(deps.db, row.id, c.req.param('cutId'));
+    if (!current || current.status === 'sugerido')
+      throw new HttpError(404, 'DEC-404', 'Corte não encontrado.');
+    const cut = projects.updateCut(deps.db, row.id, current.id, { status: body.decision });
     return c.json(cut);
   });
 

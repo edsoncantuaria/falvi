@@ -4,7 +4,7 @@ import { MAX_INSTALLMENTS, MIN_INSTALLMENTS, PLANS, SPLIT_PARTS } from '../../sh
 import type { MinutesBalance, PlanId } from '../../shared/types.ts';
 import type { Principal } from '../auth/policy.ts';
 import { requireAuth, requireCan } from '../auth/middleware.ts';
-import { rateLimit } from '../auth/rate-limit.ts';
+import { limits, rateLimit } from '../auth/rate-limit.ts';
 import * as billing from '../db/billing.ts';
 import * as projects from '../db/projects.ts';
 import type { Deps } from '../deps.ts';
@@ -77,31 +77,26 @@ export function billingRoutes(deps: Deps): Hono<Env> {
     }
   }
 
-  app.post(
-    '/checkout',
-    requireCan('billing'),
-    rateLimit('checkout', deps.config.RATE_LIMIT_PER_MINUTE, deps.now),
-    async (c) => {
-      const body = await readBody(c, checkoutSchema);
-      if (!deps.activePayment)
-        throw new HttpError(
-          503,
-          'DEC-503',
-          'O pagamento não está configurado neste servidor. Fale com quem administra o Decupa.',
-        );
-      const { firstPaymentId } = billing.createOrder(deps.db, {
-        ...body,
-        workspaceId: c.get('principal').workspaceId,
-        now: deps.now(),
-      });
-      try {
-        return c.json(await openCheckout(c.get('principal'), firstPaymentId), 201);
-      } catch (error) {
-        billing.discardPayment(deps.db, firstPaymentId);
-        throw error;
-      }
-    },
-  );
+  app.post('/checkout', requireCan('billing'), rateLimit('checkout', limits(deps)), async (c) => {
+    const body = await readBody(c, checkoutSchema);
+    if (!deps.activePayment)
+      throw new HttpError(
+        503,
+        'DEC-503',
+        'O pagamento não está configurado neste servidor. Fale com quem administra o Decupa.',
+      );
+    const { firstPaymentId } = billing.createOrder(deps.db, {
+      ...body,
+      workspaceId: c.get('principal').workspaceId,
+      now: deps.now(),
+    });
+    try {
+      return c.json(await openCheckout(c.get('principal'), firstPaymentId), 201);
+    } catch (error) {
+      billing.discardPayment(deps.db, firstPaymentId);
+      throw error;
+    }
+  });
 
   /** Paga uma cobrança que já existe (o restante de uma compra em partes, ou uma tentativa abandonada). */
   app.post('/payments/:id/charge', requireCan('billing'), async (c) =>

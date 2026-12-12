@@ -1,7 +1,7 @@
 import { Hono } from 'hono';
 import { deleteCookie, getCookie, setCookie } from 'hono/cookie';
 import { z } from 'zod';
-import { rateLimit } from '../auth/rate-limit.ts';
+import { limits, rateLimit } from '../auth/rate-limit.ts';
 import { hashPassword, verifyPassword } from '../auth/crypto.ts';
 import { SESSION_COOKIE, currentPrincipal, requireAuth, requireCan } from '../auth/middleware.ts';
 import type { Principal } from '../auth/policy.ts';
@@ -19,7 +19,7 @@ const DUMMY_HASH = `${'0'.repeat(32)}:${'0'.repeat(128)}`;
 
 export function authRoutes(deps: Deps): Hono<Env> {
   const app = new Hono<Env>();
-  const limit = rateLimit('auth', deps.config.RATE_LIMIT_PER_MINUTE, deps.now);
+  const limit = rateLimit('auth', limits(deps));
   const ttl = deps.config.SESSION_DAYS * DAY;
 
   const open = (c: Parameters<typeof setCookie>[0], userId: string): void => {

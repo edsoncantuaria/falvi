@@ -92,6 +92,27 @@ describe('cadastro e login', () => {
     );
     expect(statuses).toEqual([401, 401, 401, 429]);
   });
+
+  it('não se deixa contornar trocando User-Agent ou X-Forwarded-For sem proxy declarado', async () => {
+    h = makeHarness();
+    h.deps.config.RATE_LIMIT_PER_MINUTE = 2;
+    const limited = (await import('../server/app.ts')).createApp(h.deps);
+    const statuses: number[] = [];
+    for (let i = 0; i < 3; i += 1) {
+      const res = await limited.request('/api/auth/login', {
+        method: 'POST',
+        headers: {
+          origin: 'http://localhost:8787',
+          'content-type': 'application/json',
+          'user-agent': `robo-${i}`,
+          'x-forwarded-for': `10.0.0.${i}`,
+        },
+        body: JSON.stringify({ email: 'a@b.com', password: 'x' }),
+      });
+      statuses.push(res.status);
+    }
+    expect(statuses).toEqual([401, 401, 429]);
+  });
 });
 
 describe('recuperação de senha', () => {

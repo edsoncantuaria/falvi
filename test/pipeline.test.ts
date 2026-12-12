@@ -321,6 +321,8 @@ describe('lote 9:16', () => {
       (await anon.json('POST', `/api/review/${token}/cuts/${(cuts[0] as Cut).id}`, { decision: 'aprovado' }))
         .status,
     ).toBe(200);
+    const unlisted = `/api/review/${token}/cuts/${(cuts[1] as Cut).id}`;
+    expect((await anon.json('POST', unlisted, { decision: 'aprovado' })).status).toBe(404);
     expect((await client.json<ProjectDetail>('GET', `/api/projects/${id}`)).body.cutsOk).toBe(1);
     h.clock.now += 8 * 86_400_000;
     expect((await anon.json('GET', `/api/review/${token}`)).status).toBe(404);

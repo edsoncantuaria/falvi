@@ -6,7 +6,7 @@ import { Hono } from 'hono';
 import { z } from 'zod';
 import { MAX_VIDEO_BYTES } from '../../shared/limits.ts';
 import type { ProjectDetail } from '../../shared/types.ts';
-import { rateLimit } from '../auth/rate-limit.ts';
+import { limits, rateLimit } from '../auth/rate-limit.ts';
 import { seesClient } from '../auth/policy.ts';
 import { requireAuth, requireCan } from '../auth/middleware.ts';
 import * as projects from '../db/projects.ts';
@@ -58,25 +58,20 @@ export function projectRoutes(deps: Deps): Hono<Env> {
     return c.json(rows.map((r) => projects.summarize(deps.db, r)));
   });
 
-  app.post(
-    '/',
-    requireCan('upload'),
-    rateLimit('upload', deps.config.RATE_LIMIT_PER_MINUTE * 2, deps.now),
-    async (c) => {
-      const p = c.get('principal');
-      const body = await readBody(c, createSchema);
-      const client = p.role === 'Dona' || p.space === 'Todos os clientes' ? body.client : p.space;
-      const id = projects.createProject(deps.db, {
-        workspaceId: p.workspaceId,
-        title: body.title,
-        client,
-        file: body.file,
-        now: deps.now(),
-      });
-      files(id).ensure();
-      return c.json({ id }, 201);
-    },
-  );
+  app.post('/', requireCan('upload'), rateLimit('upload', limits(deps, 2)), async (c) => {
+    const p = c.get('principal');
+    const body = await readBody(c, createSchema);
+    const client = p.role === 'Dona' || p.space === 'Todos os clientes' ? body.client : p.space;
+    const id = projects.createProject(deps.db, {
+      workspaceId: p.workspaceId,
+      title: body.title,
+      client,
+      file: body.file,
+      now: deps.now(),
+    });
+    files(id).ensure();
+    return c.json({ id }, 201);
+  });
 
   app.put('/:id/subtitles', requireCan('upload'), async (c) => {
     const row = projectOf(deps, c);

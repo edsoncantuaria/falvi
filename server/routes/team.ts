@@ -1,7 +1,7 @@
 import { Hono } from 'hono';
 import { z } from 'zod';
 import { ALL_SPACES } from '../auth/policy.ts';
-import { rateLimit } from '../auth/rate-limit.ts';
+import { limits, rateLimit } from '../auth/rate-limit.ts';
 import { hashPassword } from '../auth/crypto.ts';
 import { SESSION_COOKIE, requireAuth, requireCan } from '../auth/middleware.ts';
 import { setCookie } from 'hono/cookie';
@@ -24,49 +24,44 @@ export function teamRoutes(deps: Deps): Hono<Env> {
     return c.json([ALL_SPACES, ...rows.map((r) => r.client)]);
   });
 
-  app.post(
-    '/',
-    requireCan('team'),
-    rateLimit('invite', deps.config.RATE_LIMIT_PER_MINUTE, deps.now),
-    async (c) => {
-      const p = c.get('principal');
-      const body = await readBody(
-        c,
-        z.object({
-          email,
-          role: z.enum(['Editor', 'Revisor'], 'Escolha o papel.'),
-          space: z.string().trim().min(1).max(80),
-        }),
-      );
-      const result = accounts.inviteMember(deps.db, {
-        workspaceId: p.workspaceId,
-        email: body.email,
-        role: body.role,
-        space: body.space,
-        now: deps.now(),
+  app.post('/', requireCan('team'), rateLimit('invite', limits(deps)), async (c) => {
+    const p = c.get('principal');
+    const body = await readBody(
+      c,
+      z.object({
+        email,
+        role: z.enum(['Editor', 'Revisor'], 'Escolha o papel.'),
+        space: z.string().trim().min(1).max(80),
+      }),
+    );
+    const result = accounts.inviteMember(deps.db, {
+      workspaceId: p.workspaceId,
+      email: body.email,
+      role: body.role,
+      space: body.space,
+      now: deps.now(),
+    });
+    if (result === 'exists')
+      throw new HttpError(409, 'DEC-409', 'Esta pessoa já está na equipe ou já tem conta.', {
+        email: 'Esta pessoa já está na equipe ou já tem conta.',
       });
-      if (result === 'exists')
-        throw new HttpError(409, 'DEC-409', 'Esta pessoa já está na equipe ou já tem conta.', {
-          email: 'Esta pessoa já está na equipe ou já tem conta.',
-        });
-      try {
-        await deps.mailer.send({
-          to: body.email,
-          subject: `${p.name} convidou você para o Decupa`,
-          text: `Você foi convidado(a) para ${p.workspaceName} como ${body.role}. Crie sua senha em até 7 dias:\n\n${appUrl(deps, `/convite/${result.token}`)}`,
-        });
-      } catch (error) {
-        console.error('falha ao enviar convite', error);
-        accounts.removeMember(deps.db, p.workspaceId, result.member.id);
-        throw new HttpError(
-          503,
-          'DEC-503',
-          'Não foi possível enviar o convite por e-mail agora. Tente de novo em alguns minutos.',
-        );
-      }
-      return c.json(result.member, 201);
-    },
-  );
+    try {
+      await deps.mailer.send({
+        to: body.email,
+        subject: `${p.name} convidou você para o Decupa`,
+        text: `Você foi convidado(a) para ${p.workspaceName} como ${body.role}. Crie sua senha em até 7 dias:\n\n${appUrl(deps, `/convite/${result.token}`)}`,
+      });
+    } catch (error) {
+      console.error('falha ao enviar convite', error);
+      accounts.removeMember(deps.db, p.workspaceId, result.member.id);
+      throw new HttpError(
+        503,
+        'DEC-503',
+        'Não foi possível enviar o convite por e-mail agora. Tente de novo em alguns minutos.',
+      );
+    }
+    return c.json(result.member, 201);
+  });
 
   app.patch('/:id', requireCan('team'), async (c) => {
     const body = await readBody(c, z.object({ role: z.enum(['Editor', 'Revisor']) }));
@@ -87,7 +82,7 @@ export function teamRoutes(deps: Deps): Hono<Env> {
 /** Rotas públicas do convite: quem recebe o link ainda não tem conta. */
 export function inviteRoutes(deps: Deps): Hono<Env> {
   const app = new Hono<Env>();
-  const limit = rateLimit('invite-accept', deps.config.RATE_LIMIT_PER_MINUTE, deps.now);
+  const limit = rateLimit('invite-accept', limits(deps));
 
   app.get('/:token', limit, (c) => {
     const info = accounts.inviteInfo(deps.db, c.req.param('token'), deps.now());
