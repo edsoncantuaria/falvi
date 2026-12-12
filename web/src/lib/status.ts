@@ -2,14 +2,14 @@ import type { CutStatus, ProjectStatus } from '@shared/types.ts';
 
 export const cutChip: Record<CutStatus, string> = {
   aprovado: 'cut-chip--ok',
-  revisando: 'cut-chip--active',
+  revisando: 'cut-chip--warn',
   sugerido: 'cut-chip--warn',
   descartado: 'cut-chip--err',
 };
 
 export const projectChip: Record<ProjectStatus, string> = {
   exportado: 'cut-chip--ok',
-  revisando: 'cut-chip--active',
+  revisando: 'cut-chip--warn',
   sugerido: 'cut-chip--warn',
   processando: 'cut-chip--active',
   enviando: 'cut-chip--active',

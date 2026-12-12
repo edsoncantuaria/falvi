@@ -70,7 +70,7 @@
     </div>
     <div class="strip-status">
       <span v-if="off" class="cut-chip">fora do lote</span>
-      <span v-else-if="!clip" class="cut-chip cut-chip--warn">pronto para renderizar</span>
+      <span v-else-if="!clip" class="cut-chip cut-chip--ok">pronto para renderizar</span>
       <template v-else-if="clip.state === 'rendering' || clip.state === 'queued'">
         <span class="cut-chip cut-chip--active tabular">{{
           clip.state === 'queued' ? 'na fila' : `renderizando ${clip.pct}%`

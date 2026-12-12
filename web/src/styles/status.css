@@ -1,0 +1,130 @@
+/* Trio semântico: pronto, revisar e descartado têm forma própria além da cor */
+:root {
+  --icon-ok: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.6'%3E%3Cpath d='M2.5 8.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E");
+  --icon-warn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.8'%3E%3Cpath d='M1 8s2.5-4.5 7-4.5S15 8 15 8s-2.5 4.5-7 4.5S1 8 1 8z'/%3E%3Ccircle cx='8' cy='8' r='1.7' fill='black'/%3E%3C/svg%3E");
+  --icon-err: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2.6'%3E%3Cpath d='M3.5 3.5l9 9M12.5 3.5l-9 9'/%3E%3C/svg%3E");
+}
+
+.cut-chip--ok::before,
+.cut-chip--warn::before,
+.cut-chip--err::before,
+.cut-tab::before,
+.mestre-cut::after,
+.toast::before,
+.state-card--ok h3::before,
+.state-card--err h3::before,
+.honesty-dot {
+  content: '';
+  flex: none;
+  width: 12px;
+  height: 12px;
+  background-color: currentColor;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+/* revisar é o padrão de abas e marcas da régua; pronto e descartado sobrescrevem */
+.cut-chip--warn,
+.cut-tab,
+.mestre-cut,
+.toast--warn {
+  --icon: var(--icon-warn);
+}
+
+.cut-chip--ok,
+.cut-tab.cut-tab--aprovado,
+.mestre-cut.mestre-cut--aprovado,
+.toast,
+.state-card--ok,
+.honesty-dot {
+  --icon: var(--icon-ok);
+}
+
+.cut-chip--err,
+.cut-tab.cut-tab--descartado,
+.mestre-cut.mestre-cut--descartado,
+.toast.toast--err,
+.state-card--err,
+.honesty-dot.honesty-dot--no {
+  --icon: var(--icon-err);
+}
+
+.toast.toast--warn {
+  --icon: var(--icon-warn);
+}
+
+.cut-tab::before {
+  display: inline-block;
+  margin-right: 5px;
+  vertical-align: -1px;
+  background-color: var(--warn);
+}
+
+.cut-tab--aprovado::before {
+  background-color: var(--ok);
+}
+
+.cut-tab--descartado::before {
+  background-color: var(--err-text);
+}
+
+/* sobre a aba selecionada (clara) o ícone usa a tinta escura */
+.cut-tab[aria-pressed='true']::before {
+  background-color: var(--sheet);
+}
+
+.mestre-cut::after {
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  margin-left: -6px;
+  background-color: var(--warn);
+  pointer-events: none;
+}
+
+.mestre-cut--aprovado::after {
+  background-color: var(--ok);
+}
+
+.mestre-cut--descartado::after {
+  background-color: var(--err-text);
+}
+
+.mestre-cut.is-selected::after {
+  background-color: var(--on-cut);
+}
+
+.toast {
+  justify-content: flex-start;
+}
+
+.toast::before {
+  background-color: var(--ok);
+}
+
+.toast--warn::before {
+  background-color: var(--warn);
+}
+
+.toast--err::before {
+  background-color: var(--err-text);
+}
+
+.state-card--ok h3::before,
+.state-card--err h3::before {
+  display: inline-block;
+  margin-right: 8px;
+  background-color: var(--ok);
+}
+
+.state-card--err h3::before {
+  background-color: var(--err-text);
+}
+
+.honesty-dot {
+  margin-top: 4px;
+  background-color: var(--ok);
+}
+
+.honesty-dot--no {
+  background-color: var(--err-text);
+}

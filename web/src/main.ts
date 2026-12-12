@@ -14,5 +14,6 @@ import './styles/lote.css';
 import './styles/conta.css';
 import './styles/auth.css';
 import './styles/extra.css';
+import './styles/status.css';
 
 createApp(App).use(router).mount('#app');
