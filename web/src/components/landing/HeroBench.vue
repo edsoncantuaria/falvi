@@ -77,64 +77,60 @@
           <b>{{ c.code }}</b><span>{{ c.title }}</span>
         </button>
       </div>
-      <div
-        class="hero-fiada"
-        role="group"
-        aria-label="Partitura do corte: quadro, onda e palavras na mesma escala de tempo"
-      >
-        <div class="fiada is-active">
-          <div class="fiada-side">
-            <span class="fiada-tc tabular">{{ tc(cut.start) }}</span>
-            <span class="fiada-thumb"
-              ><img :src="frame.src" alt="" draggable="false" /><i
-                :style="{ left: `${(crop * 100).toFixed(1)}%` }"
-              ></i
-            ></span>
+    </div>
+    <div
+      class="hero-fiada"
+      role="group"
+      aria-label="Partitura do corte: quadro, onda e palavras na mesma escala de tempo"
+    >
+      <div class="fiada is-active">
+        <div class="fiada-side">
+          <span class="fiada-tc tabular">{{ tc(cut.start) }}</span>
+          <span class="fiada-thumb"
+            ><img :src="frame.src" alt="" draggable="false" /><i
+              :style="{ left: `${(crop * 100).toFixed(1)}%` }"
+            ></i
+          ></span>
+        </div>
+        <div class="fiada-band" style="--w: 100%">
+          <div class="fiada-ticks tabular" aria-hidden="true">
+            <i v-for="t in ticks" :key="t.at" :class="{ 'is-major': t.major }" :style="{ left: `${t.left}%` }"
+              ><span v-if="t.label">{{ t.label }}</span></i
+            >
           </div>
-          <div class="fiada-band" style="--w: 100%">
-            <div class="fiada-ticks tabular" aria-hidden="true">
-              <i
-                v-for="t in ticks"
-                :key="t.at"
-                :class="{ 'is-major': t.major }"
-                :style="{ left: `${t.left}%` }"
-                ><span v-if="t.label">{{ t.label }}</span></i
-              >
-            </div>
-            <div class="fiada-body">
-              <div class="fiada-wavebox">
-                <svg
-                  class="fiada-wave"
-                  :viewBox="`0 0 ${bars.length * 4} 34`"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                >
-                  <path :d="wave" />
-                </svg>
-              </div>
-              <p class="fiada-words">
-                <span
-                  v-for="w in words"
-                  :key="w.start"
-                  class="word"
-                  :class="{ 'is-now': time >= w.start && time < w.end }"
-                  :style="{ flexGrow: (w.end - w.start).toFixed(3) }"
-                  >{{ w.text }}</span
-                >
-              </p>
-              <div class="fiada-cut has-in" style="left: 0; right: 0">
-                <span class="trim trim--in" aria-hidden="true"><i></i></span>
-              </div>
-              <i
-                class="fiada-head"
-                :hidden="headAt < 0 || headAt > 1"
-                :style="{ left: `${(headAt * 100).toFixed(2)}%` }"
+          <div class="fiada-body">
+            <div class="fiada-wavebox">
+              <svg
+                class="fiada-wave"
+                :viewBox="`0 0 ${bars.length * 4} 34`"
+                preserveAspectRatio="none"
                 aria-hidden="true"
-              ></i>
+              >
+                <path :d="wave" />
+              </svg>
             </div>
-            <div class="fiada-foot">
-              <span class="flag tabular" style="left: 0">Entrada {{ tc(cut.start) }}</span>
+            <p class="fiada-words">
+              <span
+                v-for="w in words"
+                :key="w.start"
+                class="word"
+                :class="{ 'is-now': time >= w.start && time < w.end }"
+                :style="{ flexGrow: (w.end - w.start).toFixed(3) }"
+                >{{ w.text }}</span
+              >
+            </p>
+            <div class="fiada-cut has-in" style="left: 0; right: 0">
+              <span class="trim trim--in" aria-hidden="true"><i></i></span>
             </div>
+            <i
+              class="fiada-head"
+              :hidden="headAt < 0 || headAt > 1"
+              :style="{ left: `${(headAt * 100).toFixed(2)}%` }"
+              aria-hidden="true"
+            ></i>
+          </div>
+          <div class="fiada-foot">
+            <span class="flag tabular" style="left: 0">Entrada {{ tc(cut.start) }}</span>
           </div>
         </div>
       </div>

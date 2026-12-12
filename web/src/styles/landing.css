@@ -5,7 +5,7 @@
   top: 0;
   z-index: 60;
   padding-inline: 32px;
-  background: rgba(220, 232, 225, 0.92);
+  background: rgba(23, 81, 122, 0.94);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--grid);
 }
@@ -43,7 +43,7 @@
 
 .landing-nav a:hover {
   color: var(--ink);
-  background: rgba(18, 32, 27, 0.06);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .landing-header-actions {
@@ -209,8 +209,8 @@ img.stage-scene {
   right: 8px;
   bottom: 12px;
   padding: 8px;
-  background: rgba(17, 24, 21, 0.9);
-  color: var(--sheet);
+  background: rgba(13, 17, 20, 0.9);
+  color: var(--ink);
   font-size: 13px;
   font-weight: 700;
   line-height: 1.3;
@@ -231,7 +231,7 @@ img.stage-scene {
   background: var(--monitor);
   border-radius: var(--radius-surface);
   overflow: hidden;
-  border: 1px solid #26352e;
+  border: 1px solid #2a3a45;
 }
 
 .stage-scene {
@@ -251,7 +251,7 @@ img.stage-scene {
   width: 31.6%;
   border: 2.5px solid var(--cut);
   border-radius: 2px;
-  box-shadow: 0 0 0 9999px rgba(17, 24, 21, 0.56);
+  box-shadow: 0 0 0 9999px rgba(13, 17, 20, 0.56);
   transform: translateX(108%);
   transition: transform var(--dur-base) var(--ease-out);
   pointer-events: none;
@@ -262,7 +262,7 @@ img.stage-scene {
   position: absolute;
   width: 12px;
   height: 12px;
-  border-color: var(--sheet);
+  border-color: var(--ink);
   border-style: solid;
 }
 
@@ -292,8 +292,8 @@ img.stage-scene {
   top: 8px;
   left: 8px;
   padding: 2px 6px;
-  background: rgba(17, 24, 21, 0.88);
-  color: var(--sheet);
+  background: rgba(13, 17, 20, 0.88);
+  color: var(--ink);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -306,8 +306,8 @@ img.stage-scene {
   right: 8px;
   bottom: 14px;
   padding: 6px 8px;
-  background: rgba(17, 24, 21, 0.88);
-  color: var(--sheet);
+  background: rgba(13, 17, 20, 0.88);
+  color: var(--ink);
   font-size: 12px;
   font-weight: 600;
   line-height: 1.3;
@@ -374,7 +374,7 @@ img.stage-scene {
   white-space: nowrap;
   background: var(--mat);
   border: 0;
-  border-bottom: 3px solid var(--warn);
+  border-bottom: 3px solid var(--grid);
   border-radius: var(--radius-chip) var(--radius-chip) 0 0;
   font-size: 13px;
   cursor: pointer;
@@ -384,11 +384,12 @@ img.stage-scene {
   text-overflow: ellipsis;
 }
 .hero-cut-btn.is-active {
+  border-bottom-color: var(--cut);
   background: var(--ink);
   color: var(--sheet);
 }
 .hero-fiada {
-  flex: 1 0 100%;
+  grid-column: 1 / -1;
   border-top: 1px solid var(--grid);
   padding-top: 10px;
 }
@@ -483,7 +484,7 @@ img.stage-scene {
 .story-step-num {
   font-size: var(--text-micro);
   font-weight: 700;
-  color: var(--cut);
+  color: var(--cut-text);
   margin-bottom: 6px;
 }
 
@@ -539,7 +540,7 @@ img.stage-scene {
   max-width: 100%;
   overflow: hidden;
   background: var(--monitor);
-  color: var(--sheet);
+  color: var(--ink);
   border-radius: var(--radius-surface);
   padding: 24px;
   display: flex;
@@ -554,19 +555,19 @@ img.stage-scene {
   justify-content: space-between;
   gap: 12px;
   font-size: var(--text-micro);
-  color: #b7cbc0;
+  color: #bcd0de;
 }
 
 .cli-code {
   margin: 0;
   padding: 16px;
-  background: #17211d;
-  border: 1px solid #2a3a33;
+  background: #0d1114;
+  border: 1px solid #2a3a45;
   border-radius: var(--radius-chip);
   font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
   font-size: 13px;
   line-height: 1.65;
-  color: #e7f0eb;
+  color: #eef5f9;
   overflow-x: auto;
 }
 
@@ -605,19 +606,6 @@ img.stage-scene {
   gap: 10px;
   font-size: var(--text-sm);
   color: var(--ink);
-}
-
-.honesty-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 1px;
-  margin-top: 7px;
-  flex-shrink: 0;
-  background: var(--ok);
-}
-
-.honesty-dot--no {
-  background: var(--err);
 }
 
 /* Planos configuráveis com simulador à vista / 2-12x / parcial */
@@ -906,11 +894,26 @@ img.stage-scene {
   top: 0;
   bottom: 0;
 }
-@media (min-width: 1024px) {
+@media (min-width: 1100px) {
   .hero-bench {
-    max-width: min(100%, max(760px, calc((100dvh - 520px) * 2.34 + 40px)));
-    width: 100%;
-    margin: 0;
+    grid-template-columns: minmax(0, 256fr) minmax(0, 81fr) 216px;
+  }
+  .hero-bench > .hero-transport {
+    grid-column: auto;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    padding-top: 34px;
+  }
+  .hero-transport .play-btn {
+    align-self: flex-start;
+  }
+  .hero-transport .frame-positions > * {
+    flex: 1;
+  }
+  .hero-transport .hero-track {
+    flex-direction: column;
+    margin-top: auto;
   }
 }
 .hero-cut-btn span {
@@ -934,5 +937,95 @@ img.stage-scene {
   }
   .hero-output .clip-out {
     width: min(56%, 220px);
+  }
+}
+
+/* Gabarito de corte: marcas de registro, régua de medida e moldura de monitor */
+.hero {
+  position: relative;
+  padding-top: 28px;
+}
+
+.hero::after {
+  content: '';
+  position: absolute;
+  left: 32px;
+  right: 32px;
+  bottom: 0;
+  height: 9px;
+  background-image:
+    repeating-linear-gradient(90deg, var(--ink-2) 0 1px, transparent 1px 64px),
+    repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px 8px);
+  background-size:
+    100% 9px,
+    100% 5px;
+  background-repeat: no-repeat;
+  background-position:
+    0 100%,
+    0 100%;
+  opacity: 0.75;
+  pointer-events: none;
+}
+
+.hero-bench {
+  position: relative;
+  background: var(--monitor);
+  border-color: #2a3a45;
+}
+
+.hero-bench::before,
+.hero-bench::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  border: 0 solid var(--cut);
+}
+
+.hero-bench::before {
+  top: -7px;
+  left: -7px;
+  border-top-width: 2px;
+  border-left-width: 2px;
+}
+
+.hero-bench::after {
+  right: -7px;
+  bottom: -7px;
+  border-right-width: 2px;
+  border-bottom-width: 2px;
+}
+
+.section-head {
+  position: relative;
+}
+
+.section-head::before {
+  content: '';
+  position: absolute;
+  left: -16px;
+  top: -16px;
+  width: 11px;
+  height: 11px;
+  background:
+    linear-gradient(var(--ink-2), var(--ink-2)) center / 1px 100% no-repeat,
+    linear-gradient(var(--ink-2), var(--ink-2)) center / 100% 1px no-repeat;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  .section-head::before {
+    left: -2px;
+    top: -14px;
+  }
+}
+@media (min-width: 768px) and (max-width: 1099px) {
+  .hero-bench > .hero-transport .hero-track {
+    flex-basis: 100%;
+  }
+  .hero-track .hero-cut-btn {
+    flex: 1;
   }
 }
