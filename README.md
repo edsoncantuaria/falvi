@@ -7,7 +7,7 @@
 <p align="center"><a href="#quickstart">Quickstart</a> · <a href="#what-it-is">What it is</a> · <a href="#configuration">Configuration</a> · <a href="#how-to-test">Tests</a> · <a href="LICENSE">License</a></p>
 <p align="center">[English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md)</p>
 <p align="center">
-  <img src="https://github.com/edsoncantuaria/decupa/actions/workflows/ci.yml/badge.svg" alt="CI">
+  <img src="https://github.com/edsoncantuaria/snipa/actions/workflows/ci.yml/badge.svg" alt="CI">
   <img src="https://img.shields.io/badge/license-MIT-17517A" alt="MIT">
 </p>
 
@@ -26,10 +26,9 @@ It does not post to YouTube, TikTok or Instagram, does not download third-party 
 
 ## Quickstart
 
-The GitHub repository still uses the project's previous name, `decupa`; the clone command below puts it in a `snipa` folder.
 
 ```bash
-git clone https://github.com/edsoncantuaria/decupa.git snipa && cd snipa
+git clone https://github.com/edsoncantuaria/snipa.git snipa && cd snipa
 cp .env.example .env
 docker compose up --build
 ```
