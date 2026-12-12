@@ -1,0 +1,24 @@
+services:
+  decupa:
+    build: .
+    ports:
+      - '${DECUPA_PORT:-8787}:8787'
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - decupa-data:/data
+
+  # Linha de comando: docker compose run --rm cli cut --input aula.mp4 --cuts cortes.csv
+  # Os caminhos são relativos à pasta ./exemplos-locais do seu computador.
+  cli:
+    build: .
+    profiles: [cli]
+    working_dir: /work
+    user: '${UID:-1000}:${GID:-1000}'
+    entrypoint: ['/app/node_modules/.bin/tsx', '/app/cli/decupa.ts']
+    volumes:
+      - ./exemplos-locais:/work
+
+volumes:
+  decupa-data:

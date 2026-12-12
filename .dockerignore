@@ -1,0 +1,10 @@
+node_modules
+dist
+data
+capturas
+playwright-report
+test-results
+.e2e-data
+.env
+.env.*
+.git

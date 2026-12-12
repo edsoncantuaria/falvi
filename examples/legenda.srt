@@ -1,0 +1,7 @@
+1
+00:00:02,000 --> 00:00:08,500
+O erro não é gravar muito, é publicar sem revisar.
+
+2
+00:00:11,000 --> 00:00:17,500
+Cada pausa longa marca um ponto de corte natural.
