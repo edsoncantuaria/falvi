@@ -17,7 +17,7 @@
   >
     <h1 id="bench-title" class="sr-only">Bancada de corte</h1>
     <div class="bench">
-      <Partitura :cut="cut" @approve="approveCut" @reject="rejectCut" />
+      <Partitura :cut="cut" />
       <PlayerPanel v-model:shown="shown" :cut="cut" />
     </div>
     <Dock :approved="cut.status === 'aprovado'" @approve="approveCut" @reject="rejectCut" @skip="skip" />

@@ -33,7 +33,7 @@ async function approveFirstCuts(page: Page): Promise<void> {
   await page.goto('/app/projetos');
   await page.getByRole('button', { name: 'Abrir bancada' }).click();
   for (let i = 0; i < 2; i += 1) {
-    await page.locator('.mestre-cut').nth(i).click();
+    await page.locator('.cut-tab').nth(i).click();
     await page
       .getByRole('button', { name: /^Aprovar/ })
       .first()

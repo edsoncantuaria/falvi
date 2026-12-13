@@ -169,23 +169,12 @@ select {
   background: #ffffff;
   border-bottom: 1px solid #e3e6ea;
 }
-.mestre-end,
-.mestre-label {
+.mestre-end {
   background: #ffffff;
   color: #1a1d21;
 }
-.mestre-end[aria-current='page'],
-.mestre-label[aria-current='page'] {
+.mestre-end[aria-current='page'] {
   background: #eef0f3;
-}
-.mestre-cut::before {
-  background: #c9d1d9;
-}
-.mestre-cut--aprovado::before {
-  background: #1d4e79;
-}
-.mestre-clips i {
-  background: #1d4e79;
 }
 /* landing neutra */
 .landing-root {
@@ -418,24 +407,6 @@ select {
   color: #1a1d21;
   box-shadow: inset 0 -2px 0 #1d4e79;
 }
-.mestre-cut::before {
-  height: 18px;
-  border-top: 2px solid #c9d1d9;
-  background: #f7f8fa;
-  outline: 1px solid #e3e6ea;
-}
-.mestre-cut--aprovado::before {
-  border-top-color: #1a7f37;
-}
-.mestre-cut.is-selected::before {
-  background: #eef0f3;
-  border-top-color: #1d4e79;
-  outline: 1px solid #1d4e79;
-}
-.mestre-end[aria-current='page']::before,
-.mestre-end[aria-current='page']::after {
-  display: none;
-}
 .plan-price {
   font-size: 20px;
   font-weight: 600;
@@ -558,14 +529,6 @@ textarea {
 .fiada-thumb i {
   border-color: #1d4e79;
   background: rgba(29, 78, 121, 0.14);
-}
-.fiada-edit {
-  font-weight: 500;
-  color: #1d4e79;
-  text-decoration: none;
-}
-.fiada-edit:hover {
-  text-decoration: underline;
 }
 .fiada-original {
   margin: 4px 0 2px;

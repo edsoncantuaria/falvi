@@ -22,24 +22,17 @@
           label="Buscar na partitura"
           placeholder="Buscar palavra"
         />
-        <button
-          type="button"
-          class="btn btn-ghost btn-sm original-toggle"
-          :class="{ 'is-active': showOriginal }"
-          :aria-pressed="showOriginal"
-          @click="showOriginal = !showOriginal"
-        >
-          Texto original
-        </button>
-        <button
-          type="button"
-          class="btn btn-primary btn-sm"
-          :disabled="cut.status === 'aprovado'"
-          @click="emit('approve')"
-        >
-          {{ cut.status === 'aprovado' ? 'Aprovado ✓' : 'Aprovar corte' }}
-        </button>
-        <CutMenu @reject="emit('reject')" />
+        <MenuButton label="Mais ações da partitura">
+          <button
+            type="button"
+            class="menu-item"
+            role="menuitemcheckbox"
+            :aria-checked="showOriginal"
+            @click="showOriginal = !showOriginal"
+          >
+            {{ showOriginal ? '✓ Texto original' : 'Texto original' }}
+          </button>
+        </MenuButton>
       </div>
       <div class="script-title">
         <h2 id="script-title">{{ cut.code }} · {{ cut.title }}</h2>
@@ -120,15 +113,14 @@ import { trim } from '../../state/cut-actions.ts';
 import { showToast } from '../../state/toast.ts';
 import { useElementWidth } from '../../lib/element-width.ts';
 import InfoPopover from '../ui/InfoPopover.vue';
+import MenuButton from '../ui/MenuButton.vue';
 import SearchToggle from '../ui/SearchToggle.vue';
 import StateCard from '../ui/StateCard.vue';
 import CueEditor from './CueEditor.vue';
-import CutMenu from './CutMenu.vue';
 import FiadaRow from './FiadaRow.vue';
 import PauseRow from './PauseRow.vue';
 
 const props = defineProps<{ cut: Cut }>();
-const emit = defineEmits<{ approve: []; reject: [] }>();
 
 const project = computed(() => bench.project!);
 const query = ref('');

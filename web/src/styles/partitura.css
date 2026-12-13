@@ -87,6 +87,12 @@
   flex-direction: column;
   gap: 3px;
   min-width: 0;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  min-height: 44px;
 }
 .fiada-tc {
   font-size: 12px;
@@ -116,19 +122,7 @@
   border: 1.5px solid var(--cut);
   background: rgba(232, 106, 23, 0.12);
 }
-.fiada-edit {
-  align-self: flex-start;
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  font-size: 12px;
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-  color: var(--ink);
-}
+
 
 .fiada-band {
   width: var(--w);
@@ -523,10 +517,6 @@
   .fiada-thumb {
     display: none;
   }
-  .fiada-edit {
-    margin-left: auto;
-    min-height: 44px;
-  }
   .fiada-band {
     width: 100% !important;
   }
@@ -601,6 +591,18 @@
   height: auto;
 }
 @media (min-width: 1024px) {
+  .dock {
+    display: flex;
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 10px 14px;
+    background: var(--sheet);
+    border-top: 1px solid var(--grid);
+  }
   .player {
     align-self: start;
     position: sticky;

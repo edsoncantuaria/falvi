@@ -151,15 +151,6 @@
   font-size: var(--text-sm);
 }
 
-.pending {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 6px 6px 6px 14px;
-  background: var(--warn-tint);
-  border-left: 3px solid var(--warn);
-  font-size: var(--text-sm);
-}
 .done {
   max-width: none;
   padding: 14px 20px;

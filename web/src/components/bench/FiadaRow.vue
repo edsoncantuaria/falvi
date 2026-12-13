@@ -1,21 +1,17 @@
 <template>
   <li class="fiada" :class="{ 'is-active': item.active, 'is-first': item.ownsIn, 'is-last': item.ownsOut }">
-    <div class="fiada-side">
+    <button
+      type="button"
+      class="fiada-side"
+      :aria-label="`Editar a legenda de ${tc(item.cue.start)}`"
+      @click="emit('edit', item.cue.id)"
+    >
       <span class="fiada-tc tabular">{{ tc(item.start) }}</span>
       <span class="fiada-thumb">
         <img :src="thumbUrl" alt="" draggable="false" loading="lazy" />
         <i :style="{ left: `${(cut.crop * 100).toFixed(1)}%` }"></i>
       </span>
-      <button
-        v-if="item.active && item.part === 0"
-        type="button"
-        class="fiada-edit"
-        :aria-label="`Editar a legenda de ${tc(item.cue.start)}`"
-        @click="emit('edit', item.cue.id)"
-      >
-        Editar legenda
-      </button>
-    </div>
+    </button>
     <div class="fiada-band" :style="{ '--w': `${width}%` }">
       <div class="fiada-ticks tabular" aria-hidden="true">
         <i v-for="t in ticks" :key="t.at" :class="{ 'is-major': t.major }" :style="{ left: `${t.left}%` }"

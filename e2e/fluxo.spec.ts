@@ -13,15 +13,29 @@ test('cadastro, envio, revisão, lote, pagamento e recibo', async ({ page }) => 
   await page.getByRole('button', { name: 'Abrir bancada' }).click();
   await expect(page).toHaveURL(/\/app\/bancada/);
 
-  // aprova o corte que a bancada abriu e confere o contador da régua-mestre
+  // menu "…" guarda a preferencia Texto original; a decisao fica so no Dock
+  await page.getByRole('button', { name: 'Mais ações da partitura' }).click();
+  await expect(page.getByRole('menuitemcheckbox', { name: 'Texto original' })).toBeVisible();
+  await page.keyboard.press('Escape');
+
+  // aprova o corte que a bancada abriu e confere o contador de aprovados
   await page
     .getByRole('button', { name: /^Aprovar/ })
     .first()
     .click();
   await expect(page.getByText(/1 de \d+ aprovados/)).toBeVisible();
 
-  await page.goto('/app/lote');
+  // a barra unica leva ao lote com CTA visivel; o aviso de pendente vira toast
+  await page.getByRole('button', { name: /Ver lote/ }).first().click();
+  await expect(page).toHaveURL(/\/app\/lote/);
   await expect(page.getByRole('heading', { name: 'Folha de cortes' })).toBeVisible();
+  await expect(page.getByText(/ainda espera revisão/)).toBeVisible();
+
+  // Ajustes de exportacao vivem no drawer, nao na lateral
+  await page.getByRole('button', { name: 'Ajustes de exportação' }).click();
+  await expect(page.getByRole('dialog', { name: 'Ajustes de exportação' })).toBeVisible();
+  await page.getByRole('button', { name: 'Aplicar ajustes' }).click();
+  await expect(page.getByRole('dialog', { name: 'Ajustes de exportação' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Renderizar e baixar ZIP' }).click();
   await expect(page.getByText('Lote renderizado')).toBeVisible({ timeout: 90_000 });
 

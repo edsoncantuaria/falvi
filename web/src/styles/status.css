@@ -9,7 +9,6 @@
 .cut-chip--warn::before,
 .cut-chip--err::before,
 .cut-tab::before,
-.mestre-cut::after,
 .toast::before,
 .state-card--ok h3::before,
 .state-card--err h3::before,
@@ -25,14 +24,12 @@
 /* revisar é o padrão de abas e marcas da régua; pronto e descartado sobrescrevem */
 .cut-chip--warn,
 .cut-tab,
-.mestre-cut,
 .toast--warn {
   --icon: var(--icon-warn);
 }
 
 .cut-chip--ok,
 .cut-tab.cut-tab--aprovado,
-.mestre-cut.mestre-cut--aprovado,
 .toast,
 .state-card--ok,
 .honesty-dot {
@@ -41,7 +38,6 @@
 
 .cut-chip--err,
 .cut-tab.cut-tab--descartado,
-.mestre-cut.mestre-cut--descartado,
 .toast.toast--err,
 .state-card--err,
 .honesty-dot.honesty-dot--no {
@@ -70,27 +66,6 @@
 /* sobre a aba selecionada (clara) o ícone usa a tinta escura */
 .cut-tab[aria-pressed='true']::before {
   background-color: var(--sheet);
-}
-
-.mestre-cut::after {
-  position: absolute;
-  left: 50%;
-  bottom: 3px;
-  margin-left: -6px;
-  background-color: var(--warn);
-  pointer-events: none;
-}
-
-.mestre-cut--aprovado::after {
-  background-color: var(--ok);
-}
-
-.mestre-cut--descartado::after {
-  background-color: var(--err-text);
-}
-
-.mestre-cut.is-selected::after {
-  background-color: var(--on-cut);
 }
 
 .toast {

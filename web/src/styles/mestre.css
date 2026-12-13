@@ -1,214 +1,51 @@
-/* Snipa — régua-mestre: origem, cortes sobre os 42 min e lote na mesma faixa; navegação sem abas nem trilho lateral */
+/* Snipa — barra única de navegação: origem, bancada e lote na mesma faixa */
 .mestre {
   grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: 148px minmax(0, 1fr) 164px;
-  align-items: stretch;
-  min-height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
   margin: 0 -20px -10px;
+  padding: 4px 20px;
   border-top: 1px solid var(--grid);
   background: var(--mat);
 }
-.mestre-end,
-.mestre-label {
+.mestre-end {
   border: 0;
   background: transparent;
   color: var(--ink);
   cursor: pointer;
   text-align: left;
   font: inherit;
-}
-.mestre-end {
-  position: relative;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 1px;
-  padding: 6px 20px;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 12px;
   line-height: 1.25;
+  border-radius: var(--radius-btn);
 }
-.mestre-end b,
-.mestre-label b {
+.mestre-end b {
   font-size: 14px;
 }
-.mestre-end span:not(.mestre-clips),
-.mestre-label span {
+.mestre-end span {
   font-size: 12px;
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
 }
-.mestre-origem {
-  border-right: 1px dashed var(--ink-2);
+.mestre-bancada {
+  margin-right: auto;
 }
-.mestre-lote {
-  border-left: 1px dashed var(--ink-2);
+.mestre-lote-cta {
+  flex: none;
 }
-.mestre-clips {
-  display: flex;
-  gap: 3px;
-  height: 16px;
-  margin-bottom: 2px;
-}
-.mestre-clips i {
-  width: 9px;
-  height: 16px;
-  background: var(--ok);
-  border-radius: 1px;
-}
-.mestre-rule {
-  position: relative;
-  min-width: 0;
-  padding: 0 18px;
-}
-.mestre-label {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  padding: 6px 18px;
-  line-height: 1.25;
-}
-.mestre-label span {
-  display: inline;
-  margin-left: 8px;
-}
-.mestre-label b,
-.mestre-label span {
-  position: relative;
-}
-.mestre-label {
-  flex-direction: row;
-  align-items: baseline;
-  flex-wrap: wrap;
-  align-content: flex-start;
-}
-.mestre-scale {
-  position: absolute;
-  left: 18px;
-  right: 18px;
-  bottom: 0;
-  height: 18px;
-  border-top: 1px solid var(--ink-2);
-  pointer-events: none;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--ink-2);
-}
-.mestre-scale span {
-  position: absolute;
-  top: 0;
-  padding: 3px 0 0 4px;
-  border-left: 1px solid var(--ink-2);
-  line-height: 14px;
-  white-space: nowrap;
-}
-.mestre-scale span.is-end {
-  padding-left: 0;
-  padding-right: 4px;
-  border-left: 0;
-  border-right: 1px solid var(--ink-2);
-  transform: translateX(-100%);
-}
-.mestre-cuts {
-  position: absolute;
-  left: 18px;
-  right: 18px;
-  bottom: 18px;
-  height: 44px;
-}
-.mestre-cut {
-  position: absolute;
-  top: 0;
-  height: 44px;
-  min-width: 14px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-.mestre-cut::before {
-  content: '';
-  position: absolute;
-  inset: auto 0 0;
-  height: 22px;
-  border-top: 4px solid var(--warn);
-  background: var(--sheet);
-  outline: 1px solid var(--ink-2);
-  outline-offset: -1px;
-}
-.mestre-cut--aprovado::before {
-  border-top-color: var(--ok);
-}
-.mestre-cut--descartado::before {
-  border-top-color: var(--err);
-  background: var(--err-tint);
-}
-.mestre-cut.is-selected::before {
-  background: var(--cut);
-  border-top-color: var(--cut);
-  outline: 2px solid var(--cut-press);
-}
-.mestre-cut:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 2px;
-  z-index: 3;
-}
-.mestre-head {
-  position: absolute;
-  bottom: 0;
-  left: 18px;
-  width: 2px;
-  height: 40px;
-  margin-left: -1px;
-  background: var(--ink);
-  pointer-events: none;
-  transition: left 160ms ease-out;
-}
-
-/* etapa atual: cantoneiras do gabarito no canto da região */
-.mestre-end[aria-current='page'],
-body[data-view='bancada'] .mestre-rule {
-  background: var(--cut-tint);
-}
-.mestre-end[aria-current='page']::before,
-body[data-view='bancada'] .mestre-rule::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 12px;
-  height: 12px;
-  border: solid var(--cut);
-  border-width: 3px 0 0 3px;
-  pointer-events: none;
-  z-index: 2;
-}
-.mestre-end[aria-current='page']::after,
-body[data-view='bancada'] .mestre-rule::after {
-  content: '';
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 12px;
-  height: 12px;
-  border: solid var(--cut);
-  border-width: 0 3px 3px 0;
-  pointer-events: none;
-  z-index: 2;
-}
-.mestre-end:focus-visible,
-.mestre-label:focus-visible {
+.mestre-end:focus-visible {
   outline-offset: -4px;
 }
 
 @media (max-width: 1023px) {
   .mestre {
-    grid-template-columns: 116px minmax(0, 1fr) 132px;
     margin: 0 -20px -10px;
-  }
-  .mestre-end {
-    padding-inline: 14px;
   }
 }
 @media (max-width: 767px) {
@@ -219,58 +56,22 @@ body[data-view='bancada'] .mestre-rule::after {
     bottom: 0;
     z-index: 70;
     margin: 0;
-    height: var(--mobile-bar-h);
-    min-height: 0;
+    min-height: var(--mobile-bar-h);
     padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
-    grid-template-columns: 68px minmax(0, 1fr) 108px;
     border-top: 1px solid var(--ink-2);
     background: var(--sheet);
   }
   .mestre-end {
     padding: 4px 8px;
   }
-  .mestre-end b,
-  .mestre-label b {
+  .mestre-end b {
     font-size: 12px;
   }
-  .mestre-end span:not(.mestre-clips),
-  .mestre-label span {
+  .mestre-end span {
     font-size: 11px;
     white-space: nowrap;
   }
-  .mestre-rule {
-    padding: 0 10px;
-  }
-  .mestre-label {
-    padding: 4px 10px;
-  }
-  .mestre-label span {
+  .mestre-lote-count {
     display: none;
-  }
-  .mestre-scale,
-  .mestre-cuts {
-    left: 10px;
-    right: 10px;
-  }
-  .mestre-head {
-    left: 10px;
-    bottom: 18px;
-    height: 24px;
-  }
-  .mestre-scale span {
-    font-size: 11px;
-  }
-  .mestre-scale span.is-minor {
-    visibility: hidden;
-  }
-  .mestre-cut {
-    pointer-events: none;
-  }
-  .mestre-clips {
-    height: 12px;
-  }
-  .mestre-clips i {
-    width: 7px;
-    height: 12px;
   }
 }
