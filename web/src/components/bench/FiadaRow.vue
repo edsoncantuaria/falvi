@@ -46,6 +46,9 @@
             {{ w.text }}
           </button>
         </p>
+        <p v-if="originalText && originalText !== item.cue.text && item.part === 0" class="fiada-original">
+          <span>Original:</span> {{ originalText }}
+        </p>
         <TrimBracket v-if="item.active" :item="item" :cut="cut" :body="body" />
         <i
           v-show="playheadAt !== null"
@@ -83,6 +86,7 @@ const props = defineProps<{
   projectId: string;
   picked: number | null;
   now: number | null;
+  originalText?: string | null;
 }>();
 const emit = defineEmits<{ pick: [word: Word]; edit: [cueId: string]; seek: [time: number] }>();
 

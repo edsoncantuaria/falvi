@@ -3,6 +3,9 @@
     <div class="lane-head">
       <h2>Equipe e clientes</h2>
       <p>Cada pessoa vê só o cliente e o projeto escolhidos.</p>
+      <button type="button" class="btn btn-secondary btn-sm lane-action" @click="inviteOpen = true">
+        Convidar pessoa
+      </button>
     </div>
     <div class="lane-body">
       <ul class="members">
@@ -24,15 +27,16 @@
           </MenuButton>
         </li>
       </ul>
-      <form class="invite" novalidate @submit.prevent="invite">
-        <TextField
-          id="invite-email"
-          v-model="email"
-          label="Convidar por e-mail"
-          type="email"
-          :error="error"
-          class="invite-email"
-        />
+    </div>
+
+    <ModalDialog
+      :open="inviteOpen"
+      title="Convidar pessoa para a equipe"
+      title-id="invite-modal-title"
+      @close="closeInvite"
+    >
+      <form class="form-stack" novalidate @submit.prevent="invite">
+        <TextField id="invite-email" v-model="email" label="E-mail" type="email" :error="error" />
         <div class="aj-group">
           <span id="lbl-space" class="aj-label">Cliente / projeto</span>
           <SelectBox v-model="space" :options="spaceOptions" labelledby="lbl-space" />
@@ -41,9 +45,12 @@
           <span id="lbl-role" class="aj-label">Papel</span>
           <ChoiceGroup v-model="role" :options="ROLES" labelledby="lbl-role" />
         </div>
-        <button type="submit" class="btn btn-secondary" :disabled="busy">Convidar</button>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" @click="closeInvite">Cancelar</button>
+          <button type="submit" class="btn btn-primary" :disabled="busy">Enviar convite</button>
+        </div>
       </form>
-    </div>
+    </ModalDialog>
   </div>
 </template>
 
@@ -56,6 +63,7 @@ import { confirmDialog } from '../../state/confirm.ts';
 import { showToast } from '../../state/toast.ts';
 import ChoiceGroup, { type ChoiceOption } from '../ui/ChoiceGroup.vue';
 import MenuButton from '../ui/MenuButton.vue';
+import ModalDialog from '../ui/ModalDialog.vue';
 import SelectBox from '../ui/SelectBox.vue';
 import TextField from '../ui/TextField.vue';
 
@@ -65,12 +73,18 @@ const ROLES: ChoiceOption[] = [
 ];
 const members = ref<Member[]>([]);
 const spaces = ref<string[]>(['Todos os clientes']);
+const inviteOpen = ref(false);
 const email = ref('');
 const space = ref('Todos os clientes');
 const role = ref('Editor');
 const error = ref('');
 const busy = ref(false);
 const spaceOptions = computed<ChoiceOption[]>(() => spaces.value.map((s) => ({ value: s, label: s })));
+
+function closeInvite(): void {
+  inviteOpen.value = false;
+  error.value = '';
+}
 
 async function load(): Promise<void> {
   [members.value, spaces.value] = await Promise.all([
@@ -87,6 +101,7 @@ async function invite(): Promise<void> {
   try {
     await api('POST', '/team', { email: email.value, role: role.value, space: space.value });
     email.value = '';
+    inviteOpen.value = false;
     showToast('Convite enviado por e-mail.');
     await load();
   } catch (e) {

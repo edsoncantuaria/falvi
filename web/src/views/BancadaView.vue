@@ -46,9 +46,19 @@ function approveCut(): void {
   const c = cut.value;
   if (!c) return;
   approve(c);
-  showToast(`${c.code} aprovado e enviado ao lote.`);
   const next = nextToReview();
-  if (next && isMobile()) selectCut(next.id);
+  if (next && isMobile()) {
+    selectCut(next.id);
+    showToast(`${c.code} aprovado e enviado ao lote.`);
+    return;
+  }
+  showToast(
+    `${c.code} aprovado e enviado ao lote.`,
+    'ok',
+    next
+      ? { label: `Revisar ${next.code}`, onClick: () => selectCut(next.id) }
+      : { label: 'Abrir lote', onClick: () => void router.push('/app/lote') },
+  );
 }
 
 function rejectCut(): void {

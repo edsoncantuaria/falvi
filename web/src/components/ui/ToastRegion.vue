@@ -7,10 +7,18 @@
       :class="[{ 'is-open': t.open }, t.variant !== 'ok' ? `toast--${t.variant}` : '']"
     >
       <span>{{ t.message }}</span>
+      <button v-if="t.action" type="button" class="toast-action" @click="run(t.id, t.action)">
+        {{ t.action.label }}
+      </button>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { toasts } from '../../state/toast.ts';
+import { dismissToast, toasts, type ToastAction } from '../../state/toast.ts';
+
+function run(id: number, action: ToastAction): void {
+  action.onClick();
+  dismissToast(id);
+}
 </script>

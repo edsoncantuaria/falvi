@@ -4,17 +4,19 @@
       <span class="fiada-tc tabular">{{ tc(item.cue.start) }}</span>
     </div>
     <div class="cue-editor">
-      <label for="caption-input"
+      <label for="caption-input" class="sr-only"
         >Editando a legenda de {{ tc(item.cue.start) }} a {{ tc(item.cue.end) }}</label
       >
       <textarea
         id="caption-input"
         ref="field"
         v-model="text"
-        class="textarea"
-        rows="3"
+        class="textarea cue-inline-input"
+        rows="2"
         :aria-invalid="Boolean(error)"
         aria-describedby="caption-err"
+        @keydown.enter.exact.prevent="save"
+        @keydown.escape.prevent="emit('cancel')"
       ></textarea>
       <span id="caption-err" class="field-error" :class="{ 'is-visible': Boolean(error) }" role="alert">{{
         error

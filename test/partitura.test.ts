@@ -37,6 +37,13 @@ describe('partitura', () => {
     expect(items.some((i) => i.kind === 'pause' && i.silence.start === 5)).toBe(false);
   });
 
+  it('sem texto original mantém só as falas e silêncios dentro do corte', () => {
+    const focused = buildItems({ cues, silences, cut, query: '', editing: null, showContext: false });
+    expect(focused.some((i) => i.kind === 'pause' && i.silence.start === 80)).toBe(false);
+    expect(focused.some((i) => i.kind === 'pause' && i.silence.start === 100)).toBe(true);
+    expect(focused.filter((i) => i.kind === 'piece').every((p) => p.active)).toBe(true);
+  });
+
   it('marca onde está a entrada e a saída do corte', () => {
     const pieces = items.filter((i) => i.kind === 'piece');
     expect(pieces.filter((p) => p.ownsIn)).toHaveLength(1);

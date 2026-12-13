@@ -25,9 +25,17 @@
       <span :style="{ transform: `scaleX(${(percent / 100).toFixed(2)})` }"></span>
     </div>
     <p class="render-status" role="status">{{ status }}</p>
-    <button type="button" class="btn btn-secondary" :disabled="!n" @click="emit('review')">
-      Criar link de revisão
-    </button>
+    <div class="romaneio-secondary">
+      <button type="button" class="btn btn-secondary" :disabled="!n" @click="emit('review')">
+        Criar link de revisão
+      </button>
+      <MenuButton label="Mais opções de exportação" trigger-class="btn btn-ghost btn-icon">
+        <button type="button" class="menu-item" role="menuitem" :disabled="!n" @click="emit('text')">
+          Só legendas e tempos
+        </button>
+        <button type="button" class="menu-item" role="menuitem" @click="emit('cli')">Linha de comando</button>
+      </MenuButton>
+    </div>
     <div v-if="reviewUrl" class="field">
       <label class="field-label" for="review-url">Link para o cliente aprovar (vale 7 dias)</label>
       <div class="inline">
@@ -35,16 +43,12 @@
         <button type="button" class="btn btn-secondary btn-sm" @click="emit('copy')">Copiar</button>
       </div>
     </div>
-    <div class="settings-more">
-      <button type="button" class="btn btn-ghost btn-sm" :disabled="!n" @click="emit('text')">
-        Só legendas e tempos
-      </button>
-      <button type="button" class="btn btn-ghost btn-sm" @click="emit('cli')">Linha de comando</button>
-    </div>
   </aside>
 </template>
 
 <script setup lang="ts">
+import MenuButton from '../ui/MenuButton.vue';
+
 defineProps<{
   n: number;
   codes: string;

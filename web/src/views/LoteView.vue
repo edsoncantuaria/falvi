@@ -59,7 +59,7 @@
             title="Nenhum corte aprovado ainda"
             text="Aprove um corte na bancada para montar o lote."
           >
-            <button type="button" class="btn btn-secondary btn-sm" @click="router.push('/app/bancada')">
+            <button type="button" class="btn btn-primary btn-sm" @click="router.push('/app/bancada')">
               Voltar à bancada
             </button>
           </StateCard>

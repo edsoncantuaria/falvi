@@ -27,7 +27,7 @@
       <button v-if="busy" type="button" class="btn btn-secondary btn-sm" disabled>
         {{ project.status === 'enviando' ? 'Enviando…' : 'Transcrevendo…' }}
       </button>
-      <button v-else-if="failed" type="button" class="btn btn-primary btn-sm" @click="emit('retry')">
+      <button v-else-if="failed" type="button" class="btn btn-secondary btn-sm" @click="emit('retry')">
         Tentar de novo
       </button>
       <button v-else type="button" class="btn btn-secondary btn-sm" @click="emit('open')">
