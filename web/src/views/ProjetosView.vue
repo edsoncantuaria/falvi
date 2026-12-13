@@ -6,23 +6,20 @@
         <p class="view-sub">Cada gravação é um rolo: as marcas mostram onde estão os cortes.</p>
       </div>
       <div class="view-tools">
-        <div class="search-wrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" />
-            <line x1="20" y1="20" x2="16.5" y2="16.5" />
-          </svg>
-          <label for="project-search" class="sr-only">Buscar projetos</label>
-          <input
-            id="project-search"
-            v-model="query"
-            class="input"
-            type="text"
-            inputmode="search"
-            placeholder="Título ou arquivo"
-          />
-        </div>
-        <button v-if="canUpload" type="button" class="btn btn-primary" @click="ingest = true">
-          + Novo vídeo
+        <SearchToggle
+          v-if="bench.projects.length"
+          id="project-search"
+          v-model="query"
+          label="Buscar projetos"
+          placeholder="Título ou arquivo"
+        />
+        <button
+          v-if="canUpload && (!bench.projectsLoaded || bench.projects.length > 0 || bench.projectsError)"
+          type="button"
+          class="btn btn-primary"
+          @click="ingest = true"
+        >
+          Enviar vídeo
         </button>
       </div>
     </div>
@@ -85,6 +82,7 @@ import type { ProjectSummary } from '@shared/types.ts';
 import { api, ApiError } from '../api/http.ts';
 import ReelCard from '../components/projects/ReelCard.vue';
 import IngestModal from '../components/projects/IngestModal.vue';
+import SearchToggle from '../components/ui/SearchToggle.vue';
 import StateCard from '../components/ui/StateCard.vue';
 import { bench, closeProject, openProject, refreshProjects } from '../state/bench.ts';
 import { confirmDialog } from '../state/confirm.ts';

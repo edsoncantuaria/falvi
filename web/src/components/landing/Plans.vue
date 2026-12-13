@@ -31,10 +31,7 @@
             ><span class="plan-ruler-lbl tabular">{{ p.minutes }} min</span>
           </div>
           <div class="plan-price tabular">{{ brl(p.priceCents).replace(',00', '') }}</div>
-          <RouterLink
-            class="btn"
-            :class="p.id === 'estudio' ? 'btn-primary' : 'btn-secondary'"
-            :to="`/cadastro?plano=${p.id}`"
+          <RouterLink class="btn btn-secondary" :to="`/cadastro?plano=${p.id}`"
             >Escolher {{ p.name }}</RouterLink
           >
         </li>
@@ -49,8 +46,8 @@
             v-for="m in MODES"
             :key="m.key"
             type="button"
-            class="btn btn-sm"
-            :class="mode === m.key ? 'btn-primary' : 'btn-secondary'"
+            class="pos-btn"
+            :class="{ 'is-active': mode === m.key }"
             :aria-pressed="mode === m.key"
             @click="mode = m.key"
           >

@@ -21,7 +21,7 @@ export async function sampleVideoPath(page: Page): Promise<string> {
 export async function uploadAndWait(page: Page, title: string): Promise<void> {
   await page.goto('/app/projetos');
   await page
-    .getByRole('button', { name: /Novo vídeo|Enviar primeiro vídeo/ })
+    .getByRole('button', { name: /Enviar vídeo|Enviar primeiro vídeo/ })
     .first()
     .click();
   await page.getByLabel('Título do projeto').fill(title);

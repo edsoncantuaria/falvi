@@ -16,21 +16,21 @@
         </button>
       </div>
       <div class="script-actions">
-        <div class="search-wrap">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" />
-            <line x1="20" y1="20" x2="16.5" y2="16.5" />
-          </svg>
-          <label for="transcript-search" class="sr-only">Buscar na partitura</label>
-          <input
-            id="transcript-search"
-            v-model="query"
-            class="input"
-            type="text"
-            inputmode="search"
-            placeholder="Buscar palavra"
-          />
-        </div>
+        <SearchToggle
+          id="transcript-search"
+          v-model="query"
+          label="Buscar na partitura"
+          placeholder="Buscar palavra"
+        />
+        <button
+          type="button"
+          class="btn btn-ghost btn-sm original-toggle"
+          :class="{ 'is-active': showOriginal }"
+          :aria-pressed="showOriginal"
+          @click="showOriginal = !showOriginal"
+        >
+          Texto original
+        </button>
         <button
           type="button"
           class="btn btn-primary btn-sm"
@@ -76,8 +76,9 @@
           :project-id="project.id"
           :picked="picked?.start ?? null"
           :now="nowFor(item)"
+          :original-text="showOriginal ? (originals[item.cue.id] ?? null) : null"
           @pick="pick"
-          @edit="editing = $event"
+          @edit="startEdit"
           @seek="bench.time = $event"
         />
         <PauseRow v-else-if="item.kind === 'pause'" :item="item" :span="span" @fit="fitPause" />
@@ -94,24 +95,22 @@
       </template>
     </ol>
 
-    <div class="word-bar" :class="{ 'is-ready': picked }">
-      <span class="tabular">{{
-        picked
-          ? `“${picked.text}” em ${tc(picked.start)}`
-          : 'Toque numa palavra para marcar entrada ou saída.'
-      }}</span>
-      <button type="button" class="btn btn-secondary btn-sm" :disabled="!picked" @click="trimAtWord('start')">
-        Entrar aqui
-      </button>
-      <button type="button" class="btn btn-secondary btn-sm" :disabled="!picked" @click="trimAtWord('end')">
-        Sair aqui
+    <div v-if="picked" class="word-bar is-ready">
+      <span class="tabular">“{{ picked.text }}” em {{ tc(picked.start) }}</span>
+      <button type="button" class="btn btn-secondary btn-sm" @click="trimAtWord('start')">Entrar aqui</button>
+      <button type="button" class="btn btn-secondary btn-sm" @click="trimAtWord('end')">Sair aqui</button>
+      <button type="button" class="btn btn-ghost btn-icon" aria-label="Limpar seleção" @click="picked = null">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
       </button>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue';
+import { computed, nextTick, reactive, ref, watch } from 'vue';
 import type { Cut, Word } from '@shared/types.ts';
 import { buildItems, rulerSpan, type PieceItem } from '../../lib/partitura.ts';
 import { cutChip } from '../../lib/status.ts';
@@ -121,6 +120,7 @@ import { trim } from '../../state/cut-actions.ts';
 import { showToast } from '../../state/toast.ts';
 import { useElementWidth } from '../../lib/element-width.ts';
 import InfoPopover from '../ui/InfoPopover.vue';
+import SearchToggle from '../ui/SearchToggle.vue';
 import StateCard from '../ui/StateCard.vue';
 import CueEditor from './CueEditor.vue';
 import CutMenu from './CutMenu.vue';
@@ -132,6 +132,8 @@ const emit = defineEmits<{ approve: []; reject: [] }>();
 
 const project = computed(() => bench.project!);
 const query = ref('');
+const showOriginal = ref(false);
+const originals = reactive<Record<string, string>>({});
 const editing = ref<string | null>(null);
 const picked = ref<Word | null>(null);
 const list = ref<HTMLElement | null>(null);
@@ -159,11 +161,18 @@ const items = computed(() =>
     query: query.value,
     editing: editing.value,
     span: span.value,
+    showContext: showOriginal.value,
   }),
 );
 
 const nowFor = (item: PieceItem): number | null =>
   bench.time >= item.start && bench.time < item.end ? bench.time : null;
+
+function startEdit(cueId: string): void {
+  const cue = project.value.cues.find((c) => c.id === cueId);
+  if (cue && !(cueId in originals)) originals[cueId] = cue.text;
+  editing.value = cueId;
+}
 
 function pick(word: Word): void {
   picked.value = word;

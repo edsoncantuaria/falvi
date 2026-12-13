@@ -107,14 +107,25 @@ export interface BuildOptions {
   query: string;
   editing: string | null;
   span?: number;
+  showContext?: boolean;
 }
 
 /** Itens da partitura: falas em fiadas, silêncios como quebras e saltos onde não há fala. */
-export function buildItems({ cues, silences, cut, query, editing, span }: BuildOptions): Item[] {
+export function buildItems({
+  cues,
+  silences,
+  cut,
+  query,
+  editing,
+  span,
+  showContext = true,
+}: BuildOptions): Item[] {
   const q = query.trim().toLowerCase();
   const matching = q
     ? cues.filter((c) => c.text.toLowerCase().includes(q)).slice(0, SEARCH_LIMIT)
-    : cues.filter((c) => inScope(c, cut));
+    : showContext
+      ? cues.filter((c) => inScope(c, cut))
+      : cues.filter((c) => overlaps(c.start, c.end, cut));
   const items: Item[] = matching.flatMap((cue): Item[] =>
     editing === cue.id
       ? [{ kind: 'editor', key: `${cue.id}:edit`, cue, start: cue.start, end: cue.end }]
@@ -123,7 +134,8 @@ export function buildItems({ cues, silences, cut, query, editing, span }: BuildO
   if (!q) {
     for (const s of silences) {
       const item = { start: s.start, end: s.start + s.ms / 1000 };
-      if (inScope(item, cut))
+      const visible = showContext ? inScope(item, cut) : s.start > cut.start && s.start < cut.end;
+      if (visible)
         items.push({
           kind: 'pause',
           key: `p:${s.start}`,
