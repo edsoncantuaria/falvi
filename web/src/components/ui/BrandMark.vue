@@ -7,7 +7,7 @@
         stroke-width="4"
         stroke-linecap="square"
       />
-      <line x1="32" y1="10" x2="32" y2="54" stroke="#E86A17" stroke-width="4.5" stroke-linecap="round" />
+      <line x1="32" y1="10" x2="32" y2="54" stroke="#7FB0D6" stroke-width="4.5" stroke-linecap="round" />
     </svg>
   </span>
 </template>

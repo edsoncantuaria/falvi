@@ -26,7 +26,6 @@ It does not post to YouTube, TikTok or Instagram, does not download third-party 
 
 ## Quickstart
 
-
 ```bash
 git clone https://github.com/edsoncantuaria/snipa.git snipa && cd snipa
 cp .env.example .env
@@ -87,10 +86,10 @@ Each cut becomes `lote/C01.mp4`, `lote/C01.srt` and `lote/C01.vtt`. A frame of t
 
 ## Screenshots
 
-| Review bench | 9:16 batch |
-| --- | --- |
+| Review bench                                              | 9:16 batch                                    |
+| --------------------------------------------------------- | --------------------------------------------- |
 | ![Review bench](docs/screenshots/bancada.png)             | ![9:16 batch](docs/screenshots/lote.png)      |
-| Minutes, team and receipts | Landing page |
+| Minutes, team and receipts                                | Landing page                                  |
 | ![Minutes, team and receipts](docs/screenshots/conta.png) | ![Landing page](docs/screenshots/landing.png) |
 
 <p align="center"><img src="docs/screenshots/bancada-mobile.png" width="260" alt="Bench on a phone"><br>Bench on a phone</p>
