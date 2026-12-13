@@ -381,3 +381,20 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* clean-ux B2: drawer de ajustes de exportacao (ancorado a direita) */
+.drawer-backdrop {
+  justify-content: flex-end;
+  padding: 0;
+}
+.drawer-box {
+  width: min(380px, 94vw);
+  height: 100dvh;
+  overflow-y: auto;
+  background: var(--sheet);
+  border-left: 1.5px solid var(--ink-2);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}

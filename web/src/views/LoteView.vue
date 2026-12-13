@@ -14,14 +14,6 @@
         <h1 id="export-heading">Lote 9:16</h1>
         <p class="view-sub">Só o que foi aprovado na bancada entra na folha.</p>
       </div>
-      <div v-if="pending.length" class="pending">
-        <span
-          >{{ pending.map((c) => c.code).join(', ') }}
-          {{ pending.length === 1 ? 'ainda espera' : 'ainda esperam' }} revisão e não
-          {{ pending.length === 1 ? 'entra' : 'entram' }} no lote.</span
-        >
-        <button type="button" class="btn btn-secondary btn-sm" @click="review">Revisar</button>
-      </div>
     </div>
 
     <StateCard
@@ -90,12 +82,9 @@
       </section>
 
       <div class="side">
-        <Ajustes
-          v-model:style="settings.style"
-          v-model:zone="settings.zone"
-          v-model:guide="settings.guide"
-          v-model:fps="settings.fps"
-        />
+        <button type="button" class="btn btn-secondary" @click="ajustesOpen = true">
+          Ajustes de exportação
+        </button>
         <Romaneio
           :n="chosen.length"
           :codes="chosen.map((c) => c.code).join(', ')"
@@ -111,6 +100,38 @@
         />
       </div>
     </div>
+
+    <Teleport to="body">
+      <div
+        v-if="ajustesOpen"
+        class="modal-backdrop is-open drawer-backdrop"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="ajustes-title"
+        @mousedown.self="ajustesOpen = false"
+        @keydown="onDrawerKey"
+      >
+        <div class="drawer-box">
+          <div class="modal-head">
+            <h2 id="ajustes-title" class="modal-title">Ajustes de exportação</h2>
+            <button type="button" class="btn btn-ghost btn-icon" aria-label="Fechar" @click="ajustesOpen = false">
+              ✕
+            </button>
+          </div>
+          <Ajustes
+            v-model:style="settings.style"
+            v-model:zone="settings.zone"
+            v-model:guide="settings.guide"
+            v-model:fps="settings.fps"
+          />
+          <div class="modal-actions">
+            <button type="button" class="btn btn-primary" @click="ajustesOpen = false">
+              Aplicar ajustes
+            </button>
+          </div>
+        </div>
+      </div>
+    </Teleport>
 
     <ModalDialog
       :open="cliOpen"
@@ -162,6 +183,11 @@ const settings = reactive({
 });
 const reviewUrl = ref('');
 const cliOpen = ref(false);
+const ajustesOpen = ref(false);
+
+function onDrawerKey(e: KeyboardEvent): void {
+  if (e.key === 'Escape') ajustesOpen.value = false;
+}
 
 const projectId = computed(() => project.value?.id);
 const { job, running, percent, load, start, retry } = useRenderJob(projectId);
@@ -194,6 +220,15 @@ const outcome = computed(() => {
 
 onMounted(async () => {
   if (project.value) await load();
+  if (pending.value.length) {
+    const codes = pending.value.map((c) => c.code).join(', ');
+    const one = pending.value.length === 1;
+    showToast(
+      `${codes} ${one ? 'ainda espera' : 'ainda esperam'} revisão e não ${one ? 'entra' : 'entram'} no lote.`,
+      'warn',
+      { label: 'Revisar', onClick: review },
+    );
+  }
 });
 
 const toggle = (id: string): void => void (excluded.has(id) ? excluded.delete(id) : excluded.add(id));
