@@ -17,3 +17,4 @@ import './styles/extra.css';
 import './styles/status.css';
 
 createApp(App).use(router).mount('#app');
+import './styles/enterprise.css';

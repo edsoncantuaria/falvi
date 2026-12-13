@@ -26,7 +26,6 @@ Não publica no YouTube, TikTok ou Instagram, não baixa vídeo de terceiros, n�
 
 ## Começo rápido
 
-
 ```bash
 git clone https://github.com/edsoncantuaria/snipa.git snipa && cd snipa
 cp .env.example .env
@@ -87,10 +86,10 @@ Cada corte vira `lote/C01.mp4`, `lote/C01.srt` e `lote/C01.vtt`. Um quadro do re
 
 ## Telas
 
-| Bancada de revisão | Lote 9:16 |
-| --- | --- |
+| Bancada de revisão                                       | Lote 9:16                                       |
+| -------------------------------------------------------- | ----------------------------------------------- |
 | ![Bancada de revisão](docs/screenshots/bancada.png)      | ![Lote 9:16](docs/screenshots/lote.png)         |
-| Minutos, equipe e recibos | Página inicial |
+| Minutos, equipe e recibos                                | Página inicial                                  |
 | ![Minutos, equipe e recibos](docs/screenshots/conta.png) | ![Página inicial](docs/screenshots/landing.png) |
 
 <p align="center"><img src="docs/screenshots/bancada-mobile.png" width="260" alt="Bancada no celular"><br>Bancada no celular</p>

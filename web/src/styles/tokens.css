@@ -1,44 +1,44 @@
-/* Snipa — Tokens de design e tipografia self-hosted (Host Grotesk) */
+/* Snipa — Tokens de design e tipografia self-hosted (Inter) */
 
 @font-face {
-  font-family: 'Host Grotesk';
+  font-family: 'Inter';
   font-style: normal;
   font-weight: 300 800;
   font-display: swap;
-  src: url('/fonts/host-grotesk-latin-ext.woff2') format('woff2');
+  src: url('/fonts/inter-latin-ext-wght-normal.woff2') format('woff2');
   unicode-range:
     U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
     U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
-  font-family: 'Host Grotesk';
+  font-family: 'Inter';
   font-style: normal;
   font-weight: 300 800;
   font-display: swap;
-  src: url('/fonts/host-grotesk-latin.woff2') format('woff2');
+  src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2');
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: 'Host Grotesk';
+  font-family: 'Inter';
   font-style: italic;
   font-weight: 300 800;
   font-display: swap;
-  src: url('/fonts/host-grotesk-italic-latin-ext.woff2') format('woff2');
+  src: url('/fonts/inter-latin-ext-wght-normal.woff2') format('woff2');
   unicode-range:
     U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
     U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @font-face {
-  font-family: 'Host Grotesk';
+  font-family: 'Inter';
   font-style: italic;
   font-weight: 300 800;
   font-display: swap;
-  src: url('/fonts/host-grotesk-italic-latin.woff2') format('woff2');
+  src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2');
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
@@ -46,42 +46,42 @@
 
 :root {
   /* App neutro e denso (grafite-azul de monitor); azul profundo fica na landing, laranja é acento */
-  --mat: #10161d; /* fundo do app */
-  --mat-deep: #0b0f14; /* rebaixo */
-  --sheet: #171f28; /* superfície */
-  --sheet-tint: #202b36; /* superfície ativa / hover */
-  --monitor: #0d1114; /* palco-monitor (exclusivo vídeo/timecode) */
-  --monitor-stage: #151b20; /* interior do quadro 16:9 */
-  --ink: #eef2f5; /* texto primário (>9:1) */
-  --ink-2: #aebbc6; /* texto secundário e bordas interativas (>5:1) */
-  --grid: #33424f; /* borda estrutural */
-  --grid-soft: rgba(255, 255, 255, 0.05);
-  --cut: #e86a17; /* lâmina-ação (ação primária e foco) */
-  --cut-press: #b24d09; /* base tátil de 2px e active */
-  --cut-text: #ffae75; /* lâmina como texto (>4.5:1) */
-  --on-cut: #0d1114; /* texto sobre a lâmina (>5.5:1) */
-  --cut-tint: #2c2318; /* destaque suave de item ativo */
-  --ok: #4fd1c5; /* pronto-ciano */
-  --ok-tint: #123a3d;
-  --warn: #f2c94c; /* revisar-amarelo-régua */
-  --warn-tint: #3a3524;
-  --err: #e5488c; /* descartado-magenta */
-  --err-text: #ff90bf; /* magenta como texto (>4.5:1) */
-  --err-press: #a82b66;
-  --err-tint: #3d2432;
+  --mat: #f7f8fa; /* fundo do app */
+  --mat-deep: #eef0f3; /* rebaixo */
+  --sheet: #ffffff; /* superfície */
+  --sheet-tint: #eef0f3; /* superfície ativa / hover */
+  --monitor: #101418; /* palco-monitor (exclusivo vídeo/timecode) */
+  --monitor-stage: #1a1d21; /* interior do quadro 16:9 */
+  --ink: #1a1d21; /* texto primário (>9:1) */
+  --ink-2: #5f6b7a; /* texto secundário e bordas interativas (>5:1) */
+  --grid: #e3e6ea; /* borda estrutural */
+  --grid-soft: rgba(26, 29, 33, 0.06);
+  --cut: #1d4e79; /* lâmina-ação (ação primária e foco) */
+  --cut-press: #173e61; /* base tátil de 2px e active */
+  --cut-text: #1d4e79; /* lâmina como texto (>4.5:1) */
+  --on-cut: #ffffff; /* texto sobre a lâmina (>5.5:1) */
+  --cut-tint: #eef0f3; /* destaque suave de item ativo */
+  --ok: #1a7f37; /* pronto-ciano */
+  --ok-tint: #eef0f3;
+  --warn: #b54708; /* revisar-amarelo-régua */
+  --warn-tint: #f7f8fa;
+  --err: #b42318; /* descartado-magenta */
+  --err-text: #b42318; /* magenta como texto (>4.5:1) */
+  --err-press: #912018;
+  --err-tint: #f7f8fa;
 
   /* Tipografia — família única */
-  --font: 'Host Grotesk', system-ui, -apple-system, sans-serif;
+  --font: 'Inter', system-ui, -apple-system, sans-serif;
 
   /* Escala landing (1.333) e UI (1.2) */
-  --text-micro: 0.75rem; /* 12px */
-  --text-sm: 0.875rem; /* 14px */
-  --text-base: 1rem; /* 16px */
-  --text-lead: 1.2rem; /* 19.2px */
-  --text-h3: 1.44rem; /* 23px */
-  --text-h2: clamp(1.75rem, 2.6vw, 2.25rem);
-  --text-h1: clamp(2.125rem, 4vw, 3.25rem);
-  --text-display: clamp(2.5rem, 5.2vw, 4.25rem);
+  --text-micro: 0.6875rem; /* 12px */
+  --text-sm: 0.8125rem; /* 14px */
+  --text-base: 0.8125rem; /* 16px */
+  --text-lead: 0.9375rem; /* 19.2px */
+  --text-h3: 0.875rem; /* 23px */
+  --text-h2: 1.25rem;
+  --text-h1: 1.5rem;
+  --text-display: 2rem;
 
   /* Espaçamento 4/8pt */
   --sp-1: 4px;
@@ -95,8 +95,8 @@
   --sp-9: 96px;
 
   /* Forma de gabarito */
-  --radius-chip: 6px;
-  --radius-surface: 8px;
+  --radius-chip: 4px;
+  --radius-surface: 6px;
   --radius-btn: 6px;
 
   /* Movimento */
@@ -132,7 +132,7 @@ html {
 
 body {
   margin: 0;
-  color-scheme: dark;
+  color-scheme: light;
   font-family: var(--font);
   font-size: var(--text-base);
   line-height: 1.5;
@@ -143,8 +143,8 @@ body {
 }
 
 ::selection {
-  background-color: var(--cut);
-  color: var(--on-cut);
+  background-color: #eef0f3;
+  color: var(--ink);
 }
 
 :focus-visible {
@@ -158,7 +158,7 @@ h3,
 h4 {
   margin: 0;
   color: var(--ink);
-  font-weight: 700;
+  font-weight: 600;
   text-wrap: balance;
 }
 
@@ -198,11 +198,7 @@ textarea {
 
 /* Textura sutil de tapete de corte (grade milimetrada) */
 .mat-grid-bg {
-  background-color: var(--mat);
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-  background-size: 32px 32px;
+  background-color: #f7f8fa;
 }
 
 /* Skip link */
