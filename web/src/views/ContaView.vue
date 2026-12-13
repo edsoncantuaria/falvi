@@ -185,7 +185,7 @@ function deleteAccount(): void {
   confirmDialog({
     title: 'Apagar conta e todos os projetos?',
     message: 'Vídeos, roteiros, cortes e acessos da equipe serão apagados. Não dá para desfazer.',
-    confirmLabel: 'Apagar minha conta',
+    confirmLabel: 'Apagar conta',
     onConfirm: async () => {
       await api('DELETE', '/auth/account');
       await logout().catch(() => undefined);

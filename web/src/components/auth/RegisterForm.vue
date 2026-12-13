@@ -27,7 +27,7 @@
       :error="errors.password"
     />
     <p v-if="failure" class="field-error is-visible" role="alert">{{ failure }}</p>
-    <button type="submit" class="btn btn-primary btn-block" :disabled="busy">Abrir minha bancada</button>
+    <button type="submit" class="btn btn-primary btn-block" :disabled="busy">Abrir bancada</button>
   </form>
 </template>
 
