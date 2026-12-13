@@ -9,6 +9,7 @@ test('link de revisão público aprova um corte sem conta', async ({ page, brows
     .getByRole('button', { name: /^Aprovar/ })
     .first()
     .click();
+  await expect(page.getByRole("button", { name: /Aprovado/ }).first()).toBeVisible();
 
   await page.goto('/app/lote');
   await page.getByRole('button', { name: 'Criar link de revisão' }).click();
