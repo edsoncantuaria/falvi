@@ -47,7 +47,7 @@ export function createApp(deps: Deps): Hono<Env> {
     if (error instanceof HttpError)
       return c.json({ error: error.message, code: error.code, fields: error.fields }, error.status);
     console.error('erro não tratado', error);
-    return c.json({ error: 'Algo deu errado do nosso lado. Tente de novo.', code: 'DEC-500' }, 500);
+    return c.json({ error: 'Algo deu errado no servidor. Tente de novo.', code: 'DEC-500' }, 500);
   });
   app.notFound((c) => {
     if (c.req.path.startsWith('/api/'))
