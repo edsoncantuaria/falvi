@@ -179,7 +179,7 @@ export async function runPipeline(deps: PipelineDeps, projectId: string): Promis
     progress(STAGE.cuts);
     const { picks, tokens } = await chooseCuts(deps, cues, audio.silences, media.durationS);
     if (!picks.length)
-      throw new MediaError('DEC-422', 'Não encontramos trechos que sirvam como Short neste vídeo.');
+      throw new MediaError('DEC-422', 'Nenhum trecho que sirva como Short foi encontrado neste vídeo.');
     projects.replaceCuts(db, projectId, picks);
     await buildThumbs(source, files.thumbsDir, (s) =>
       progress(STAGE.cuts + Math.min(1, s / media.durationS) * 24),

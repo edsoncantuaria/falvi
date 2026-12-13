@@ -83,7 +83,7 @@ export function projectRoutes(deps: Deps): Hono<Env> {
       throw new HttpError(
         422,
         'DEC-422',
-        'Não consegui ler tempos e falas nesta legenda. Use um .srt ou .vtt válido.',
+        'Não foi possível ler tempos e falas nesta legenda. Use um .srt ou .vtt válido.',
       );
     writeFileSync(files(row.id).ensure().subtitleImport, text);
     return c.json({ ok: true });

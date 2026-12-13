@@ -10,7 +10,7 @@
       :error="error"
     />
     <p class="field-hint">
-      Enviamos por e-mail um link de redefinição que vale uma vez e expira em 30 minutos.
+      O link de redefinição chega por e-mail, vale uma vez e expira em 30 minutos.
     </p>
     <p v-if="failure" class="field-error is-visible" role="alert">{{ failure }}</p>
     <button type="submit" class="btn btn-primary btn-block" :disabled="busy">
