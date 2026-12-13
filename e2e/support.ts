@@ -8,7 +8,7 @@ export async function register(page: Page, email: string, name = 'Estúdio Maré
   await page.getByLabel('Nome ou estúdio').fill(name);
   await page.getByLabel('E-mail', { exact: true }).fill(email);
   await page.getByLabel(/^Senha/).fill(PASSWORD);
-  await page.getByRole('button', { name: 'Abrir minha bancada' }).click();
+  await page.getByRole('button', { name: 'Abrir bancada' }).click();
   await expect(page).toHaveURL(/\/app/);
 }
 

@@ -25,7 +25,7 @@
             <h1 id="hero-heading" class="hero-title">Corte vídeo longo em Shorts sem caixa-preta.</h1>
             <div class="hero-line">
               <p class="hero-sub">Transcreva, revise cada corte 9:16 e exporte o lote com legendas.</p>
-              <RouterLink class="btn btn-primary" to="/cadastro">Enviar meu primeiro vídeo</RouterLink>
+              <RouterLink class="btn btn-primary" to="/cadastro">Enviar primeiro vídeo</RouterLink>
               <a class="text-link" href="#como-funciona">Ver como funciona</a>
             </div>
           </div>
@@ -140,7 +140,7 @@ const HONESTY = [
 
 const FAQ = [
   {
-    q: 'Posso cortar um vídeo sem usar transcrição por IA?',
+    q: 'Dá para cortar um vídeo sem usar transcrição por IA?',
     a: 'Sim. Você pode importar um arquivo .vtt/.srt pronto: os cortes saem das pausas do áudio, sem chamar IA.',
   },
   {
