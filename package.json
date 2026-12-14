@@ -30,6 +30,7 @@
     "@hono/node-server": "^2.1.11",
     "fflate": "^0.8.4",
     "hono": "^5.0.1",
+    "morphicons": "2.0.2",
     "nodemailer": "^10.6.6",
     "vue": "^3.5.47",
     "vue-router": "^5.7.1",

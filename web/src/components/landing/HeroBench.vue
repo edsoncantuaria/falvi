@@ -49,7 +49,9 @@
         :class="{ 'is-playing': playing }"
         :aria-label="playing ? 'Pausar a prévia' : 'Reproduzir a prévia'"
         @click="toggle"
-      ></button>
+      >
+        <PlayMorph :playing="playing" />
+      </button>
       <div class="frame-positions" role="group" aria-label="Enquadramento 9:16">
         <button
           v-for="p in positions"
@@ -140,6 +142,7 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue';
+import PlayMorph from '../ui/PlayMorph.vue';
 import { FRAME_RATIO } from '@shared/limits.ts';
 import { cropShift, tc } from '../../lib/format.ts';
 import {

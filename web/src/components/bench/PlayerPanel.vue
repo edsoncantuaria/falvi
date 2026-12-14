@@ -88,7 +88,9 @@
             :class="{ 'is-playing': bench.playing }"
             :aria-label="bench.playing ? 'Pausar' : 'Reproduzir'"
             @click="toggle"
-          ></button>
+          >
+            <PlayMorph :playing="bench.playing" />
+          </button>
           <span class="tabular play-time"
             >{{ tc(bench.time - cut.start) }} / {{ tc(cut.end - cut.start) }}</span
           >
@@ -121,6 +123,7 @@
 
 <script setup lang="ts">
 import { computed, ref, toRef, watch } from 'vue';
+import PlayMorph from '../ui/PlayMorph.vue';
 import { FRAME_RATIO, MAX_CROP } from '@shared/limits.ts';
 import type { Cut } from '@shared/types.ts';
 import { mediaUrl } from '../../api/http.ts';
