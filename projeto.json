@@ -1,0 +1,24 @@
+{
+  "nome": "Snipa",
+  "slug": "snipa",
+  "descricao": "Corta vídeo longo em Shorts 9:16 revisáveis, sem caixa-preta: transcreve, sugere cortes, gabarito móvel, legendas e lote exportado.",
+  "paleta": [
+    "#17517A campo-tapete-azul",
+    "#11425F campo-profundo",
+    "#123F5E folha",
+    "#0D1114 monitor",
+    "#EEF5F9 tinta",
+    "#BCD0DE tinta-secundaria",
+    "#3F7AA1 grade",
+    "#E86A17 corte-acao",
+    "#4FD1C5 pronto-ciano",
+    "#F2C94C revisar-amarelo-regua",
+    "#E5488C descartado-magenta"
+  ],
+  "fontes": ["Host Grotesk"],
+  "forma": "gabarito de corte com marcas de registro nos cantos do visor 9:16, raio 4",
+  "navegacao": "trilho vertical de ferramentas de 64px que vira barra inferior no celular, bancada com monitor, roteiro e timeline em largura total",
+  "anti_padrao": ["menta pastel clarinha", "hero em 2 colunas", "grade de cards iguais"],
+  "campo": "tapete de corte azul médio-escuro com grade milimétrica e monitor preto, ocupando a landing inteira e o app",
+  "layout": "Forma: gabarito de corte com marcas de registro nos cantos do visor 9:16, raio 4; Navegação: trilho vertical de ferramentas de 64px que vira barra inferior no celular, bancada com monitor, roteiro e timeline em largura total; Anti-padrão: menta pastel clarinha, hero em 2 colunas, grade de cards iguais; Campo: tapete de corte azul médio-escuro com grade e monitor preto; animação-assinatura: a moldura 9:16 desliza pelo quadro 16:9 e a lâmina risca o corte, reduced-motion troca direto"
+}

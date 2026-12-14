@@ -1,9 +1,9 @@
 .landing-root {
-  --mat: #0d3452;
-  --mat-deep: #0a2a43;
-  --sheet: #113a5c;
+  --mat: #17517a;
+  --mat-deep: #11425f;
+  --sheet: #123f5e;
   --sheet-tint: #174a73;
-  --grid: #2e648f;
+  --grid: #3f7aa1;
   --ink: #eef5f9;
   --ink-2: #bcd0de;
   --cut-tint: #1d425f;
@@ -25,7 +25,7 @@
   top: 0;
   z-index: 60;
   padding-inline: 32px;
-  background: rgba(13, 52, 82, 0.94);
+  background: rgba(17, 66, 95, 0.94);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--grid);
 }

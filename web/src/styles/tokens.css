@@ -1,4 +1,4 @@
-/* Snipa — Tokens de design e tipografia self-hosted (Inter) */
+/* Snipa — Tokens de design e tipografia self-hosted (Host Grotesk) */
 
 @font-face {
   font-family: 'Inter';
@@ -39,6 +39,28 @@
   font-weight: 300 800;
   font-display: swap;
   src: url('/fonts/inter-latin-wght-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Host Grotesk';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('/fonts/host-grotesk-latin-ext.woff2') format('woff2');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+    U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F,
+    U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Host Grotesk';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('/fonts/host-grotesk-latin.woff2') format('woff2');
   unicode-range:
     U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
     U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
@@ -46,32 +68,32 @@
 
 :root {
   /* App neutro e denso (grafite-azul de monitor); azul profundo fica na landing, laranja é acento */
-  --mat: #f7f8fa; /* fundo do app */
-  --mat-deep: #eef0f3; /* rebaixo */
-  --sheet: #ffffff; /* superfície */
-  --sheet-tint: #eef0f3; /* superfície ativa / hover */
-  --monitor: #101418; /* palco-monitor (exclusivo vídeo/timecode) */
-  --monitor-stage: #1a1d21; /* interior do quadro 16:9 */
-  --ink: #1a1d21; /* texto primário (>9:1) */
-  --ink-2: #5f6b7a; /* texto secundário e bordas interativas (>5:1) */
-  --grid: #e3e6ea; /* borda estrutural */
-  --grid-soft: rgba(26, 29, 33, 0.06);
-  --cut: #1d4e79; /* lâmina-ação (ação primária e foco) */
-  --cut-press: #173e61; /* base tátil de 2px e active */
-  --cut-text: #1d4e79; /* lâmina como texto (>4.5:1) */
-  --on-cut: #ffffff; /* texto sobre a lâmina (>5.5:1) */
-  --cut-tint: #eef0f3; /* destaque suave de item ativo */
-  --ok: #1a7f37; /* pronto-ciano */
-  --ok-tint: #eef0f3;
-  --warn: #b54708; /* revisar-amarelo-régua */
-  --warn-tint: #f7f8fa;
-  --err: #b42318; /* descartado-magenta */
-  --err-text: #b42318; /* magenta como texto (>4.5:1) */
-  --err-press: #912018;
-  --err-tint: #f7f8fa;
+  --mat: #11425f; /* fundo do app */
+  --mat-deep: #0d3452; /* rebaixo */
+  --sheet: #123f5e; /* superfície */
+  --sheet-tint: #17517a; /* superfície ativa / hover */
+  --monitor: #0d1114; /* palco-monitor (exclusivo vídeo/timecode) */
+  --monitor-stage: #10161c; /* interior do quadro 16:9 */
+  --ink: #eef5f9; /* texto primário (>9:1) */
+  --ink-2: #bcd0de; /* texto secundário e bordas interativas (>5:1) */
+  --grid: #3f7aa1; /* borda estrutural */
+  --grid-soft: rgba(238, 245, 249, 0.08);
+  --cut: #e86a17; /* lâmina-ação (ação primária e foco) */
+  --cut-press: #c2540f; /* base tátil de 2px e active */
+  --cut-text: #ffb27a; /* lâmina como texto (>4.5:1) */
+  --on-cut: #1a0e02; /* texto sobre a lâmina (>5.5:1) */
+  --cut-tint: #1d425f; /* destaque suave de item ativo */
+  --ok: #4fd1c5; /* pronto-ciano */
+  --ok-tint: #11505a;
+  --warn: #f2c94c; /* revisar-amarelo-régua */
+  --warn-tint: #3f4a43;
+  --err: #e5488c; /* descartado-magenta */
+  --err-text: #ff8ab5; /* magenta como texto (>4.5:1) */
+  --err-press: #c22a6e;
+  --err-tint: #4d2b52;
 
   /* Tipografia — família única */
-  --font: 'Inter', system-ui, -apple-system, sans-serif;
+  --font: 'Host Grotesk', 'Inter', system-ui, -apple-system, sans-serif;
 
   /* Escala landing (1.333) e UI (1.2) */
   --text-micro: 0.6875rem; /* 12px */
@@ -132,7 +154,7 @@ html {
 
 body {
   margin: 0;
-  color-scheme: light;
+  color-scheme: dark;
   font-family: var(--font);
   font-size: var(--text-base);
   line-height: 1.5;
@@ -143,8 +165,8 @@ body {
 }
 
 ::selection {
-  background-color: #eef0f3;
-  color: var(--ink);
+  background-color: var(--cut);
+  color: var(--on-cut);
 }
 
 :focus-visible {
@@ -198,7 +220,11 @@ textarea {
 
 /* Textura sutil de tapete de corte (grade milimetrada) */
 .mat-grid-bg {
-  background-color: #f7f8fa;
+  background-color: var(--mat);
+  background-image:
+    linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
 }
 
 /* Skip link */
