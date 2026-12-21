@@ -168,7 +168,7 @@
 
 <script setup lang="ts">
 import { X } from 'lucide-vue-next';
-import { computed, onMounted, reactive, ref } from 'vue';
+import { computed, onMounted, reactive, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import type { CaptionStyle, SafeZone } from '@shared/types.ts';
 import { api, ApiError } from '../api/http.ts';
@@ -248,15 +248,20 @@ const outcome = computed(() => {
   };
 });
 
-onMounted(async () => {
-  if (project.value) {
+/** O projeto pode chegar depois da tela (recarregar em /app/lote): o lote e o link carregam quando ele aparece. */
+watch(
+  projectId,
+  async (id) => {
+    if (!id) return;
     await load();
     reviewActive.value = (
-      await api<{ active: boolean }>('GET', `/projects/${project.value.id}/review-link`).catch(() => ({
-        active: false,
-      }))
+      await api<{ active: boolean }>('GET', `/projects/${id}/review-link`).catch(() => ({ active: false }))
     ).active;
-  }
+  },
+  { immediate: true },
+);
+
+onMounted(() => {
   if (pending.value.length) {
     const codes = pending.value.map((c) => c.code).join(', ');
     const one = pending.value.length === 1;

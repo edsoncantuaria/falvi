@@ -6,6 +6,6 @@ export default defineConfig({
   root: 'web',
   plugins: [vue()],
   resolve: { alias: { '@shared': fileURLToPath(new URL('./shared', import.meta.url)) } },
-  build: { outDir: '../dist/web', emptyOutDir: true, sourcemap: false },
+  build: { outDir: '../dist/web', emptyOutDir: true, sourcemap: false, assetsInlineLimit: 0 },
   server: { port: 5173, proxy: { '/api': 'http://localhost:8787' } },
 });

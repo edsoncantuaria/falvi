@@ -151,10 +151,15 @@ export async function runPipeline(deps: PipelineDeps, projectId: string): Promis
   if (!row) return;
   const files = new ProjectFiles(deps.dataDir, projectId);
   const source = files.source(row.file_name);
+  const cancelled = (): boolean => projects.getProject(db, projectId)?.error_code === CANCELLED_CODE;
+  // cancelar marca o projeto como falho; a etapa em curso termina e o pipeline para na marca seguinte
   const progress = (value: number): void => {
-    // cancelar marca o projeto como falho; a etapa em curso termina e o pipeline para na marca seguinte
-    if (projects.getProject(db, projectId)?.error_code === CANCELLED_CODE) throw new Cancelled();
+    if (cancelled()) throw new Cancelled();
     projects.setProgress(db, projectId, 'processando', Math.round(value));
+  };
+  // chamado de dentro de eventos do ffmpeg: nunca lança, senão vira exceção não tratada do processo
+  const tick = (value: number): void => {
+    if (!cancelled()) projects.setProgress(db, projectId, 'processando', Math.round(value));
   };
   try {
     progress(STAGE.audio);
@@ -174,13 +179,13 @@ export async function runPipeline(deps: PipelineDeps, projectId: string): Promis
     });
 
     const audio = await analyzeAudio(source, (s) =>
-      progress(STAGE.audio + Math.min(1, s / media.durationS) * 25),
+      tick(STAGE.audio + Math.min(1, s / media.durationS) * 25),
     );
     writeFileSync(files.peaks, JSON.stringify(audio.peaks));
     projects.saveTranscript(db, projectId, [], audio.silences);
 
     progress(STAGE.transcript);
-    const cues = await loadCues(deps, files, source, (f) => progress(STAGE.transcript + f * 25));
+    const cues = await loadCues(deps, files, source, (f) => tick(STAGE.transcript + f * 25));
     if (!cues.length) throw new MediaError('DEC-422', 'Não há fala reconhecível neste arquivo.');
     projects.saveTranscript(db, projectId, cues, audio.silences);
 
@@ -190,8 +195,9 @@ export async function runPipeline(deps: PipelineDeps, projectId: string): Promis
       throw new MediaError('DEC-422', 'Nenhum trecho que sirva como Short foi encontrado neste vídeo.');
     projects.replaceCuts(db, projectId, picks);
     await buildThumbs(source, files.thumbsDir, (s) =>
-      progress(STAGE.cuts + Math.min(1, s / media.durationS) * 24),
+      tick(STAGE.cuts + Math.min(1, s / media.durationS) * 24),
     );
+    if (cancelled()) throw new Cancelled();
     projects.finishProject(db, projectId, { proxy: false, minutes, aiTokens: tokens });
   } catch (error) {
     if (error instanceof Cancelled) return;

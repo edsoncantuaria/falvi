@@ -1,5 +1,5 @@
 <template>
-  <aside class="side" :class="{ 'is-collapsed': ui.sidebarCollapsed }">
+  <aside class="sidenav" :class="{ 'is-collapsed': ui.sidebarCollapsed }">
     <div class="side-head">
       <RouterLink class="side-brand" to="/" aria-label="Falvi — página inicial">
         <BrandMark :size="30" /><span class="side-label">Falvi</span>
@@ -17,13 +17,20 @@
     </div>
 
     <nav class="side-nav" aria-label="Áreas do Falvi">
-      <RouterLink v-for="item in items" :key="item.to" :to="item.to" class="side-link" :title="item.label">
+      <RouterLink
+        v-for="item in items"
+        :key="item.to"
+        v-tip="ui.sidebarCollapsed ? item.label : ''"
+        :to="item.to"
+        class="side-link"
+        :aria-label="item.label"
+      >
         <component :is="item.icon" :size="19" :stroke-width="1.9" />
         <span class="side-label">{{ item.label }}</span>
       </RouterLink>
     </nav>
 
-    <RouterLink class="side-open" to="/app/bancada" :title="openTitle">
+    <RouterLink class="side-open" to="/app/bancada">
       <span class="side-open-kicker">Vídeo aberto</span>
       <strong>{{ bench.project?.title ?? 'Nenhum' }}</strong>
       <span v-if="bench.project?.durationS" class="tabular"
@@ -63,7 +70,6 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
 import {
   Clapperboard,
   FolderOpen,
@@ -89,5 +95,4 @@ const items = [
   { to: '/app/lote', label: 'Lote', icon: Package },
   { to: '/app/conta', label: 'Conta', icon: WalletCards },
 ];
-const openTitle = computed(() => bench.project?.title ?? 'Nenhum vídeo aberto');
 </script>

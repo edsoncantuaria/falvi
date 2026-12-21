@@ -57,17 +57,18 @@ for (const width of WIDTHS) {
   });
 }
 
-test('no celular o miolo termina onde a régua-mestre começa e a fiada ativa fica acima da barra', async () => {
+test('no celular o miolo termina onde a barra de abas começa e a fiada ativa fica acima da barra', async () => {
   const page = await seeded.context.newPage();
   await page.setViewportSize({ width: 390, height: 844 });
   for (const name of ['projetos', 'bancada', 'lote', 'conta']) {
     const screen = SCREENS.find((s) => s.name === name);
     if (!screen) throw new Error(`tela desconhecida: ${name}`);
     await openScreen(page, screen);
-    const main = await page.locator('#app-main').boundingBox();
-    const bar = await page.locator('.mestre').boundingBox();
-    expect(main && bar && main.y + main.height <= bar.y + 0.5, `${name}: conteúdo sob a régua`).toBe(true);
-    expect(bar && bar.y + bar.height <= 844.5, `${name}: régua cortada`).toBe(true);
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    const main = await page.locator('#app-main .app-view').first().boundingBox();
+    const bar = await page.locator('.tabbar').boundingBox();
+    expect(main && bar && main.y + main.height <= bar.y + 0.5, `${name}: conteúdo sob a barra`).toBe(true);
+    expect(bar && bar.y + bar.height <= 844.5, `${name}: barra cortada`).toBe(true);
     if (name !== 'bancada') continue;
     const words = await page.locator('.fiada.is-first .fiada-words').boundingBox();
     const dock = await page.locator('.dock').boundingBox();

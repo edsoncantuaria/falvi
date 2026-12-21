@@ -27,7 +27,7 @@ test('cadastro, envio, revisão, lote, pagamento e recibo', async ({ page }) => 
 
   // a barra unica leva ao lote com CTA visivel; o aviso de pendente vira toast
   await page
-    .getByRole('button', { name: /Ver lote/ })
+    .getByRole('link', { name: /Ver lote/ })
     .first()
     .click();
   await expect(page).toHaveURL(/\/app\/lote/);

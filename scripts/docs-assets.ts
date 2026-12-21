@@ -66,13 +66,15 @@ async function recordGif(page: Page): Promise<void> {
 /** 1280×640 com o nome e um quadro real da bancada. */
 async function socialImage(browser: Browser): Promise<void> {
   const shot = readFileSync(join(SHOTS, 'bancada.png')).toString('base64');
-  const font = readFileSync('web/public/fonts/host-grotesk-latin.woff2').toString('base64');
+  const font = readFileSync(
+    'node_modules/@fontsource-variable/onest/files/onest-latin-wght-normal.woff2',
+  ).toString('base64');
   const page = await browser.newPage({ viewport: { width: 1280, height: 640 } });
   await page.setContent(`<style>
     @font-face{font-family:H;src:url(data:font/woff2;base64,${font})}
-    body{margin:0;width:1280px;height:640px;overflow:hidden;background:#17517a;color:#eef5f9;font-family:H}
-    h1{margin:44px 64px 0;font-size:64px;letter-spacing:-.03em}p{margin:4px 64px 28px;font-size:28px;color:#bcd0de}
-    img{display:block;margin:0 64px;width:1152px;border:1px solid #3f7aa1}
+    body{margin:0;width:1280px;height:640px;overflow:hidden;background:#121317;color:#f1efe9;font-family:H;font-weight:600}
+    h1{margin:44px 64px 0;font-size:64px;letter-spacing:-.03em}p{margin:4px 64px 28px;font-size:28px;font-weight:400;color:#b5a9ff}
+    img{display:block;margin:0 64px;width:1152px;border:1px solid #4a4c55;border-radius:6px}
   </style><h1>Falvi</h1><p>Vídeo longo em Shorts 9:16 que você revisa antes de publicar.</p>
   <img src="data:image/png;base64,${shot}">`);
   await page.evaluate(() => document.fonts.ready);

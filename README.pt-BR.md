@@ -8,7 +8,7 @@
 <p align="center"><a href="README.md">English</a> · <b>Português</b> · <a href="README.es.md">Español</a></p>
 <p align="center">
   <img src="https://github.com/edsoncantuaria/falvi/actions/workflows/ci.yml/badge.svg" alt="CI">
-  <img src="https://img.shields.io/badge/license-MIT-17517A" alt="MIT">
+  <img src="https://img.shields.io/badge/license-MIT-4B33F0" alt="MIT">
 </p>
 
 > [!IMPORTANT]
@@ -61,11 +61,17 @@ Cada corte vira `lote/C01.mp4`, `lote/C01.srt` e `lote/C01.vtt`. Um quadro do re
 
 <p align="center"><img src="docs/screenshots/clip.png" width="270" alt="Clipe 9:16 com legenda queimada"></p>
 
+## Migrando do Snipa
+
+O produto se chamava Snipa até dezembro de 2026. Uma instalação com os nomes antigos precisa, uma vez: copiar o volume `snipa-data` para `falvi-data`, renomear `snipa.db` para `falvi.db` dentro dele e trocar `SNIPA_PORT` por `FALVI_PORT`. Todos saem da sessão uma vez, porque o cookie agora é `falvi_session`.
+
 ## Recursos
 
 - Bancada com onda, palavras, silêncios e colchetes de entrada e saída; teclado e toque.
 - Três estilos de legenda, 30 ou 60 fps, áudio nivelado em -14 LUFS.
 - Render em lote com progresso por clipe e nova tentativa.
+- Cancela o vídeo em processamento (nada é cobrado) ou o lote em andamento e retoma só os clipes que faltam.
+- Revoga o link público de revisão quando quiser; o pedido pode ser cancelado antes de creditar minutos; o estorno no provedor devolve os minutos.
 - Link público de revisão (7 dias): o cliente aprova ou recusa sem conta.
 - Equipe com papéis (dona, editor, revisor) restrita por cliente.
 - Blocos de minutos por Pix ou cartão, 2–12 parcelas, ou uma parte agora e o resto em 30 dias, com recibo.
@@ -96,7 +102,7 @@ Cada corte vira `lote/C01.mp4`, `lote/C01.srt` e `lote/C01.vtt`. Um quadro do re
 
 ## Configuração
 
-Tudo é variável de ambiente; a lista comentada está em [.env.example](.env.example).
+Tudo é variável de ambiente (provedor de pagamento escolhido sem as chaves derruba o servidor na partida, e `APP_URL` com `https://` liga o cookie de sessão `Secure` por padrão); a lista comentada está em [.env.example](.env.example).
 
 | Função         | Variáveis                                                       | Sem elas                                            |
 | -------------- | --------------------------------------------------------------- | --------------------------------------------------- |
@@ -114,7 +120,7 @@ A transcrição funciona com qualquer serviço que implemente `POST /audio/trans
 3. Coloque na frente um proxy reverso com HTTPS (Caddy, Nginx ou túnel) que acrescente `X-Forwarded-For` e aceite envio de até 4 GB. Com `TRUST_PROXY=1`, não exponha a porta 8787 direto.
 4. Cadastre o webhook no provedor de pagamento:
    - Mercado Pago: `https://seu.dominio/api/webhooks/mercadopago`, tópico _pagamentos_; copie o segredo para `MERCADOPAGO_WEBHOOK_SECRET`.
-   - Stripe: `https://seu.dominio/api/webhooks/stripe`, eventos `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`. Parcelamento no cartão depende da conta Stripe; para o Brasil, o Mercado Pago é o caminho seguro.
+   - Stripe: `https://seu.dominio/api/webhooks/stripe`, eventos `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, `charge.refunded`. Parcelamento no cartão depende da conta Stripe; para o Brasil, o Mercado Pago é o caminho seguro.
 5. Faça backup do volume (`falvi.db` e `projects/`).
 
 Um processo só: a fila de render e o limite de tentativas ficam em memória.

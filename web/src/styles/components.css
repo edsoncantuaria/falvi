@@ -646,3 +646,32 @@
   outline: 2px solid var(--cut);
   outline-offset: 2px;
 }
+
+/* Dica própria (v-tip) */
+.tip {
+  position: fixed;
+  z-index: 300;
+  max-width: 240px;
+  padding: 5px 9px;
+  border-radius: var(--radius-btn);
+  background: var(--monitor);
+  color: var(--mon-ink);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(3px);
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+.tip.is-on {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tip {
+    transition: none;
+  }
+}

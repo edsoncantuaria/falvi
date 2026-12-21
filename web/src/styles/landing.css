@@ -40,6 +40,7 @@
   text-decoration: none;
   font-size: 18px;
   font-weight: 600;
+  min-height: 44px;
   letter-spacing: -0.01em;
 }
 .landing-nav {
@@ -48,7 +49,10 @@
   justify-content: center;
 }
 .landing-nav a {
-  padding: 8px 12px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 12px;
   border-radius: var(--radius-btn);
   color: var(--ink-2);
   text-decoration: none;
@@ -107,6 +111,9 @@
   font-size: 15px;
 }
 .text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--ink);
   font-size: 14px;
   font-weight: 500;
@@ -358,14 +365,10 @@
 .proof-batch {
   display: grid;
   gap: 10px;
-  opacity: 0.35;
   transform: translateY(6px);
-  transition:
-    opacity var(--dur-base) var(--ease-out),
-    transform var(--dur-base) var(--ease-out);
+  transition: transform var(--dur-base) var(--ease-out);
 }
 .proof-batch.is-on {
-  opacity: 1;
   transform: none;
 }
 .proof-batch h3 {
@@ -387,6 +390,7 @@
   flex-wrap: wrap;
   gap: 6px 10px;
   width: 100%;
+  min-height: 44px;
   padding: 8px 10px;
   border: 1px solid var(--grid);
   border-radius: var(--radius-btn);
@@ -440,7 +444,7 @@
   list-style: none;
 }
 .proof-phases button {
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 12px;
   border: 0;
   border-radius: var(--radius-btn);
@@ -679,6 +683,12 @@
 .footer-links a,
 .landing-footer a {
   color: inherit;
+}
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
 }
 
 @media (max-width: 1023px) {

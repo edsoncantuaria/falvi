@@ -27,16 +27,19 @@ em linhas, porque a largura não comporta a proporção exata.
 
 ## Identidade
 
-| Decisão                                                                                       | Motivo                                                                 |
-| --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Tapete de corte azul `#17517A` com grade, monitor `#0D1114` só para vídeo                     | a tela é a bancada: o campo é a mesa de corte e o preto isola o quadro |
-| Laranja-lâmina `#E86A17` para ação primária, foco, marcas do corte e palavra ativa da legenda | uma só cor de ação; como texto sobre azul usa `#FFAE75` para manter AA |
-| Pronto `#4FD1C5`, revisar `#F2C94C`, descartado `#E5488C`, sempre com ícone                   | o estado não depende só da cor (`web/src/styles/status.css`)           |
-| Gabarito: raio 4, cantoneiras, cruzes de registro e régua                                     | a forma vem da ferramenta, sem enfeite                                 |
+| Decisão                                                                                     | Motivo                                                                 |
+| ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Concreto quente `#D9D5CC` no app, monitor `#121317` só para vídeo e para a faixa da landing | mesa de decupagem clara onde se lê e se decide; o preto isola o quadro |
+| Ultravioleta `#4B33F0` para ação primária, foco, marcas do corte e palavra ativa da legenda | uma só cor de ação; como texto sobre o concreto usa `#3B26D6` (AA)     |
+| Pronto `#17684a`, revisar `#8A5A00`, descartado `#B3261E`, sempre com ícone                 | o estado não depende só da cor (`web/src/styles/status.css`)           |
+| Onest (interface) e Martian Mono (tempos e palavras), pacotes locais, peso máximo 600       | família única legível em 13 px; mono só onde o tempo precisa alinhar   |
+| Barra lateral recolhível em vez de barra superior                                           | a bancada precisa de altura; largura sobra em telas largas             |
+| Gabarito: raio 4, cantoneiras e régua                                                       | a forma vem da ferramenta, sem enfeite                                 |
 
 ## O que ficou de fora
 
-- Interface em inglês e espanhol: só o README é trilíngue.
+- Interface em inglês e espanhol: só o README é trilíngue; por isso não há seletor de idioma nem bandeiras no app.
+- Cancelar o processamento só interrompe na marca seguinte: a etapa de ffmpeg em curso termina antes de parar.
 - Tema escuro, PWA, migrações versionadas (o esquema usa `CREATE TABLE IF NOT EXISTS`) e registro de atividade.
 - `canonical` e `sitemap`: dependem do domínio, definido na publicação.
 

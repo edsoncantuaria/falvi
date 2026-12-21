@@ -8,7 +8,7 @@
 <p align="center"><b>English</b> · <a href="README.pt-BR.md">Português</a> · <a href="README.es.md">Español</a></p>
 <p align="center">
   <img src="https://github.com/edsoncantuaria/falvi/actions/workflows/ci.yml/badge.svg" alt="CI">
-  <img src="https://img.shields.io/badge/license-MIT-17517A" alt="MIT">
+  <img src="https://img.shields.io/badge/license-MIT-4B33F0" alt="MIT">
 </p>
 
 > [!IMPORTANT]
@@ -61,11 +61,17 @@ Each cut becomes `lote/C01.mp4`, `lote/C01.srt` and `lote/C01.vtt`. A frame of t
 
 <p align="center"><img src="docs/screenshots/clip.png" width="270" alt="9:16 clip with a burned-in caption"></p>
 
+## Migrating from Snipa
+
+The product was called Snipa until December 2026. A deployment that still uses the old names needs, once: the volume `snipa-data` copied to `falvi-data`, `snipa.db` renamed to `falvi.db` inside it, `SNIPA_PORT` renamed to `FALVI_PORT`. People are signed out once because the cookie is now `falvi_session`.
+
 ## Features
 
 - Review bench with waveform, words, silences and in/out brackets; keyboard and touch.
 - Three caption styles, 30 or 60 fps, loudness normalized to -14 LUFS.
 - Batch render with per-clip progress and retry.
+- Cancel a video that is processing (nothing is charged) or a running batch, and resume only the clips that are missing.
+- Revoke the public review link at any time; orders can be cancelled before any minute is credited; a refund at the provider takes the minutes back.
 - Public review link (7 days): the client approves or rejects without an account.
 - Team roles (owner, editor, reviewer) restricted by client.
 - Minute packs paid by Pix or card, 2–12 installments, or part now and the rest in 30 days, with receipts.
@@ -96,7 +102,7 @@ Each cut becomes `lote/C01.mp4`, `lote/C01.srt` and `lote/C01.vtt`. A frame of t
 
 ## Configuration
 
-Every setting is an environment variable; the list with comments is in [.env.example](.env.example).
+Every setting is an environment variable; a payment provider selected without its keys stops the server at startup, and an `https://` `APP_URL` turns the session cookie `Secure` by default; the list with comments is in [.env.example](.env.example).
 
 | Feature       | Variables                                                       | Without them                                    |
 | ------------- | --------------------------------------------------------------- | ----------------------------------------------- |
@@ -114,7 +120,7 @@ Transcription works with any server that implements `POST /audio/transcriptions`
 3. Put a reverse proxy with HTTPS in front (Caddy, Nginx or a tunnel) that appends `X-Forwarded-For` and accepts uploads up to 4 GB. Do not expose port 8787 directly while `TRUST_PROXY=1`.
 4. Register the webhook at the payment provider:
    - Mercado Pago: `https://your.domain/api/webhooks/mercadopago`, topic _payments_; copy the secret to `MERCADOPAGO_WEBHOOK_SECRET`.
-   - Stripe: `https://your.domain/api/webhooks/stripe`, events `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`. Card installments depend on your Stripe account; Mercado Pago is the safer choice for Brazil.
+   - Stripe: `https://your.domain/api/webhooks/stripe`, events `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, `charge.refunded`. Card installments depend on your Stripe account; Mercado Pago is the safer choice for Brazil.
 5. Back up the volume (`falvi.db` and `projects/`).
 
 One process only: the render queue and the rate limit live in memory.

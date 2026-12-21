@@ -1,24 +1,39 @@
 {
   "nome": "Falvi",
   "slug": "falvi",
-  "descricao": "Corta vídeo longo em Shorts 9:16 revisáveis, sem caixa-preta: transcreve, sugere cortes, gabarito móvel, legendas e lote exportado.",
+  "nome_anterior": "Snipa (reprovado em 21/12/2026: derivação literal de snip, pronúncia ambígua, saturação snip* na categoria, snipa.com registrado)",
+  "descricao": "Corta vídeo longo em Shorts 9:16 revisáveis, sem caixa-preta: transcreve, sugere cortes pelas pausas, gabarito móvel, legendas e lote exportado.",
   "paleta": [
-    "#17517A campo-tapete-azul",
-    "#11425F campo-profundo",
-    "#123F5E folha",
-    "#0D1114 monitor",
-    "#EEF5F9 tinta",
-    "#BCD0DE tinta-secundaria",
-    "#3F7AA1 grade",
-    "#E86A17 corte-acao",
-    "#4FD1C5 pronto-ciano",
-    "#F2C94C revisar-amarelo-regua",
-    "#E5488C descartado-magenta"
+    "#D9D5CC campo-concreto-quente",
+    "#E7E4DC folha",
+    "#F2F0EA folha-ativa",
+    "#121317 monitor",
+    "#17181C tinta",
+    "#4B4D56 tinta-secundaria",
+    "#A39E91 grade",
+    "#4B33F0 corte-ultravioleta",
+    "#3B26D6 corte-como-texto",
+    "#17684a pronto",
+    "#8A5A00 revisar",
+    "#B3261E descartado"
   ],
-  "fontes": ["Host Grotesk"],
-  "forma": "gabarito de corte com marcas de registro nos cantos do visor 9:16, raio 4",
-  "navegacao": "trilho vertical de ferramentas de 64px que vira barra inferior no celular, bancada com monitor, roteiro e timeline em largura total",
-  "anti_padrao": ["menta pastel clarinha", "hero em 2 colunas", "grade de cards iguais"],
-  "campo": "tapete de corte azul médio-escuro com grade milimétrica e monitor preto, ocupando a landing inteira e o app",
-  "layout": "Forma: gabarito de corte com marcas de registro nos cantos do visor 9:16, raio 4; Navegação: trilho vertical de ferramentas de 64px que vira barra inferior no celular, bancada com monitor, roteiro e timeline em largura total; Anti-padrão: menta pastel clarinha, hero em 2 colunas, grade de cards iguais; Campo: tapete de corte azul médio-escuro com grade e monitor preto; animação-assinatura: a moldura 9:16 desliza pelo quadro 16:9 e a lâmina risca o corte, reduced-motion troca direto"
+  "fontes": ["Onest Variable (interface)", "Martian Mono Variable (tempos e palavras)"],
+  "fingerprint": {
+    "layout": "landing em duas faixas: faixa de monitor preto com manchete à esquerda e a prova interativa em largura total (transcrição com pausas, quadro 16:9 com gabarito 9:16 deslizante, prévia vertical, lote), depois mesa de concreto com manifesto de arquivos em linhas, quadro faz/não faz e preços em régua; app com barra lateral recolhível e bancada com partitura + painel do 9:16",
+    "tipografia": "Onest Variable 600 em manchete e interface; Martian Mono Variable para tempo, palavras e extensões; sem serifa",
+    "cor_campo": "concreto quente #D9D5CC no app, monitor #121317 na landing e no vídeo, ultravioleta #4B33F0 só como corte/ação",
+    "forma": "gabarito de corte com cantoneiras, raio 4-8, trilho fino de slider; sem pílula decorativa",
+    "navegacao": "barra lateral de 216px (vídeos, bancada, lote, conta) que recolhe para 60px só com ícones; barra de abas inferior no celular; sem contadores",
+    "movimento": "prova interativa: scrub de cinco fases (frase, cortes, gabarito desliza, legenda palavra a palavra, lote) com regra real de sugestão; só transform e opacity; reduced-motion deixa o estado final"
+  },
+  "comparacao": "diferença em 6/6 contra o Snipa anterior (campo, tipografia, forma de navegação, composição da landing, acento e movimento) e em pelo menos 5/6 contra Tovena, Dofri, Mirton, Bivon, Habora, Lelko, Trunva, Jovara, Sazumi, Nuncia, Vekaro e Velmia",
+  "anti_padrao": [
+    "hero em 2 colunas iguais com mockup",
+    "grade de cards iguais",
+    "glow, aurora ou gradiente decorativo",
+    "sidebar saturada"
+  ],
+  "navegacao": "barra lateral recolhível de 216px/60px com ícones lucide; barra de abas no celular",
+  "campo": "concreto quente (#D9D5CC) no app; faixa de monitor preto (#121317) na landing",
+  "layout": "Forma: gabarito de corte com cantoneiras, raio 4-8; Navegação: barra lateral recolhível, abas no celular; Campo: concreto quente + monitor preto; animação-assinatura: scrub de cinco fases da prova (frase → cortes → gabarito desliza → legenda palavra a palavra → lote)"
 }

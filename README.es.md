@@ -8,7 +8,7 @@
 <p align="center"><a href="README.md">English</a> · <a href="README.pt-BR.md">Português</a> · <b>Español</b></p>
 <p align="center">
   <img src="https://github.com/edsoncantuaria/falvi/actions/workflows/ci.yml/badge.svg" alt="CI">
-  <img src="https://img.shields.io/badge/license-MIT-17517A" alt="MIT">
+  <img src="https://img.shields.io/badge/license-MIT-4B33F0" alt="MIT">
 </p>
 
 > [!IMPORTANT]
@@ -61,11 +61,17 @@ Cada corte produce `lote/C01.mp4`, `lote/C01.srt` y `lote/C01.vtt`. Un cuadro de
 
 <p align="center"><img src="docs/screenshots/clip.png" width="270" alt="Clip 9:16 con subtítulo incrustado"></p>
 
+## Migrar desde Snipa
+
+El producto se llamó Snipa hasta diciembre de 2026. Una instalación con los nombres antiguos necesita, una sola vez: copiar el volumen `snipa-data` a `falvi-data`, renombrar `snipa.db` a `falvi.db` dentro de él y cambiar `SNIPA_PORT` por `FALVI_PORT`. Todas las personas cierran sesión una vez, porque la cookie ahora es `falvi_session`.
+
 ## Funciones
 
 - Mesa de revisión con onda, palabras, silencios y corchetes de entrada y salida; teclado y táctil.
 - Tres estilos de subtítulo, 30 o 60 fps, audio nivelado a -14 LUFS.
 - Generación por lote con progreso por clip y reintento.
+- Cancela el video en proceso (no se cobra nada) o el lote en marcha y retoma solo los clips que faltan.
+- Revoca el enlace público de revisión cuando quiera; el pedido se puede cancelar antes de acreditar minutos; el reembolso en el proveedor devuelve los minutos.
 - Enlace público de revisión (7 días): el cliente aprueba o rechaza sin cuenta.
 - Equipo con roles (dueña, editor, revisor) limitado por cliente.
 - Paquetes de minutos por Pix o tarjeta, 2–12 cuotas, o una parte ahora y el resto en 30 días, con recibo.
@@ -96,7 +102,7 @@ Cada corte produce `lote/C01.mp4`, `lote/C01.srt` y `lote/C01.vtt`. Un cuadro de
 
 ## Configuración
 
-Todo son variables de entorno; la lista comentada está en [.env.example](.env.example).
+Todo son variables de entorno (un proveedor de pago elegido sin sus claves detiene el servidor al arrancar, y un `APP_URL` con `https://` activa la cookie de sesión `Secure` por defecto); la lista comentada está en [.env.example](.env.example).
 
 | Función        | Variables                                                       | Sin ellas                                                   |
 | -------------- | --------------------------------------------------------------- | ----------------------------------------------------------- |
@@ -112,7 +118,7 @@ La transcripción funciona con cualquier servicio que implemente `POST /audio/tr
 1. Servidor Linux con Docker. Clone y cree `.env` con `APP_URL=https://su.dominio`, `COOKIE_SECURE=1` y `TRUST_PROXY=1`.
 2. `docker compose up -d --build`. Los datos quedan en el volumen `falvi-data`.
 3. Ponga delante un proxy inverso con HTTPS que agregue `X-Forwarded-For` y acepte subidas de hasta 4 GB. Con `TRUST_PROXY=1` no exponga el puerto 8787 directamente.
-4. Registre el webhook en el proveedor de pagos: `https://su.dominio/api/webhooks/mercadopago` (tema pagos) o `https://su.dominio/api/webhooks/stripe` (eventos `checkout.session.*`), y guarde el secreto en la variable correspondiente.
+4. Registre el webhook en el proveedor de pagos: `https://su.dominio/api/webhooks/mercadopago` (tema pagos) o `https://su.dominio/api/webhooks/stripe` (eventos `checkout.session.*` y `charge.refunded`), y guarde el secreto en la variable correspondiente.
 5. Haga copia de seguridad del volumen.
 
 Un solo proceso: la cola y el límite de intentos viven en memoria.

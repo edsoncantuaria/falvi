@@ -37,6 +37,10 @@
       <div class="script-title">
         <h2 id="script-title">{{ cut.code }} · {{ cut.title }}</h2>
         <span class="cut-chip" :class="cutChip[cut.status]">{{ cut.status }}</span>
+        <span class="tabular cut-tc">{{ approvedCuts.length }} de {{ liveCuts.length }} aprovados</span>
+        <RouterLink v-if="approvedCuts.length" class="btn btn-secondary btn-sm" to="/app/lote"
+          >Ver lote</RouterLink
+        >
         <span class="tabular cut-tc"
           >{{ tc(cut.start) }} → {{ tc(cut.end) }} · {{ dur(cut.end - cut.start) }}</span
         >
@@ -44,9 +48,9 @@
           Cada fiada é um trecho de fala com o quadro, a onda e as palavras na mesma escala de tempo ({{
             span
           }}
-          s cabem na largura). Os colchetes laranja marcam a entrada e a saída do corte: arraste as alças, use
-          as setas do teclado ou toque numa palavra e escolha Entrar aqui ou Sair aqui. As quebras tracejadas
-          são silêncios: toque numa para encaixar o corte nela.
+          s cabem na largura). Os colchetes marcam a entrada e a saída do corte: arraste as alças, use as
+          setas do teclado ou toque numa palavra e escolha Entrar aqui ou Sair aqui. As quebras tracejadas são
+          silêncios: toque numa para encaixar o corte nela.
         </InfoPopover>
       </div>
     </header>
@@ -106,7 +110,7 @@ import type { Cut, Word } from '@shared/types.ts';
 import { buildItems, rulerSpan, type PieceItem } from '../../lib/partitura.ts';
 import { cutChip } from '../../lib/status.ts';
 import { dur, ms as pauseMs, tc } from '../../lib/format.ts';
-import { bench, selectCut } from '../../state/bench.ts';
+import { approvedCuts, bench, liveCuts, selectCut } from '../../state/bench.ts';
 import { trim } from '../../state/cut-actions.ts';
 import { showToast } from '../../state/toast.ts';
 import { useElementWidth } from '../../lib/element-width.ts';

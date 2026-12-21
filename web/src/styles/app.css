@@ -7,9 +7,9 @@
   transition: grid-template-columns var(--dur-base) var(--ease-out);
 }
 .shell.is-collapsed {
-  --side-w: 60px;
+  --side-w: 64px;
 }
-.side {
+.sidenav {
   position: sticky;
   top: 0;
   height: 100dvh;
@@ -30,6 +30,8 @@
   margin-bottom: 10px;
 }
 .side-brand {
+  min-height: 44px;
+  min-width: 44px;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -52,8 +54,8 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   border: 0;
   border-radius: var(--radius-btn);
   background: transparent;
@@ -75,7 +77,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 12px;
   border-radius: var(--radius-btn);
   color: var(--ink-2);
@@ -141,6 +143,7 @@
 }
 .side-account {
   width: 100%;
+  min-height: 48px;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -189,20 +192,20 @@
 }
 
 /* recolhida: só ícones, rótulos escondidos mas acessíveis por title/aria */
-.side.is-collapsed .side-label,
-.side.is-collapsed .side-open,
-.side.is-collapsed .side-who {
+.sidenav.is-collapsed .side-label,
+.sidenav.is-collapsed .side-open,
+.sidenav.is-collapsed .side-who {
   display: none;
 }
-.side.is-collapsed .side-head {
+.sidenav.is-collapsed .side-head {
   flex-direction: column;
   gap: 8px;
 }
-.side.is-collapsed .side-link {
+.sidenav.is-collapsed .side-link {
   justify-content: center;
   padding: 0;
 }
-.side.is-collapsed .side-account {
+.sidenav.is-collapsed .side-account {
   justify-content: center;
   padding: 4px 0;
 }
@@ -260,11 +263,11 @@ a.menu-item {
 
 @media (max-width: 1023px) {
   .shell:not(.is-collapsed) {
-    --side-w: 60px;
+    --side-w: 64px;
   }
-  .shell:not(.is-collapsed) .side .side-label,
-  .shell:not(.is-collapsed) .side .side-open,
-  .shell:not(.is-collapsed) .side .side-who {
+  .shell:not(.is-collapsed) .sidenav .side-label,
+  .shell:not(.is-collapsed) .sidenav .side-open,
+  .shell:not(.is-collapsed) .sidenav .side-who {
     display: none;
   }
   .shell:not(.is-collapsed) .side-toggle {
@@ -279,7 +282,7 @@ a.menu-item {
   .shell {
     display: block;
   }
-  .side {
+  .sidenav {
     display: none;
   }
   .tabbar {

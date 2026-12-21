@@ -1,5 +1,6 @@
 import { createApp } from 'vue';
 import App from './App.vue';
+import { vTip } from './lib/tooltip.ts';
 import { router } from './router.ts';
 import '@fontsource-variable/onest';
 import '@fontsource-variable/martian-mono';
@@ -18,5 +19,5 @@ import './styles/auth.css';
 import './styles/extra.css';
 import './styles/status.css';
 
-createApp(App).use(router).mount('#app');
+createApp(App).directive('tip', vTip).use(router).mount('#app');
 import './styles/enterprise.css';

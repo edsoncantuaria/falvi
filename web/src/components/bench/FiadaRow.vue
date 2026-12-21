@@ -33,10 +33,10 @@
           <button
             v-for="w in item.words"
             :key="w.start"
+            v-tip="tc(w.start)"
             type="button"
             class="word"
             :class="wordClass(w)"
-            :title="tc(w.start)"
             @click="emit('pick', w)"
           >
             {{ w.text }}
