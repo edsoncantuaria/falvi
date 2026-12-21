@@ -38,11 +38,24 @@ const schema = z.object({
 
 export type Config = z.infer<typeof schema>;
 
+/** Provedor escolhido sem as chaves dele é erro de implantação: falha na partida, não vira "pagamento desligado" em silêncio. */
+const REQUIRED_BY_PROVIDER: Record<string, (keyof Config)[]> = {
+  mercadopago: ['MERCADOPAGO_ACCESS_TOKEN', 'MERCADOPAGO_WEBHOOK_SECRET'],
+  stripe: ['STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET'],
+};
+
 export function loadConfig(env: Record<string, string | undefined> = process.env): Config {
   const parsed = schema.safeParse(env);
   if (!parsed.success) {
     const fields = parsed.error.issues.map((i) => i.path.join('.')).join(', ');
     throw new Error(`Configuração inválida: ${fields}`);
   }
-  return parsed.data;
+  const config = parsed.data;
+  const missing = (REQUIRED_BY_PROVIDER[config.PAYMENT_PROVIDER] ?? []).filter((key) => !config[key]);
+  if (missing.length)
+    throw new Error(`PAYMENT_PROVIDER=${config.PAYMENT_PROVIDER} exige ${missing.join(', ')}`);
+  // site em HTTPS sem COOKIE_SECURE explícito: o cookie de sessão sai Secure por padrão
+  const secure =
+    env.COOKIE_SECURE === undefined ? config.APP_URL.startsWith('https://') : config.COOKIE_SECURE;
+  return { ...config, COOKIE_SECURE: secure };
 }

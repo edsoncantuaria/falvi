@@ -1,4 +1,4 @@
-/* Snipa — controles próprios (escolha, interruptor/caixa, seletor) na gramática dos botões:
+/* Falvi — controles próprios (escolha, interruptor/caixa, seletor) na gramática dos botões:
    raio 6px, borda 1px, base tátil de 3px. Marcado = tinta laranja suave + borda de corte; o laranja cheio fica só na ação primária. */
 .aj-group {
   display: flex;
@@ -8,7 +8,7 @@
 }
 .aj-label {
   font-size: var(--text-sm);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink);
 }
 
@@ -226,4 +226,98 @@
 .sel-list li[aria-selected='true'] {
   background: var(--cut-tint);
   box-shadow: inset 3px 0 0 var(--cut);
+}
+
+/* Slider próprio: trilho fino, ponteiro de 18px, foco em anel de ultravioleta */
+.range {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.range-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: var(--text-sm);
+}
+.range-label {
+  font-weight: 600;
+}
+.range-value {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.range-track {
+  position: relative;
+  height: 28px;
+  cursor: pointer;
+  touch-action: none;
+  border-radius: var(--radius-btn);
+}
+.range-rail,
+.range-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 2px;
+}
+.range-rail {
+  background: var(--grid);
+  opacity: 0.55;
+}
+.range-fill {
+  background: var(--cut);
+  transform-origin: left center;
+}
+.range-thumb {
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  background: var(--sheet-tint);
+  border: 2px solid var(--cut);
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+.range-track:hover .range-thumb {
+  transform: scale(1.12);
+}
+.range-track:focus-visible {
+  outline: 2px solid var(--cut);
+  outline-offset: 2px;
+}
+.range.is-disabled {
+  opacity: 0.5;
+}
+.range.is-disabled .range-track {
+  cursor: not-allowed;
+}
+
+/* troca play ↔ pause: os dois ícones se sobrepõem e trocam opacidade e escala */
+.play-swap {
+  position: relative;
+  display: inline-grid;
+  width: 24px;
+  height: 24px;
+}
+.play-swap svg {
+  grid-area: 1 / 1;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+.play-swap-pause,
+.play-swap.is-playing .play-swap-play {
+  opacity: 0;
+  transform: scale(0.6);
+}
+.play-swap.is-playing .play-swap-pause {
+  opacity: 1;
+  transform: none;
 }

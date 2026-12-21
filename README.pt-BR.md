@@ -1,13 +1,13 @@
 <a id="readme-top"></a>
 <p align="center">
-  <img src="web/public/favicon.svg" width="96" alt="Snipa logo">
+  <img src="web/public/favicon.svg" width="96" alt="Falvi logo">
 </p>
-<h1 align="center">Snipa</h1>
+<h1 align="center">Falvi</h1>
 <p align="center">Transforma uma gravação longa em Shorts 9:16 que você revisa antes de publicar.<br>Para criadores, podcasters e agências de cortes. Ele não publica nada por você.</p>
 <p align="center"><a href="#começo-rápido">Começo rápido</a> · <a href="#o-que-é">O que é</a> · <a href="#configuração">Configuração</a> · <a href="#como-testar">Testes</a> · <a href="LICENSE">Licença</a></p>
 <p align="center"><a href="README.md">English</a> · <b>Português</b> · <a href="README.es.md">Español</a></p>
 <p align="center">
-  <img src="https://github.com/edsoncantuaria/snipa/actions/workflows/ci.yml/badge.svg" alt="CI">
+  <img src="https://github.com/edsoncantuaria/falvi/actions/workflows/ci.yml/badge.svg" alt="CI">
   <img src="https://img.shields.io/badge/license-MIT-17517A" alt="MIT">
 </p>
 
@@ -18,7 +18,7 @@
 
 ## O que é
 
-Você envia a gravação (.mp4, .mov ou .mkv, até 4 GB), com sua .srt/.vtt se quiser. O Snipa extrai o áudio, acha os silêncios, transcreve e sugere cortes. Na bancada, cada fala é uma fiada com quadro, onda e palavras na mesma escala de tempo; você arrasta as alças ou toca numa palavra para marcar entrada e saída, desliza a janela 9:16 sobre quem fala, corrige a legenda e aprova. Os cortes aprovados saem em MP4 1080×1920 com legenda queimada, num ZIP com .srt, .vtt, .edl e .csv.
+Você envia a gravação (.mp4, .mov ou .mkv, até 4 GB), com sua .srt/.vtt se quiser. O Falvi extrai o áudio, acha os silêncios, transcreve e sugere cortes. Na bancada, cada fala é uma fiada com quadro, onda e palavras na mesma escala de tempo; você arrasta as alças ou toca numa palavra para marcar entrada e saída, desliza a janela 9:16 sobre quem fala, corrige a legenda e aprova. Os cortes aprovados saem em MP4 1080×1920 com legenda queimada, num ZIP com .srt, .vtt, .edl e .csv.
 
 ## O que não é
 
@@ -27,7 +27,7 @@ Não publica no YouTube, TikTok ou Instagram, não baixa vídeo de terceiros, n�
 ## Começo rápido
 
 ```bash
-git clone https://github.com/edsoncantuaria/snipa.git snipa && cd snipa
+git clone https://github.com/edsoncantuaria/falvi.git falvi && cd falvi
 cp .env.example .env
 docker compose up --build
 ```
@@ -35,10 +35,10 @@ docker compose up --build
 Abra http://localhost:8787 e crie uma conta. O servidor mostra:
 
 ```
-Snipa em http://localhost:8787 (porta 8787)
+Falvi em http://localhost:8787 (porta 8787)
 ```
 
-Se a porta 8787 estiver ocupada: `SNIPA_PORT=8797 docker compose up` e ajuste `APP_URL`.
+Se a porta 8787 estiver ocupada: `FALVI_PORT=8797 docker compose up` e ajuste `APP_URL`.
 
 ## Linha de comando
 
@@ -110,12 +110,12 @@ A transcrição funciona com qualquer serviço que implemente `POST /audio/trans
 ## Publicação
 
 1. Servidor Linux com Docker. Clone e crie o `.env` com `APP_URL=https://seu.dominio`, `COOKIE_SECURE=1` e `TRUST_PROXY=1`.
-2. `docker compose up -d --build`. Os dados ficam no volume `snipa-data`.
+2. `docker compose up -d --build`. Os dados ficam no volume `falvi-data`.
 3. Coloque na frente um proxy reverso com HTTPS (Caddy, Nginx ou túnel) que acrescente `X-Forwarded-For` e aceite envio de até 4 GB. Com `TRUST_PROXY=1`, não exponha a porta 8787 direto.
 4. Cadastre o webhook no provedor de pagamento:
    - Mercado Pago: `https://seu.dominio/api/webhooks/mercadopago`, tópico _pagamentos_; copie o segredo para `MERCADOPAGO_WEBHOOK_SECRET`.
    - Stripe: `https://seu.dominio/api/webhooks/stripe`, eventos `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`. Parcelamento no cartão depende da conta Stripe; para o Brasil, o Mercado Pago é o caminho seguro.
-5. Faça backup do volume (`snipa.db` e `projects/`).
+5. Faça backup do volume (`falvi.db` e `projects/`).
 
 Um processo só: a fila de render e o limite de tentativas ficam em memória.
 
@@ -143,7 +143,7 @@ npm run test:e2e
 
 ## Tempo e custo
 
-Medido aqui, não é benchmark: um clipe de 35 s a partir de um vídeo 1080p levou cerca de 4 s num AMD Ryzen 5 5500 (ffmpeg 8.0.1). Resolução maior e processador mais fraco demoram mais. O custo em dinheiro é o do provedor de transcrição (por minuto de áudio) e, se ligado, o do modelo de linguagem; o Snipa guarda a contagem de tokens de cada curadoria.
+Medido aqui, não é benchmark: um clipe de 35 s a partir de um vídeo 1080p levou cerca de 4 s num AMD Ryzen 5 5500 (ffmpeg 8.0.1). Resolução maior e processador mais fraco demoram mais. O custo em dinheiro é o do provedor de transcrição (por minuto de áudio) e, se ligado, o do modelo de linguagem; o Falvi guarda a contagem de tokens de cada curadoria.
 
 ## Decisões
 

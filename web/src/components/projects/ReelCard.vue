@@ -7,10 +7,11 @@
     <div class="reel-main">
       <div class="reel-head">
         <h2 class="reel-title">{{ project.title }}</h2>
-        <span class="cut-chip" :class="projectChip[project.status]">{{ label }}</span>
+        <span class="cut-chip" :class="cancelled ? '' : projectChip[project.status]">{{ label }}</span>
       </div>
       <p class="reel-meta tabular">{{ meta }}</p>
       <ProcessingSteps v-if="busy" :progress="progress" :title="project.title" />
+      <p v-else-if="cancelled" class="reel-meta">Processamento cancelado. Nenhum minuto foi cobrado.</p>
       <p v-else-if="failed" class="reel-error" role="alert">
         {{ project.errorMessage }} <span class="tabular">({{ project.errorCode }})</span>
       </p>
@@ -24,8 +25,8 @@
       </div>
     </div>
     <div class="reel-actions">
-      <button v-if="busy" type="button" class="btn btn-secondary btn-sm" disabled>
-        {{ project.status === 'enviando' ? 'Enviando…' : 'Transcrevendo…' }}
+      <button v-if="busy" type="button" class="btn btn-secondary btn-sm" @click="emit('cancel')">
+        Cancelar
       </button>
       <button v-else-if="failed" type="button" class="btn btn-secondary btn-sm" @click="emit('retry')">
         Tentar de novo
@@ -59,10 +60,11 @@ import MenuButton from '../ui/MenuButton.vue';
 import ProcessingSteps from './ProcessingSteps.vue';
 
 const props = defineProps<{ project: ProjectSummary }>();
-const emit = defineEmits<{ open: []; batch: []; retry: []; delete: [] }>();
+const emit = defineEmits<{ open: []; batch: []; retry: []; delete: []; cancel: [] }>();
 
 const busy = computed(() => props.project.status === 'processando' || props.project.status === 'enviando');
 const failed = computed(() => props.project.status === 'falhou');
+const cancelled = computed(() => failed.value && props.project.errorCode === 'DEC-498');
 const progress = computed(() => {
   const sending = uploads[props.project.id];
   return props.project.status === 'enviando' && sending !== undefined ? sending * 24 : props.project.progress;
@@ -75,7 +77,9 @@ const poster = computed(() =>
 const label = computed(() =>
   busy.value
     ? `${STAGES[Math.min(3, Math.floor(progress.value / 25))]?.toLowerCase()} ${Math.round(progress.value)}%`
-    : props.project.status,
+    : cancelled.value
+      ? 'cancelado'
+      : props.project.status,
 );
 const meta = computed(() => {
   const p = props.project;

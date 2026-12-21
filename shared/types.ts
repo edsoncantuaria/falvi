@@ -68,7 +68,7 @@ export interface RenderSettings {
   fps: 30 | 60;
 }
 
-export type ClipState = 'queued' | 'rendering' | 'done' | 'failed';
+export type ClipState = 'queued' | 'rendering' | 'done' | 'failed' | 'cancelled';
 
 export interface RenderClip {
   cutId: string;
@@ -80,7 +80,7 @@ export interface RenderClip {
 
 export interface RenderJob {
   id: string;
-  state: 'running' | 'done' | 'failed';
+  state: 'running' | 'done' | 'failed' | 'cancelled';
   settings: RenderSettings;
   clips: RenderClip[];
   zipReady: boolean;
@@ -123,5 +123,9 @@ export interface Receipt {
   how: string;
   cents: number;
   pending: boolean;
+  /** Estornado no provedor: os minutos voltaram. */
+  refunded: boolean;
+  /** Cobrança ainda aberta e sem minutos creditados: dá para cancelar o pedido. */
+  cancellable: boolean;
   dueDate: string | null;
 }

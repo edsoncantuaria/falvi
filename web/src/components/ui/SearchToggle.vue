@@ -9,16 +9,10 @@
       aria-expanded="false"
       @click="openSearch"
     >
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <circle cx="11" cy="11" r="7" />
-        <line x1="20" y1="20" x2="16.5" y2="16.5" />
-      </svg>
+      <Search :size="16" aria-hidden="true" />
     </button>
     <div v-else class="search-wrap search-wrap--expanded">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-        <circle cx="11" cy="11" r="7" />
-        <line x1="20" y1="20" x2="16.5" y2="16.5" />
-      </svg>
+      <Search :size="16" aria-hidden="true" />
       <label :for="id" class="sr-only">{{ label }}</label>
       <input
         :id="id"
@@ -37,16 +31,14 @@
         aria-label="Fechar busca"
         @click="closeSearch"
       >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <line x1="18" y1="6" x2="6" y2="18" />
-          <line x1="6" y1="6" x2="18" y2="18" />
-        </svg>
+        <X :size="16" aria-hidden="true" />
       </button>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { Search, X } from 'lucide-vue-next';
 import { computed, nextTick, ref } from 'vue';
 
 const props = defineProps<{

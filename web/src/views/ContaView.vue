@@ -13,7 +13,7 @@
         <a href="#conta-equipe" @click.prevent="goto('conta-equipe')">Equipe</a>
         <a href="#conta-recibos" @click.prevent="goto('conta-recibos')">Recibos</a>
         <MenuButton v-if="isOwner" label="Opções da conta" trigger-class="btn btn-secondary btn-sm">
-          <template #trigger>Opções da conta ⋯</template>
+          <template #trigger>Opções da conta <ChevronDown :size="14" aria-hidden="true" /></template>
           <button type="button" class="menu-item menu-item--danger" role="menuitem" @click="deleteAccount">
             Apagar conta
           </button>
@@ -55,7 +55,13 @@
     </section>
 
     <Team v-if="isOwner" />
-    <Receipts v-if="state" :receipts="state.receipts" @receipt="showReceipt = $event" @pay="payRest" />
+    <Receipts
+      v-if="state"
+      :receipts="state.receipts"
+      @receipt="showReceipt = $event"
+      @pay="payRest"
+      @cancel="cancelOrder"
+    />
 
     <ModalDialog
       :open="Boolean(showReceipt)"
@@ -89,6 +95,7 @@
 </template>
 
 <script setup lang="ts">
+import { ChevronDown } from 'lucide-vue-next';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import type { MinutesBalance, Receipt } from '@shared/types.ts';
@@ -177,6 +184,25 @@ function payRest(r: Receipt): void {
       } catch (e) {
         showToast(e instanceof ApiError ? e.message : 'Não foi possível abrir o pagamento.', 'err');
       }
+    },
+  });
+}
+
+function cancelOrder(r: Receipt): void {
+  confirmDialog({
+    title: 'Cancelar este pedido?',
+    message: `${r.what}: ${brl(r.cents)}. Nada foi cobrado e nenhum minuto será creditado. Dá para comprar de novo depois.`,
+    confirmLabel: 'Cancelar pedido',
+    danger: true,
+    onConfirm: async () => {
+      try {
+        await api('POST', `/billing/payments/${r.id}/cancel`);
+        waiting.value = '';
+        showToast('Pedido cancelado.', 'warn');
+      } catch (e) {
+        showToast(e instanceof ApiError ? e.message : 'Não foi possível cancelar o pedido.', 'err');
+      }
+      await load();
     },
   });
 }

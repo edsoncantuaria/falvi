@@ -1,4 +1,4 @@
-/* Snipa — ingestão (rolos com quadro, progresso e falha) e peças comuns às etapas */
+/* Falvi — ingestão (rolos com quadro, progresso e falha) e peças comuns às etapas */
 .reels {
   display: flex;
   flex-direction: column;
@@ -34,7 +34,7 @@
   display: block;
 }
 .reel-poster span {
-  color: #a9c4d6;
+  color: var(--mon-ink-2);
 }
 .reel-main {
   min-width: 0;

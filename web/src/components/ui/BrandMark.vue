@@ -1,17 +1,11 @@
 <template>
-  <span class="brand-mark" aria-hidden="true">
-    <svg :width="size" :height="size" viewBox="0 0 64 64" fill="none">
-      <path
-        d="M21 16H16V21M43 16H48V21M21 48H16V43M43 48H48V43"
-        stroke="#EEF5F9"
-        stroke-width="4"
-        stroke-linecap="square"
-      />
-      <line x1="32" y1="10" x2="32" y2="54" stroke="#7FB0D6" stroke-width="4.5" stroke-linecap="round" />
-    </svg>
+  <span class="brand-mark" :style="{ width: `${size}px`, height: `${size}px` }" aria-hidden="true">
+    <Crop :size="Math.round(size * 0.62)" :stroke-width="2.2" />
   </span>
 </template>
 
 <script setup lang="ts">
-withDefaults(defineProps<{ size?: number }>(), { size: 22 });
+import { Crop } from 'lucide-vue-next';
+
+withDefaults(defineProps<{ size?: number }>(), { size: 28 });
 </script>

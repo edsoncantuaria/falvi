@@ -8,7 +8,7 @@ import {
   suggestCuts,
   suggestionCount,
   titleFromText,
-} from '../server/services/suggest.ts';
+} from '../shared/suggest.ts';
 import { sampleWords } from './support/harness.ts';
 
 const cues = groupWords(sampleWords(120));

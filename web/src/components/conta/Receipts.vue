@@ -4,10 +4,7 @@
       <h2>Recibos</h2>
       <p>Compras e saldo em aberto, do mais recente ao mais antigo.</p>
       <div class="search-wrap">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <circle cx="11" cy="11" r="7" />
-          <line x1="20" y1="20" x2="16.5" y2="16.5" />
-        </svg>
+        <Search :size="16" aria-hidden="true" />
         <label for="invoice-search" class="sr-only">Buscar recibos</label>
         <input
           id="invoice-search"
@@ -37,16 +34,28 @@
             ><small>{{ r.code }} · {{ r.how }}</small></span
           >
           <span class="tabular ledger-value">{{ brl(r.cents) }}</span>
-          <span class="cut-chip" :class="r.pending ? 'cut-chip--warn' : 'cut-chip--ok'">{{
-            r.pending ? 'a vencer' : 'pago'
-          }}</span>
-          <button
-            type="button"
-            class="btn btn-secondary btn-sm"
-            @click="r.pending ? emit('pay', r) : emit('receipt', r)"
+          <span
+            class="cut-chip"
+            :class="r.refunded ? 'cut-chip--err' : r.pending ? 'cut-chip--warn' : 'cut-chip--ok'"
+            >{{ r.refunded ? 'estornado' : r.pending ? 'a vencer' : 'pago' }}</span
           >
-            {{ r.pending ? 'Pagar restante' : 'Recibo' }}
-          </button>
+          <span class="ledger-actions">
+            <button
+              type="button"
+              class="btn btn-secondary btn-sm"
+              @click="r.pending ? emit('pay', r) : emit('receipt', r)"
+            >
+              {{ r.pending ? (r.what.endsWith('restante') ? 'Pagar restante' : 'Pagar agora') : 'Recibo' }}
+            </button>
+            <button
+              v-if="r.cancellable"
+              type="button"
+              class="btn btn-ghost btn-sm"
+              @click="emit('cancel', r)"
+            >
+              Cancelar pedido
+            </button>
+          </span>
         </li>
       </ul>
     </div>
@@ -54,13 +63,14 @@
 </template>
 
 <script setup lang="ts">
+import { Search } from 'lucide-vue-next';
 import { computed, ref } from 'vue';
 import type { Receipt } from '@shared/types.ts';
 import { brl } from '../../lib/format.ts';
 import StateCard from '../ui/StateCard.vue';
 
 const props = defineProps<{ receipts: Receipt[] }>();
-const emit = defineEmits<{ pay: [r: Receipt]; receipt: [r: Receipt] }>();
+const emit = defineEmits<{ pay: [r: Receipt]; receipt: [r: Receipt]; cancel: [r: Receipt] }>();
 const query = ref('');
 const rows = computed(() => {
   const q = query.value.trim().toLowerCase();

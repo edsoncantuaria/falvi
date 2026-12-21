@@ -18,10 +18,15 @@ import {
   titleFromText,
   CENTERED_CROP,
   type Pick,
-} from './suggest.ts';
+} from '../../shared/suggest.ts';
 import { parseSubtitles } from './subtitle-import.ts';
 
 const CHUNK_SECONDS = 1200;
+
+/** Código gravado quando a pessoa cancela o processamento; a tela mostra como cancelado, não como erro. */
+export const CANCELLED_CODE = 'DEC-498';
+
+class Cancelled extends Error {}
 
 export interface PipelineDeps {
   db: Db;
@@ -146,8 +151,11 @@ export async function runPipeline(deps: PipelineDeps, projectId: string): Promis
   if (!row) return;
   const files = new ProjectFiles(deps.dataDir, projectId);
   const source = files.source(row.file_name);
-  const progress = (value: number): void =>
+  const progress = (value: number): void => {
+    // cancelar marca o projeto como falho; a etapa em curso termina e o pipeline para na marca seguinte
+    if (projects.getProject(db, projectId)?.error_code === CANCELLED_CODE) throw new Cancelled();
     projects.setProgress(db, projectId, 'processando', Math.round(value));
+  };
   try {
     progress(STAGE.audio);
     const media = await probe(source);
@@ -186,6 +194,7 @@ export async function runPipeline(deps: PipelineDeps, projectId: string): Promis
     );
     projects.finishProject(db, projectId, { proxy: false, minutes, aiTokens: tokens });
   } catch (error) {
+    if (error instanceof Cancelled) return;
     const known =
       error instanceof MediaError
         ? error

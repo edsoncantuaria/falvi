@@ -30,7 +30,7 @@ function timecode(text: string, row: number): number {
   return Number(match[1]) * 3600 + Number(match[2]) * 60 + Number(match[3]);
 }
 
-/** Lê o cortes.csv que o Snipa exporta (codigo,entrada,saida,duracao_s,recorte,titulo). */
+/** Lê o cortes.csv que o Falvi exporta (codigo,entrada,saida,duracao_s,recorte,titulo). */
 export function parseCutsCsv(text: string): CsvCut[] {
   const lines = text
     .replace(/\r/g, '')

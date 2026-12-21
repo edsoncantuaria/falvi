@@ -24,6 +24,12 @@
     >
       <span :style="{ transform: `scaleX(${(percent / 100).toFixed(2)})` }"></span>
     </div>
+    <button v-if="running" type="button" class="btn btn-secondary btn-sm" @click="emit('cancel')">
+      Cancelar render
+    </button>
+    <button v-else-if="canResume" type="button" class="btn btn-secondary btn-sm" @click="emit('resume')">
+      Retomar lote
+    </button>
     <p class="render-status" role="status">{{ status }}</p>
     <div class="romaneio-secondary">
       <button type="button" class="btn btn-secondary" :disabled="!n" @click="emit('review')">
@@ -36,12 +42,17 @@
         <button type="button" class="menu-item" role="menuitem" @click="emit('cli')">Linha de comando</button>
       </MenuButton>
     </div>
+    <div v-if="reviewActive && !reviewUrl" class="field">
+      <p class="field-label">Há um link de revisão ativo para este vídeo.</p>
+      <button type="button" class="btn btn-secondary btn-sm" @click="emit('revoke')">Revogar link</button>
+    </div>
     <div v-if="reviewUrl" class="field">
       <label class="field-label" for="review-url">Link para o cliente aprovar (vale 7 dias)</label>
       <div class="inline">
         <input id="review-url" class="input" readonly :value="reviewUrl" />
         <button type="button" class="btn btn-secondary btn-sm" @click="emit('copy')">Copiar</button>
       </div>
+      <button type="button" class="btn btn-ghost btn-sm" @click="emit('revoke')">Revogar link</button>
     </div>
   </aside>
 </template>
@@ -56,6 +67,17 @@ defineProps<{
   percent: number;
   status: string;
   reviewUrl: string;
+  reviewActive: boolean;
+  canResume: boolean;
 }>();
-const emit = defineEmits<{ render: []; review: []; copy: []; text: []; cli: [] }>();
+const emit = defineEmits<{
+  render: [];
+  review: [];
+  copy: [];
+  text: [];
+  cli: [];
+  cancel: [];
+  resume: [];
+  revoke: [];
+}>();
 </script>

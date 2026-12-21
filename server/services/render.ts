@@ -130,6 +130,7 @@ export async function runRender(ctx: RenderContext, cuts: Cut[], batch: Cut[] = 
   const dir = new ProjectFiles(ctx.dataDir, ctx.project.id).renderDir(ctx.renderId);
   mkdirSync(dir, { recursive: true });
   for (const cut of cuts) {
+    if (renders.readRender(ctx.db, ctx.renderId)?.state === 'cancelled') return;
     renders.setClip(ctx.db, ctx.renderId, cut.id, { state: 'rendering', pct: 0 });
     try {
       await renderClip(ctx, cut, dir);
@@ -144,10 +145,11 @@ export async function runRender(ctx: RenderContext, cuts: Cut[], batch: Cut[] = 
 
 export async function finishRender(ctx: RenderContext, cuts: Cut[], dir: string): Promise<void> {
   const job = renders.readRender(ctx.db, ctx.renderId);
+  if (job?.state === 'cancelled') return;
   const allDone = job?.clips.every((c) => c.state === 'done') ?? false;
   if (!allDone) return renders.setRenderState(ctx.db, ctx.renderId, 'failed');
   const manifests = writeManifests(dir, cuts, ctx.settings.fps, ctx.project.title);
   const names = cuts.flatMap((c) => [`${c.code}.mp4`, `${c.code}.srt`, `${c.code}.vtt`]).concat(manifests);
-  await buildZip(dir, names, join(dir, 'snipa-lote.zip'));
+  await buildZip(dir, names, join(dir, 'falvi-lote.zip'));
   renders.setRenderState(ctx.db, ctx.renderId, 'done', true);
 }

@@ -329,3 +329,92 @@ describe('lote 9:16', () => {
     h.clock.now -= 8 * 86_400_000;
   });
 });
+
+/** Trava a fila de tarefas até `release()`: deixa o teste agir entre o pedido e a execução. */
+function holdQueue(): () => void {
+  let release = (): void => undefined;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  h.deps.jobs.enqueue(() => gate);
+  return release;
+}
+
+describe('cancelar e retomar', () => {
+  it('cancelar o processamento para o pipeline, não gasta minutos e permite nova tentativa', async () => {
+    const client = new TestClient(h);
+    await client.register('cancela@exemplo.com', 'Conta Cancela');
+    const release = holdQueue();
+    const created = await client.json<{ id: string }>('POST', '/api/projects', {
+      title: 'Vídeo cancelado',
+      file: 'amostra.mp4',
+      size: video.length,
+      client: '',
+    });
+    const id = created.body.id;
+    await client.call('PUT', `/api/projects/${id}/video`, new Uint8Array(video));
+    expect((await client.json('POST', `/api/projects/${id}/cancel`)).status).toBe(200);
+    release();
+    await h.deps.jobs.idle();
+    const after = (await client.json<ProjectDetail>('GET', `/api/projects/${id}`)).body;
+    expect(after).toMatchObject({ status: 'falhou', errorCode: 'DEC-498', minutes: 0 });
+    expect((await client.json('POST', `/api/projects/${id}/cancel`)).status).toBe(409);
+    expect((await client.json('POST', `/api/projects/${id}/retry`)).status).toBe(202);
+    await h.deps.jobs.idle();
+    expect((await client.json<ProjectDetail>('GET', `/api/projects/${id}`)).body.status).toBe('sugerido');
+  });
+
+  it('cancelar o lote preserva o que já saiu e retomar entrega o ZIP completo', async () => {
+    const client = new TestClient(h);
+    await client.register('cancelalote@exemplo.com', 'Conta Lote 2');
+    const id = await ingest(client, 'Lote cancelado');
+    const { cuts } = (await client.json<ProjectDetail>('GET', `/api/projects/${id}`)).body;
+    for (const cut of cuts)
+      await client.json('PATCH', `/api/projects/${id}/cuts/${cut.id}`, { status: 'aprovado' });
+    const release = holdQueue();
+    const started = await client.json<RenderJob>('POST', `/api/projects/${id}/render`, {
+      cutIds: cuts.map((c) => c.id),
+    });
+    const base = `/api/projects/${id}/render/${started.body.id}`;
+    expect((await client.json('POST', `${base}/cancel`)).status).toBe(200);
+    release();
+    await h.deps.jobs.idle();
+    const cancelled = (await client.json<RenderJob>('GET', `/api/projects/${id}/render`)).body;
+    expect(cancelled.state).toBe('cancelled');
+    expect(cancelled.clips.every((c) => c.state === 'cancelled')).toBe(true);
+    expect((await client.call('GET', `${base}/zip`)).status).toBe(409);
+    expect((await client.json('POST', `${base}/cancel`)).status).toBe(409);
+    expect((await client.json('POST', `${base}/resume`)).status).toBe(202);
+    await h.deps.jobs.idle();
+    const resumed = (await client.json<RenderJob>('GET', `/api/projects/${id}/render`)).body;
+    expect(resumed).toMatchObject({ state: 'done', zipReady: true });
+    const zip = unzipSync(new Uint8Array(await (await client.call('GET', `${base}/zip`)).arrayBuffer()));
+    expect(Object.keys(zip)).toContain('C02.mp4');
+    const other = new TestClient(h);
+    await other.register('intruso@exemplo.com', 'Intruso');
+    expect((await other.json('POST', `${base}/cancel`)).status).toBe(404);
+  });
+
+  it('revogar o link derruba o acesso do cliente na hora', async () => {
+    const client = new TestClient(h);
+    await client.register('revoga@exemplo.com', 'Conta Revoga');
+    const id = await ingest(client, 'Link revogado');
+    const { cuts } = (await client.json<ProjectDetail>('GET', `/api/projects/${id}`)).body;
+    await client.json('PATCH', `/api/projects/${id}/cuts/${(cuts[0] as Cut).id}`, { status: 'revisando' });
+    expect((await client.json('GET', `/api/projects/${id}/review-link`)).body).toMatchObject({
+      active: false,
+    });
+    const link = await client.json<{ url: string }>('POST', `/api/projects/${id}/review-link`);
+    const token = link.body.url.split('/revisao/')[1] ?? '';
+    expect((await client.json('GET', `/api/projects/${id}/review-link`)).body).toMatchObject({
+      active: true,
+    });
+    const anon = new TestClient(h);
+    expect((await anon.json('GET', `/api/review/${token}`)).status).toBe(200);
+    expect((await client.json('DELETE', `/api/projects/${id}/review-link`)).status).toBe(200);
+    expect((await anon.json('GET', `/api/review/${token}`)).status).toBe(404);
+    expect((await client.json('GET', `/api/projects/${id}/review-link`)).body).toMatchObject({
+      active: false,
+    });
+  });
+});

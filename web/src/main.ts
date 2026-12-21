@@ -1,12 +1,14 @@
 import { createApp } from 'vue';
 import App from './App.vue';
 import { router } from './router.ts';
+import '@fontsource-variable/onest';
+import '@fontsource-variable/martian-mono';
 import './styles/tokens.css';
 import './styles/components.css';
 import './styles/landing.css';
+import './styles/quadro.css';
 import './styles/app.css';
 import './styles/bancada.css';
-import './styles/mestre.css';
 import './styles/partitura.css';
 import './styles/controles.css';
 import './styles/etapas.css';

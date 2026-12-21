@@ -13,7 +13,7 @@
         <div class="modal-head">
           <h2 :id="titleId" class="modal-title">{{ title }}</h2>
           <button type="button" class="btn btn-ghost btn-icon" aria-label="Fechar" @click="emit('close')">
-            ✕
+            <X :size="18" aria-hidden="true" />
           </button>
         </div>
         <slot />
@@ -23,6 +23,7 @@
 </template>
 
 <script setup lang="ts">
+import { X } from 'lucide-vue-next';
 import { nextTick, ref, watch } from 'vue';
 
 const props = withDefaults(

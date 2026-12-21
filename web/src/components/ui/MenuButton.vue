@@ -8,7 +8,7 @@
       :aria-label="label"
       @click.stop="open = !open"
     >
-      <slot name="trigger">⋯</slot>
+      <slot name="trigger"><Ellipsis :size="18" aria-hidden="true" /></slot>
     </button>
     <div
       class="menu-list"
@@ -22,6 +22,7 @@
 </template>
 
 <script setup lang="ts">
+import { Ellipsis } from 'lucide-vue-next';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 
 withDefaults(defineProps<{ label: string; triggerClass?: string; up?: boolean }>(), {

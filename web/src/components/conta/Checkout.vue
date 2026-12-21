@@ -31,7 +31,7 @@
       <a href="#conta-recibos" @click.prevent="emit('goto', 'conta-recibos')">Ver nos recibos</a>
     </p>
     <p v-if="!enabled" class="field-error is-visible" role="alert">
-      O pagamento não está configurado neste servidor. Fale com quem administra o Snipa.
+      O pagamento não está configurado neste servidor. Fale com quem administra o Falvi.
     </p>
     <p v-if="failure" class="field-error is-visible" role="alert">{{ failure }}</p>
     <div class="pay-total">

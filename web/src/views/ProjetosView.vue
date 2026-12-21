@@ -13,6 +13,10 @@
           label="Buscar projetos"
           placeholder="Título ou arquivo"
         />
+        <div v-if="bench.projects.length" class="filter">
+          <span id="status-filter-label" class="sr-only">Filtrar por situação</span>
+          <SelectBox v-model="status" :options="STATUS_OPTIONS" labelledby="status-filter-label" />
+        </div>
         <button
           v-if="canUpload && (!bench.projectsLoaded || bench.projects.length > 0 || bench.projectsError)"
           type="button"
@@ -23,6 +27,14 @@
         </button>
       </div>
     </div>
+
+    <ul v-if="chips.length" class="chips" aria-label="Filtros ativos">
+      <li v-for="chip in chips" :key="chip.key">
+        <button type="button" class="chip" :aria-label="`Remover filtro ${chip.label}`" @click="chip.clear()">
+          {{ chip.label }}<X :size="14" aria-hidden="true" />
+        </button>
+      </li>
+    </ul>
 
     <div class="reels">
       <template v-if="!bench.projectsLoaded">
@@ -53,10 +65,10 @@
       </StateCard>
       <StateCard
         v-else-if="!rows.length"
-        :title="`Nenhum projeto com “${query}”`"
-        text="Limpe a busca para ver todas as gravações."
+        title="Nenhum vídeo com esse filtro"
+        text="Limpe os filtros para ver todas as gravações."
       >
-        <button type="button" class="btn btn-secondary" @click="query = ''">Limpar busca</button>
+        <button type="button" class="btn btn-secondary" @click="clearFilters">Limpar filtros</button>
       </StateCard>
       <template v-else>
         <ReelCard
@@ -67,6 +79,7 @@
           @batch="open(p.id, 'lote')"
           @retry="retry(p)"
           @delete="remove(p)"
+          @cancel="cancelProject(p.id)"
         />
       </template>
     </div>
@@ -76,17 +89,21 @@
 </template>
 
 <script setup lang="ts">
+import { X } from 'lucide-vue-next';
 import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import type { ProjectSummary } from '@shared/types.ts';
 import { api, ApiError } from '../api/http.ts';
 import ReelCard from '../components/projects/ReelCard.vue';
 import IngestModal from '../components/projects/IngestModal.vue';
+import type { ChoiceOption } from '../components/ui/ChoiceGroup.vue';
 import SearchToggle from '../components/ui/SearchToggle.vue';
+import SelectBox from '../components/ui/SelectBox.vue';
 import StateCard from '../components/ui/StateCard.vue';
 import { bench, closeProject, openProject, refreshProjects } from '../state/bench.ts';
 import { confirmDialog } from '../state/confirm.ts';
 import { session } from '../state/session.ts';
+import { cancelProject } from '../state/uploads.ts';
 import { showToast } from '../state/toast.ts';
 
 const router = useRouter();
@@ -94,12 +111,48 @@ const query = ref('');
 const ingest = ref(false);
 const canUpload = computed(() => session.me?.role !== 'Revisor');
 const offline = computed(() => bench.projectsError.startsWith('Sem conexão'));
+const STATUS_OPTIONS: ChoiceOption[] = [
+  { value: 'todos', label: 'Todas as situações' },
+  { value: 'andamento', label: 'Em processamento' },
+  { value: 'revisar', label: 'Para revisar' },
+  { value: 'exportado', label: 'Exportados' },
+  { value: 'falhou', label: 'Falhos ou cancelados' },
+];
+const GROUPS: Record<string, ProjectSummary['status'][]> = {
+  andamento: ['enviando', 'processando'],
+  revisar: ['sugerido', 'revisando'],
+  exportado: ['exportado'],
+  falhou: ['falhou'],
+};
+const status = ref('todos');
 const rows = computed(() => {
   const q = query.value.trim().toLowerCase();
+  const allowed = GROUPS[status.value];
   return bench.projects.filter(
-    (p) => !q || p.title.toLowerCase().includes(q) || p.file.toLowerCase().includes(q),
+    (p) =>
+      (!allowed || allowed.includes(p.status)) &&
+      (!q || p.title.toLowerCase().includes(q) || p.file.toLowerCase().includes(q)),
   );
 });
+const chips = computed(() => [
+  ...(query.value.trim()
+    ? [{ key: 'q', label: `“${query.value.trim()}”`, clear: () => (query.value = '') }]
+    : []),
+  ...(status.value !== 'todos'
+    ? [
+        {
+          key: 's',
+          label: STATUS_OPTIONS.find((o) => o.value === status.value)?.label ?? status.value,
+          clear: () => (status.value = 'todos'),
+        },
+      ]
+    : []),
+]);
+
+function clearFilters(): void {
+  query.value = '';
+  status.value = 'todos';
+}
 
 async function open(id: string, to: 'bancada' | 'lote'): Promise<void> {
   await openProject(id);

@@ -13,7 +13,7 @@ export interface Screen {
 }
 
 export const SCREENS: Screen[] = [
-  { name: 'landing', path: '/', account: false, ready: '.hero-bench' },
+  { name: 'landing', path: '/', account: false, ready: '.proof' },
   { name: 'entrar', path: '/entrar', account: false, ready: 'form' },
   { name: 'cadastro', path: '/cadastro', account: false, ready: 'form' },
   { name: 'recuperar', path: '/recuperar', account: false, ready: 'form' },
@@ -77,6 +77,6 @@ export async function openScreen(page: Page, screen: Screen): Promise<void> {
     // o vídeo terminou de ir ao instante certo e nenhuma transição está pela metade
     for (const video of document.querySelectorAll('video'))
       while (video.readyState < 2 || video.seeking) await new Promise((r) => setTimeout(r, 100));
-    await Promise.all(document.getAnimations().map((a) => a.finished));
+    await Promise.allSettled(document.getAnimations().map((a) => a.finished));
   });
 }

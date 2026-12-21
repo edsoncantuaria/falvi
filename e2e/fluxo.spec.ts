@@ -26,7 +26,10 @@ test('cadastro, envio, revisão, lote, pagamento e recibo', async ({ page }) => 
   await expect(page.getByText(/1 de \d+ aprovados/)).toBeVisible();
 
   // a barra unica leva ao lote com CTA visivel; o aviso de pendente vira toast
-  await page.getByRole('button', { name: /Ver lote/ }).first().click();
+  await page
+    .getByRole('button', { name: /Ver lote/ })
+    .first()
+    .click();
   await expect(page).toHaveURL(/\/app\/lote/);
   await expect(page.getByRole('heading', { name: 'Folha de cortes' })).toBeVisible();
   await expect(page.getByText(/ainda espera revisão/)).toBeVisible();

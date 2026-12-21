@@ -12,7 +12,7 @@ import { requireAuth, requireCan } from '../auth/middleware.ts';
 import * as projects from '../db/projects.ts';
 import type { Deps } from '../deps.ts';
 import { HttpError, notFound, readBody, type Env } from '../http.ts';
-import { runPipeline, type PipelineDeps } from '../services/pipeline.ts';
+import { CANCELLED_CODE, runPipeline, type PipelineDeps } from '../services/pipeline.ts';
 import { thumbNameAt } from '../services/previews.ts';
 import { serveFile } from '../services/serve-file.ts';
 import { ProjectFiles, isVideoName } from '../services/storage.ts';
@@ -103,7 +103,8 @@ export function projectRoutes(deps: Deps): Hono<Env> {
       const pct = declared > 0 ? Math.min(24, Math.floor((received / declared) * 25)) : 0;
       if (pct > shown) {
         shown = pct;
-        projects.setProgress(deps.db, row.id, 'enviando', pct);
+        if (projects.getProject(deps.db, row.id)?.error_code !== CANCELLED_CODE)
+          projects.setProgress(deps.db, row.id, 'enviando', pct);
       }
       if (received > MAX_VIDEO_BYTES) counted.destroy(new Error('limite'));
     });
@@ -113,9 +114,24 @@ export function projectRoutes(deps: Deps): Hono<Env> {
       rmSync(target, { force: true });
       throw new HttpError(413, 'DEC-413', 'O envio foi interrompido ou o arquivo passa de 4 GB.');
     }
+    if (projects.getProject(deps.db, row.id)?.error_code === CANCELLED_CODE)
+      return c.json({ ok: true, cancelled: true }, 202);
     projects.setProgress(deps.db, row.id, 'processando', 25);
     deps.jobs.enqueue(() => runPipeline(pipelineDeps(deps), row.id));
     return c.json({ ok: true }, 202);
+  });
+
+  app.post('/:id/cancel', requireCan('upload'), (c) => {
+    const row = projectOf(deps, c);
+    if (row.status !== 'processando' && row.status !== 'enviando')
+      throw new HttpError(409, 'DEC-409', 'Só dá para cancelar um vídeo que ainda está sendo processado.');
+    projects.setFailure(
+      deps.db,
+      row.id,
+      CANCELLED_CODE,
+      'Processamento cancelado. Tente de novo quando quiser.',
+    );
+    return c.json({ ok: true });
   });
 
   app.post('/:id/retry', requireCan('upload'), (c) => {

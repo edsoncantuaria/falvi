@@ -13,7 +13,11 @@ interface BillingState {
   receipts: Receipt[];
 }
 
-async function webhook(paymentId: string, status: 'paid' | 'failed', signature?: string): Promise<Response> {
+async function webhook(
+  paymentId: string,
+  status: 'paid' | 'failed' | 'refunded',
+  signature?: string,
+): Promise<Response> {
   const body = JSON.stringify({ paymentId, status });
   return h.app.request('/api/webhooks/fake', {
     method: 'POST',
@@ -140,5 +144,48 @@ describe('assinaturas dos provedores', () => {
     });
     expect(verifyMercadoPagoSignature(headers, '123', 'seg')).toBe(true);
     expect(verifyMercadoPagoSignature(headers, '124', 'seg')).toBe(false);
+  });
+});
+
+describe('cancelar pedido e estorno', () => {
+  it('cancelar um pedido aberto remove a cobrança e nada é creditado depois', async () => {
+    h = makeHarness();
+    const client = new TestClient(h);
+    await client.register();
+    const id = await buy(client, { plan: 'estudio', method: 'pix' });
+    const open = (await client.json<BillingState>('GET', '/api/billing')).body.receipts[0];
+    expect(open).toMatchObject({ pending: true, cancellable: true });
+    expect((await client.json('POST', `/api/billing/payments/${id}/cancel`)).status).toBe(200);
+    expect((await client.json<BillingState>('GET', '/api/billing')).body.receipts).toHaveLength(0);
+    await webhook(id, 'paid');
+    expect((await client.json<BillingState>('GET', '/api/billing')).body.balance.free).toBe(30);
+  });
+
+  it('cobrança paga não pode ser cancelada e outro workspace recebe 404', async () => {
+    h = makeHarness();
+    const client = new TestClient(h);
+    await client.register();
+    const id = await buy(client, { plan: 'criador', method: 'pix' });
+    await webhook(id, 'paid');
+    expect((await client.json('POST', `/api/billing/payments/${id}/cancel`)).status).toBe(409);
+    const other = new TestClient(h);
+    await other.register('outra@exemplo.com', 'Outra');
+    expect((await other.json('POST', `/api/billing/payments/${id}/cancel`)).status).toBe(404);
+  });
+
+  it('estorno assinado devolve os minutos uma única vez e marca o recibo', async () => {
+    h = makeHarness();
+    const client = new TestClient(h);
+    await client.register();
+    const id = await buy(client, { plan: 'estudio', method: 'pix' });
+    await webhook(id, 'paid');
+    expect((await client.json<BillingState>('GET', '/api/billing')).body.balance.free).toBe(330);
+    expect((await webhook(id, 'refunded', 'ff'.repeat(32))).status).toBe(401);
+    expect((await webhook(id, 'refunded')).status).toBe(200);
+    expect((await webhook(id, 'refunded')).status).toBe(200);
+    const state = (await client.json<BillingState>('GET', '/api/billing')).body;
+    expect(state.balance.free).toBe(30);
+    expect(state.receipts[0]).toMatchObject({ refunded: true });
+    expect(state.receipts[0]?.how).toContain('estornado');
   });
 });

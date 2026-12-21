@@ -1,5 +1,5 @@
-import { MAX_CROP, MAX_CUT_SECONDS, MIN_CUT_SECONDS } from '../../shared/limits.ts';
-import type { Cue, Silence } from '../../shared/types.ts';
+import { MAX_CROP, MAX_CUT_SECONDS, MIN_CUT_SECONDS } from './limits.ts';
+import type { Cue, Silence } from './types.ts';
 
 /** Duração ideal de um Short; a pontuação cai quanto mais o trecho se afasta dela. */
 const TARGET_SECONDS = 35;

@@ -1,13 +1,13 @@
 <a id="readme-top"></a>
 <p align="center">
-  <img src="web/public/favicon.svg" width="96" alt="Snipa logo">
+  <img src="web/public/favicon.svg" width="96" alt="Falvi logo">
 </p>
-<h1 align="center">Snipa</h1>
+<h1 align="center">Falvi</h1>
 <p align="center">Convierte una grabación larga en Shorts 9:16 que usted revisa antes de publicar.<br>Para creadores, podcasters y agencias de edición. No publica nada por usted.</p>
 <p align="center"><a href="#inicio-rápido">Inicio rápido</a> · <a href="#qué-es">Qué es</a> · <a href="#configuración">Configuración</a> · <a href="#cómo-probar">Pruebas</a> · <a href="LICENSE">Licencia</a></p>
 <p align="center"><a href="README.md">English</a> · <a href="README.pt-BR.md">Português</a> · <b>Español</b></p>
 <p align="center">
-  <img src="https://github.com/edsoncantuaria/snipa/actions/workflows/ci.yml/badge.svg" alt="CI">
+  <img src="https://github.com/edsoncantuaria/falvi/actions/workflows/ci.yml/badge.svg" alt="CI">
   <img src="https://img.shields.io/badge/license-MIT-17517A" alt="MIT">
 </p>
 
@@ -18,7 +18,7 @@
 
 ## Qué es
 
-Usted sube la grabación (.mp4, .mov o .mkv, hasta 4 GB), con su .srt/.vtt si quiere. Snipa extrae el audio, busca silencios, transcribe y propone cortes. En la mesa de revisión cada frase es una fila con cuadro, onda y palabras en la misma escala de tiempo; arrastra los tiradores o toca una palabra para marcar entrada y salida, mueve la ventana 9:16 sobre quien habla, corrige el subtítulo y aprueba. Los cortes aprobados salen en MP4 1080×1920 con subtítulo incrustado, en un ZIP con .srt, .vtt, .edl y .csv.
+Usted sube la grabación (.mp4, .mov o .mkv, hasta 4 GB), con su .srt/.vtt si quiere. Falvi extrae el audio, busca silencios, transcribe y propone cortes. En la mesa de revisión cada frase es una fila con cuadro, onda y palabras en la misma escala de tiempo; arrastra los tiradores o toca una palabra para marcar entrada y salida, mueve la ventana 9:16 sobre quien habla, corrige el subtítulo y aprueba. Los cortes aprobados salen en MP4 1080×1920 con subtítulo incrustado, en un ZIP con .srt, .vtt, .edl y .csv.
 
 ## Qué no es
 
@@ -27,7 +27,7 @@ No publica en YouTube, TikTok ni Instagram, no descarga videos de terceros, no p
 ## Inicio rápido
 
 ```bash
-git clone https://github.com/edsoncantuaria/snipa.git snipa && cd snipa
+git clone https://github.com/edsoncantuaria/falvi.git falvi && cd falvi
 cp .env.example .env
 docker compose up --build
 ```
@@ -35,10 +35,10 @@ docker compose up --build
 Abra http://localhost:8787 y cree una cuenta. El servidor muestra:
 
 ```
-Snipa em http://localhost:8787 (porta 8787)
+Falvi em http://localhost:8787 (porta 8787)
 ```
 
-Si el puerto 8787 está ocupado: `SNIPA_PORT=8797 docker compose up` y ajuste `APP_URL`.
+Si el puerto 8787 está ocupado: `FALVI_PORT=8797 docker compose up` y ajuste `APP_URL`.
 
 ## Línea de comandos
 
@@ -110,7 +110,7 @@ La transcripción funciona con cualquier servicio que implemente `POST /audio/tr
 ## Despliegue
 
 1. Servidor Linux con Docker. Clone y cree `.env` con `APP_URL=https://su.dominio`, `COOKIE_SECURE=1` y `TRUST_PROXY=1`.
-2. `docker compose up -d --build`. Los datos quedan en el volumen `snipa-data`.
+2. `docker compose up -d --build`. Los datos quedan en el volumen `falvi-data`.
 3. Ponga delante un proxy inverso con HTTPS que agregue `X-Forwarded-For` y acepte subidas de hasta 4 GB. Con `TRUST_PROXY=1` no exponga el puerto 8787 directamente.
 4. Registre el webhook en el proveedor de pagos: `https://su.dominio/api/webhooks/mercadopago` (tema pagos) o `https://su.dominio/api/webhooks/stripe` (eventos `checkout.session.*`), y guarde el secreto en la variable correspondiente.
 5. Haga copia de seguridad del volumen.

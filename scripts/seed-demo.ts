@@ -76,7 +76,7 @@ function sampleVideo(dir: string): string {
   return out;
 }
 
-const dir = mkdtempSync(join(tmpdir(), 'snipa-seed-'));
+const dir = mkdtempSync(join(tmpdir(), 'falvi-seed-'));
 try {
   const registered = await call('POST', '/auth/register', {
     name: 'Estúdio de demonstração',

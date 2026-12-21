@@ -85,6 +85,7 @@
           ><i :style="{ transform: `scaleX(${(clip.pct / 100).toFixed(2)})` }"></i
         ></span>
       </template>
+      <span v-else-if="clip.state === 'cancelled'" class="cut-chip">cancelado</span>
       <template v-else-if="clip.state === 'failed'">
         <span class="cut-chip cut-chip--err">{{ clip.error ?? 'falhou ao gerar o clipe' }}</span>
         <button type="button" class="btn btn-primary btn-sm" @click="emit('retry')">Tentar de novo</button>

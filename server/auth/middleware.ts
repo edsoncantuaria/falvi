@@ -6,7 +6,7 @@ import { principalForSession } from '../db/accounts.ts';
 import { HttpError, type Env } from '../http.ts';
 import { can, type Action, type Principal } from './policy.ts';
 
-export const SESSION_COOKIE = 'snipa_session';
+export const SESSION_COOKIE = 'falvi_session';
 
 /** Quem está logado neste pedido, ou null para visitante. */
 export function currentPrincipal(deps: Deps, c: Context): Principal | null {

@@ -9,6 +9,9 @@ export class ApiError extends Error {
   }
 }
 
+/** Código local do envio cancelado pela própria pessoa: não é erro para exibir. */
+export const ABORTED = 'DEC-ABORT';
+
 interface ErrorBody {
   error?: string;
   code?: string;
@@ -42,7 +45,12 @@ export async function api<T>(method: string, path: string, body?: unknown): Prom
 }
 
 /** Envia o vídeo em fluxo, com progresso: o corpo é o próprio arquivo, sem multipart nem cópia na memória. */
-export function uploadFile(path: string, file: File, onProgress: (fraction: number) => void): Promise<void> {
+export function uploadFile(
+  path: string,
+  file: File,
+  onProgress: (fraction: number) => void,
+  signal?: AbortSignal,
+): Promise<void> {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open('PUT', `/api${path}`);
@@ -56,6 +64,8 @@ export function uploadFile(path: string, file: File, onProgress: (fraction: numb
       const body = safeParse(xhr.responseText);
       reject(new ApiError(xhr.status, body.code ?? 'DEC-500', body.error ?? 'O envio falhou.'));
     };
+    xhr.onabort = (): void => reject(new ApiError(0, ABORTED, 'Envio cancelado.'));
+    signal?.addEventListener('abort', () => xhr.abort());
     xhr.send(file);
   });
 }

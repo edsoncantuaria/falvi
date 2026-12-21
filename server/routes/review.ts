@@ -26,7 +26,24 @@ export function reviewLinkRoutes(deps: Deps): Hono<Env> {
       row.id,
       deps.now() + WEEK,
     );
-    return c.json({ url: appUrl(deps, `/revisao/${token}`) }, 201);
+    return c.json({ url: appUrl(deps, `/revisao/${token}`), expiresAt: deps.now() + WEEK }, 201);
+  });
+
+  /** Diz se há link vivo, sem revelar o token (que só existe no momento da criação). */
+  app.get('/:id/review-link', requireCan('render'), (c) => {
+    const row = projectOf(deps, c);
+    const live = deps.db.get<{ expires_at: number }>(
+      'SELECT MAX(expires_at) AS expires_at FROM review_links WHERE project_id = ? AND expires_at > ?',
+      row.id,
+      deps.now(),
+    );
+    return c.json({ active: live?.expires_at != null, expiresAt: live?.expires_at ?? null });
+  });
+
+  app.delete('/:id/review-link', requireCan('render'), (c) => {
+    const row = projectOf(deps, c);
+    deps.db.run('DELETE FROM review_links WHERE project_id = ?', row.id);
+    return c.json({ ok: true });
   });
   return app;
 }

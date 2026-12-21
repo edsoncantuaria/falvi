@@ -60,13 +60,37 @@ export function renderRoutes(deps: Deps): Hono<Env> {
 
   app.post('/:id/render/:renderId/retry/:cutId', requireCan('render'), (c) => {
     const row = projectOf(deps, c);
-    const job = renders.readRender(deps.db, c.req.param('renderId'));
+    const job = renders.readProjectRender(deps.db, row.id, c.req.param('renderId'));
     const clip = job?.clips.find((x) => x.cutId === c.req.param('cutId'));
-    if (!job || !clip || clip.state !== 'failed')
-      throw new HttpError(409, 'DEC-409', 'Só dá para tentar de novo um clipe que falhou.');
+    if (!job || !clip || (clip.state !== 'failed' && clip.state !== 'cancelled'))
+      throw new HttpError(409, 'DEC-409', 'Só dá para tentar de novo um clipe que falhou ou foi cancelado.');
     const all = projects.listCuts(deps.db, row.id).filter((x) => job.clips.some((k) => k.cutId === x.id));
     const target = all.filter((x) => x.id === clip.cutId);
     renders.setClip(deps.db, job.id, clip.cutId, { state: 'queued', pct: 0 });
+    renders.setRenderState(deps.db, job.id, 'running');
+    deps.jobs.enqueue(() => runRender(context(row.id, job.id), target, all));
+    return c.json({ ok: true }, 202);
+  });
+
+  app.post('/:id/render/:renderId/cancel', requireCan('render'), (c) => {
+    const row = projectOf(deps, c);
+    const job = renders.readProjectRender(deps.db, row.id, c.req.param('renderId'));
+    if (!job || job.state !== 'running')
+      throw new HttpError(409, 'DEC-409', 'Só dá para cancelar um lote que ainda está rodando.');
+    renders.cancelRender(deps.db, job.id);
+    return c.json({ ok: true });
+  });
+
+  /** Retoma um lote cancelado ou com falhas: só os clipes que não terminaram voltam para a fila. */
+  app.post('/:id/render/:renderId/resume', requireCan('render'), (c) => {
+    const row = projectOf(deps, c);
+    const job = renders.readProjectRender(deps.db, row.id, c.req.param('renderId'));
+    const open = job?.clips.filter((x) => x.state === 'failed' || x.state === 'cancelled') ?? [];
+    if (!job || job.state === 'running' || !open.length)
+      throw new HttpError(409, 'DEC-409', 'Não há clipes pendentes neste lote.');
+    const all = projects.listCuts(deps.db, row.id).filter((x) => job.clips.some((k) => k.cutId === x.id));
+    const target = all.filter((x) => open.some((k) => k.cutId === x.id));
+    for (const clip of open) renders.setClip(deps.db, job.id, clip.cutId, { state: 'queued', pct: 0 });
     renders.setRenderState(deps.db, job.id, 'running');
     deps.jobs.enqueue(() => runRender(context(row.id, job.id), target, all));
     return c.json({ ok: true }, 202);
@@ -83,14 +107,14 @@ export function renderRoutes(deps: Deps): Hono<Env> {
 
   app.get('/:id/render/:renderId/zip', (c) => {
     const row = projectOf(deps, c);
-    const job = renders.readRender(deps.db, c.req.param('renderId'));
+    const job = renders.readProjectRender(deps.db, row.id, c.req.param('renderId'));
     if (!job?.zipReady)
       throw new HttpError(409, 'DEC-409', 'O ZIP só fica pronto quando todos os clipes terminam.');
     return serveFile(
       c,
-      join(new ProjectFiles(deps.config.DATA_DIR, row.id).renderDir(job.id), 'snipa-lote.zip'),
+      join(new ProjectFiles(deps.config.DATA_DIR, row.id).renderDir(job.id), 'falvi-lote.zip'),
       'application/zip',
-      'snipa-lote.zip',
+      'falvi-lote.zip',
     );
   });
 
@@ -115,7 +139,7 @@ export function renderRoutes(deps: Deps): Hono<Env> {
     return new Response(Buffer.from(zipSync(entries)), {
       headers: {
         'Content-Type': 'application/zip',
-        'Content-Disposition': 'attachment; filename="snipa-legendas-e-tempos.zip"',
+        'Content-Disposition': 'attachment; filename="falvi-legendas-e-tempos.zip"',
       },
     });
   });

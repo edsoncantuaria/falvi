@@ -7,7 +7,7 @@
       :aria-label="label"
       @click.stop="open = !open"
     >
-      <span class="info-btn-glyph" aria-hidden="true">i</span>
+      <Info :size="16" aria-hidden="true" />
     </button>
     <span
       class="info-popover"
@@ -21,6 +21,7 @@
 </template>
 
 <script setup lang="ts">
+import { Info } from 'lucide-vue-next';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 
 defineProps<{ label: string; left?: boolean }>();

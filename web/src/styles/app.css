@@ -1,55 +1,217 @@
-/* Snipa — casca: cabeçalho do projeto; a navegação é a régua-mestre (mestre.css) */
-.esteira {
+/* Falvi — casca do app: barra lateral recolhível (bancada precisa de altura) e barra de abas no celular */
+.shell {
+  display: grid;
+  grid-template-columns: var(--side-w) minmax(0, 1fr);
+  min-height: 100dvh;
+  --side-w: 216px;
+  transition: grid-template-columns var(--dur-base) var(--ease-out);
+}
+.shell.is-collapsed {
+  --side-w: 60px;
+}
+.side {
   position: sticky;
   top: 0;
-  z-index: 60;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 8px 16px;
-  padding: 8px 20px 10px;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 8px;
   background: var(--sheet);
-  border-bottom: 1px solid var(--grid);
+  border-right: 1px solid var(--grid);
+  overflow: hidden;
 }
-.esteira-brand {
-  display: inline-flex;
-  min-width: 44px;
-  min-height: 44px;
+.side-head {
+  display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 44px;
+  margin-bottom: 10px;
 }
-.esteira-project {
+.side-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px;
+  border-radius: var(--radius-btn);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+.brand-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 8px;
+  background: var(--cut);
+  color: var(--on-cut);
+}
+.side-toggle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--radius-btn);
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.side-toggle:hover {
+  background: var(--mat);
+  color: var(--ink);
+}
+.side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.side-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: var(--radius-btn);
+  color: var(--ink-2);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+.side-link svg {
+  flex: none;
+}
+.side-link:hover {
+  background: var(--mat);
+  color: var(--ink);
+}
+.side-link.router-link-active {
+  background: var(--cut-tint);
+  color: var(--cut-text);
+  font-weight: 600;
+}
+.side-link.router-link-active::before {
+  content: '';
+  position: absolute;
+  left: -8px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 2px 2px 0;
+  background: var(--cut);
+}
+.side-open {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 16px;
+  padding: 10px 12px;
+  border: 1px solid var(--grid-soft);
+  border-radius: var(--radius-surface);
+  background: var(--sheet-tint);
+  text-decoration: none;
+  font-size: 12px;
+  color: var(--ink-2);
+  min-width: 0;
+}
+.side-open strong {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.side-open-kicker {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.side-account-wrap {
+  margin-top: auto;
+}
+.side-account {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px;
+  border: 0;
+  border-radius: var(--radius-btn);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.side-account:hover {
+  background: var(--mat);
+}
+.side-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--mon-ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+.side-who {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  line-height: 1.3;
+  line-height: 1.25;
 }
-.esteira-project strong {
-  font-size: 15px;
-  text-wrap: balance;
+.side-who strong {
+  font-size: 13px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.esteira-project span {
-  font-size: 12px;
+.side-who small {
+  font-size: 11px;
   color: var(--ink-2);
 }
-.demo-tag {
-  font-style: normal;
-  font-weight: 600;
-  margin-left: 8px;
-  padding: 0 6px;
-  border: 1px solid var(--grid);
-  border-radius: var(--radius-chip);
+.menu-item svg {
+  margin-right: 6px;
+  vertical-align: -2px;
 }
 
-.account-btn {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 1px solid var(--ink-2);
-  background: var(--sheet);
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
+/* recolhida: só ícones, rótulos escondidos mas acessíveis por title/aria */
+.side.is-collapsed .side-label,
+.side.is-collapsed .side-open,
+.side.is-collapsed .side-who {
+  display: none;
+}
+.side.is-collapsed .side-head {
+  flex-direction: column;
+  gap: 8px;
+}
+.side.is-collapsed .side-link {
+  justify-content: center;
+  padding: 0;
+}
+.side.is-collapsed .side-account {
+  justify-content: center;
+  padding: 4px 0;
+}
+
+#app-main {
+  min-width: 0;
+}
+.tabbar {
+  display: none;
 }
 a.menu-item {
   text-decoration: none;
@@ -57,7 +219,7 @@ a.menu-item {
 
 .app-view {
   display: none;
-  padding: 12px 20px 20px;
+  padding: 14px 20px 20px;
   max-width: 1560px;
   margin: 0 auto;
 }
@@ -83,7 +245,7 @@ a.menu-item {
   flex-wrap: wrap;
 }
 .view-header h1 {
-  font-size: 1.5rem;
+  font-size: 1.375rem;
   letter-spacing: -0.02em;
 }
 .view-sub {
@@ -97,39 +259,57 @@ a.menu-item {
 }
 
 @media (max-width: 1023px) {
-  .esteira {
-    grid-template-columns: auto minmax(0, 1fr) auto;
+  .shell:not(.is-collapsed) {
+    --side-w: 60px;
+  }
+  .shell:not(.is-collapsed) .side .side-label,
+  .shell:not(.is-collapsed) .side .side-open,
+  .shell:not(.is-collapsed) .side .side-who {
+    display: none;
+  }
+  .shell:not(.is-collapsed) .side-toggle {
+    display: none;
+  }
+  .shell:not(.is-collapsed) .side-link {
+    justify-content: center;
+    padding: 0;
   }
 }
 @media (max-width: 767px) {
-  .esteira {
-    position: static;
-    gap: 10px;
-    padding: 8px 12px;
+  .shell {
+    display: block;
   }
-  .esteira-project strong {
-    font-size: 13px;
+  .side {
+    display: none;
   }
-  /* casca de altura fixa: o miolo rola entre o cabeçalho e a régua-mestre, nunca por baixo dela */
-  body[data-view] {
-    height: 100dvh;
-    overflow: hidden;
+  .tabbar {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 70;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    height: var(--mobile-bar-h);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: var(--sheet);
+    border-top: 1px solid var(--grid);
   }
-  body[data-view] #app {
+  .tabbar-link {
     display: flex;
     flex-direction: column;
-    height: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: var(--ink-2);
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .tabbar-link.router-link-active {
+    color: var(--cut-text);
+    font-weight: 600;
+  }
+  #app-main {
     padding-bottom: var(--mobile-bar-h);
-  }
-  body[data-view] #app-main {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-  }
-  body[data-view='bancada'] #app-main {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
   }
   .app-view {
     padding: 10px 12px 16px;

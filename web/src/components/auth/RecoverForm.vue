@@ -9,9 +9,7 @@
       placeholder="voce@estudio.com.br"
       :error="error"
     />
-    <p class="field-hint">
-      O link de redefinição chega por e-mail, vale uma vez e expira em 30 minutos.
-    </p>
+    <p class="field-hint">O link de redefinição chega por e-mail, vale uma vez e expira em 30 minutos.</p>
     <p v-if="failure" class="field-error is-visible" role="alert">{{ failure }}</p>
     <button type="submit" class="btn btn-primary btn-block" :disabled="busy">
       Enviar link de recuperação

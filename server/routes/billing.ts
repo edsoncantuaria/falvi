@@ -49,7 +49,7 @@ export function billingRoutes(deps: Deps): Hono<Env> {
       throw new HttpError(
         503,
         'DEC-503',
-        'O pagamento não está configurado neste servidor. Fale com quem administra o Snipa.',
+        'O pagamento não está configurado neste servidor. Fale com quem administra o Falvi.',
       );
     const payment = billing.getPayment(deps.db, paymentId);
     if (!payment || payment.workspace_id !== p.workspaceId) throw notFound('Cobrança');
@@ -57,7 +57,7 @@ export function billingRoutes(deps: Deps): Hono<Env> {
     try {
       const charge = await provider.createCheckout({
         paymentId,
-        title: `Snipa · ${plan.name} · ${plan.minutes} min`,
+        title: `Falvi · ${plan.name} · ${plan.minutes} min`,
         amountCents: payment.amount_cents,
         method: payment.method,
         installments: payment.installments,
@@ -83,7 +83,7 @@ export function billingRoutes(deps: Deps): Hono<Env> {
       throw new HttpError(
         503,
         'DEC-503',
-        'O pagamento não está configurado neste servidor. Fale com quem administra o Snipa.',
+        'O pagamento não está configurado neste servidor. Fale com quem administra o Falvi.',
       );
     const { firstPaymentId } = billing.createOrder(deps.db, {
       ...body,
@@ -102,6 +102,20 @@ export function billingRoutes(deps: Deps): Hono<Env> {
   app.post('/payments/:id/charge', requireCan('billing'), async (c) =>
     c.json(await openCheckout(c.get('principal'), c.req.param('id'))),
   );
+
+  /** Desiste de um pedido aberto antes de qualquer minuto ser creditado. */
+  app.post('/payments/:id/cancel', requireCan('billing'), (c) => {
+    const p = c.get('principal');
+    const payment = billing.getPayment(deps.db, c.req.param('id'));
+    if (!payment || payment.workspace_id !== p.workspaceId) throw notFound('Cobrança');
+    if (!billing.cancelOrderOf(deps.db, payment.id, p.workspaceId))
+      throw new HttpError(
+        409,
+        'DEC-409',
+        'Só dá para cancelar uma cobrança aberta que ainda não creditou minutos.',
+      );
+    return c.json({ ok: true });
+  });
 
   app.get('/payments/:id', (c) => {
     const payment = billing.getPayment(deps.db, c.req.param('id'));
@@ -124,7 +138,9 @@ export function webhookRoutes(deps: Deps): Hono<Env> {
     } catch {
       throw new HttpError(401, 'DEC-401', 'Assinatura do webhook inválida.');
     }
-    if (event) billing.settlePayment(deps.db, event.paymentId, event.status, event.providerRef, deps.now());
+    if (event?.status === 'refunded') billing.refundPayment(deps.db, event.paymentId, deps.now());
+    else if (event)
+      billing.settlePayment(deps.db, event.paymentId, event.status, event.providerRef, deps.now());
     return c.json({ ok: true });
   });
   return app;

@@ -37,7 +37,7 @@ describe('cortes.csv da linha de comando', () => {
 describe('npm run cli -- cut', () => {
   let dir = '';
   beforeAll(() => {
-    dir = mkdtempSync(join(tmpdir(), 'snipa-cli-'));
+    dir = mkdtempSync(join(tmpdir(), 'falvi-cli-'));
   });
   afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
@@ -53,7 +53,7 @@ describe('npm run cli -- cut', () => {
       'npx',
       [
         'tsx',
-        'cli/snipa.ts',
+        'cli/falvi.ts',
         'cut',
         '--input',
         video,
@@ -79,7 +79,7 @@ describe('npm run cli -- cut', () => {
   it('sai com erro claro quando falta o vídeo', () => {
     const run = spawnSync(
       'npx',
-      ['tsx', 'cli/snipa.ts', 'cut', '--input', join(dir, 'nao-existe.mp4'), '--cuts', 'x.csv'],
+      ['tsx', 'cli/falvi.ts', 'cut', '--input', join(dir, 'nao-existe.mp4'), '--cuts', 'x.csv'],
       { encoding: 'utf8' },
     );
     expect(run.status).toBe(1);

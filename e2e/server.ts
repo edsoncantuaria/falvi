@@ -42,7 +42,7 @@ const config = loadConfig({
   FREE_TRIAL_MINUTES: '30',
 });
 const deps: Deps = {
-  db: new Db(join(dir, 'snipa.db')),
+  db: new Db(join(dir, 'falvi.db')),
   config,
   mailer: { send: (mail) => Promise.resolve(void outbox.push(mail)) },
   transcriber: SHOWCASE

@@ -72,6 +72,8 @@ export function createMercadoPago(
       if (!payment.external_reference) return null;
       if (payment.status === 'approved')
         return { paymentId: payment.external_reference, providerRef: dataId, status: 'paid' };
+      if (payment.status === 'refunded' || payment.status === 'charged_back')
+        return { paymentId: payment.external_reference, providerRef: dataId, status: 'refunded' };
       if (payment.status === 'rejected' || payment.status === 'cancelled')
         return { paymentId: payment.external_reference, providerRef: dataId, status: 'failed' };
       return null;

@@ -21,6 +21,7 @@ await withShowcaseServer(8872, async (base) => {
       const page = await (screen.account ? seeded.context : guest).newPage();
       await page.setViewportSize({ width, height: width < 800 ? 844 : 900 });
       await openScreen(page, screen);
+      if (screen.name === 'landing') await page.getByRole('button', { name: 'Lote', exact: true }).click();
       await page.screenshot({ path: join(out, `${screen.name}-${width}.png`), fullPage: !screen.account });
       await page.close();
     }

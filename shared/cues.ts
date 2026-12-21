@@ -1,7 +1,7 @@
 import type { Cue, Word } from './types.ts';
 
 const MAX_CUE_SECONDS = 14;
-const PAUSE_BREAK_SECONDS = 0.8;
+export const PAUSE_BREAK_SECONDS = 0.8;
 const SENTENCE_END = /[.!?…]$/;
 
 /** Distribui as palavras de um texto no intervalo, proporcionalmente ao tamanho de cada uma. */
@@ -22,7 +22,7 @@ export function retimeCue(cue: Cue, text: string): Cue {
 }
 
 /** Junta palavras com tempo em falas: quebra em pausa longa, fim de frase ou limite de duração. */
-export function groupWords(words: Word[]): Cue[] {
+export function groupWords(words: Word[], pauseBreak: number = PAUSE_BREAK_SECONDS): Cue[] {
   const cues: Cue[] = [];
   let current: Word[] = [];
   const flush = (): void => {
@@ -41,7 +41,7 @@ export function groupWords(words: Word[]): Cue[] {
   for (const word of words) {
     const last = current[current.length - 1];
     const first = current[0];
-    const longPause = last !== undefined && word.start - last.end >= PAUSE_BREAK_SECONDS;
+    const longPause = last !== undefined && word.start - last.end >= pauseBreak;
     const tooLong = first !== undefined && word.end - first.start > MAX_CUE_SECONDS;
     const sentenceDone =
       last !== undefined &&

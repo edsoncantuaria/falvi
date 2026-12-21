@@ -1,4 +1,4 @@
-/* Snipa — conta: uma só régua de minutos em escala real, compra, equipe e recibos */
+/* Falvi — conta: uma só régua de minutos em escala real, compra, equipe e recibos */
 .subnav {
   display: flex;
   align-items: center;
@@ -11,11 +11,11 @@
   min-height: 44px;
   padding: 0 14px;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   text-decoration: none;
 }
 .subnav a:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(23, 24, 28, 0.08);
   border-radius: var(--radius-btn);
 }
 .minutos {
@@ -42,7 +42,7 @@
   position: relative;
   height: 22px;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--ink-2);
 }
 .ruler-ticks span {
@@ -108,9 +108,9 @@
   white-space: nowrap;
 }
 .seg--new.is-fresh {
-  animation: snipa-anexa 320ms var(--ease-out);
+  animation: falvi-anexa 320ms var(--ease-out);
 }
-@keyframes snipa-anexa {
+@keyframes falvi-anexa {
   from {
     transform: scaleX(0.4);
     opacity: 0.2;
@@ -203,7 +203,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .pay-total {
   display: flex;
@@ -275,7 +275,7 @@
 }
 .member-role {
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 600;
 }
 .invite {
   display: grid;
@@ -293,7 +293,7 @@
 }
 .ledger-row {
   display: grid;
-  grid-template-columns: 100px minmax(0, 1fr) 100px 90px 150px;
+  grid-template-columns: 100px minmax(0, 1fr) 100px 90px auto;
   gap: 12px;
   align-items: center;
   padding: 8px 14px;
@@ -304,8 +304,14 @@
   display: block;
   color: var(--ink-2);
 }
+.ledger-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
 .ledger-value {
-  font-weight: 700;
+  font-weight: 600;
   text-align: right;
 }
 .ledger-row .cut-chip {
@@ -367,7 +373,7 @@
   .ledger-row > :nth-child(2) {
     grid-column: 1;
   }
-  .ledger-row .btn {
+  .ledger-row .ledger-actions {
     grid-column: 2;
   }
 }

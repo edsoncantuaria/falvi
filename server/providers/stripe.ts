@@ -11,7 +11,14 @@ export interface StripeOptions {
 
 interface StripeEvent {
   type: string;
-  data: { object: { id: string; client_reference_id?: string | null; payment_status?: string } };
+  data: {
+    object: {
+      id: string;
+      client_reference_id?: string | null;
+      payment_status?: string;
+      metadata?: { payment_id?: string };
+    };
+  };
 }
 
 /** Confere `t=...,v1=...` do cabeçalho Stripe-Signature: HMAC-SHA256 de "t.corpo" com a chave do webhook. */
@@ -47,6 +54,7 @@ export function createStripe(
         'line_items[0][price_data][currency]': 'brl',
         'line_items[0][price_data][unit_amount]': String(input.amountCents),
         'line_items[0][price_data][product_data][name]': input.title,
+        'payment_intent_data[metadata][payment_id]': input.paymentId,
         'payment_method_types[0]': input.method === 'pix' ? 'pix' : 'card',
       });
       if (input.method === 'card') form.set('payment_method_options[card][installments][enabled]', 'true');
@@ -69,6 +77,8 @@ export function createStripe(
       }
       const event = JSON.parse(rawBody) as StripeEvent;
       const object = event.data.object;
+      if (event.type === 'charge.refunded' && object.metadata?.payment_id)
+        return { paymentId: object.metadata.payment_id, providerRef: object.id, status: 'refunded' };
       const paymentId = object.client_reference_id;
       if (!paymentId) return null;
       const paid = event.type === 'checkout.session.completed' && object.payment_status === 'paid';

@@ -13,6 +13,8 @@ export function useRenderJob(projectId: Ref<string | undefined>): {
   load: () => Promise<void>;
   start: (cutIds: string[], settings: RenderSettings) => Promise<void>;
   retry: (cutId: string) => Promise<void>;
+  cancel: () => Promise<void>;
+  resume: () => Promise<void>;
 } {
   const job = ref<RenderJob | null>(null);
   let timer: ReturnType<typeof setTimeout> | null = null;
@@ -35,7 +37,7 @@ export function useRenderJob(projectId: Ref<string | undefined>): {
 
   function finish(): void {
     const j = job.value;
-    if (!j || !projectId.value) return;
+    if (!j || !projectId.value || j.state === 'cancelled') return;
     if (j.zipReady) downloadZip(projectId.value, j.id);
     else showToast('Alguns clipes falharam. Use “Tentar de novo” na tira.', 'err');
   }
@@ -62,13 +64,38 @@ export function useRenderJob(projectId: Ref<string | undefined>): {
     }
   }
 
+  async function cancel(): Promise<void> {
+    if (!job.value) return;
+    try {
+      await api('POST', `/projects/${projectId.value}/render/${job.value.id}/cancel`);
+      if (timer) clearTimeout(timer);
+      await load();
+      showToast('Lote cancelado. Os clipes que já terminaram ficam guardados.', 'warn', {
+        label: 'Retomar',
+        onClick: () => void resume(),
+      });
+    } catch (error) {
+      showToast(error instanceof ApiError ? error.message : 'Não foi possível cancelar o lote.', 'err');
+    }
+  }
+
+  async function resume(): Promise<void> {
+    if (!job.value) return;
+    try {
+      await api('POST', `/projects/${projectId.value}/render/${job.value.id}/resume`);
+      await load();
+    } catch (error) {
+      showToast(error instanceof ApiError ? error.message : 'Não foi possível retomar o lote.', 'err');
+    }
+  }
+
   onBeforeUnmount(() => timer && clearTimeout(timer));
-  return { job, running, percent, load, start, retry };
+  return { job, running, percent, load, start, retry, cancel, resume };
 }
 
 export function downloadZip(projectId: string, renderId: string): void {
   const link = document.createElement('a');
   link.href = `/api/projects/${projectId}/render/${renderId}/zip`;
-  link.download = 'snipa-lote.zip';
+  link.download = 'falvi-lote.zip';
   link.click();
 }

@@ -48,7 +48,7 @@ export interface CheckoutInput {
 export interface WebhookEvent {
   paymentId: string;
   providerRef: string;
-  status: 'paid' | 'failed';
+  status: 'paid' | 'failed' | 'refunded';
 }
 
 export interface PaymentProvider {

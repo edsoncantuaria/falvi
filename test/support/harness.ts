@@ -55,7 +55,7 @@ export function fakePayments(): PaymentProvider & { created: string[] } {
     parseWebhook(headers, rawBody) {
       if (headers.get('x-test-signature') !== hmacHex(WEBHOOK_SECRET, rawBody))
         return Promise.reject(new Error('assinatura inválida'));
-      const body = JSON.parse(rawBody) as { paymentId: string; status: 'paid' | 'failed' };
+      const body = JSON.parse(rawBody) as { paymentId: string; status: 'paid' | 'failed' | 'refunded' };
       return Promise.resolve({
         paymentId: body.paymentId,
         providerRef: `ref-${body.paymentId}`,
@@ -76,7 +76,7 @@ export interface Harness {
 }
 
 export function makeHarness(overrides: Partial<Deps> = {}): Harness {
-  const dir = mkdtempSync(join(tmpdir(), 'snipa-test-'));
+  const dir = mkdtempSync(join(tmpdir(), 'falvi-test-'));
   const outbox: Mail[] = [];
   const payments = fakePayments();
   const clock = { now: Date.parse('2026-12-11T12:00:00Z') };

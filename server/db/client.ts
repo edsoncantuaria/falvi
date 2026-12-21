@@ -15,6 +15,14 @@ export class Db {
     this.raw = new DatabaseSync(file);
     this.raw.exec('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 5000;');
     this.raw.exec(SCHEMA);
+    this.migrate();
+  }
+
+  /** Colunas acrescentadas depois da primeira versão do esquema; bancos antigos ganham por aqui. */
+  private migrate(): void {
+    const columns = this.all<{ name: string }>('PRAGMA table_info(payments)');
+    if (!columns.some((c) => c.name === 'refunded_at'))
+      this.raw.exec('ALTER TABLE payments ADD COLUMN refunded_at INTEGER');
   }
 
   run(sql: string, ...params: Param[]): { changes: number; id: number } {

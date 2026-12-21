@@ -14,3 +14,21 @@ describe('validação do cliente', () => {
     expect(checkNewPassword('senha-forte-1')).toBe('');
   });
 });
+
+describe('configuração de produção', () => {
+  it('provedor de pagamento sem chaves falha alto na partida', async () => {
+    const { loadConfig } = await import('../server/config.ts');
+    expect(() => loadConfig({ PAYMENT_PROVIDER: 'stripe' })).toThrow(/STRIPE_SECRET_KEY/);
+    expect(() => loadConfig({ PAYMENT_PROVIDER: 'mercadopago', MERCADOPAGO_ACCESS_TOKEN: 'x' })).toThrow(
+      /MERCADOPAGO_WEBHOOK_SECRET/,
+    );
+    expect(loadConfig({ PAYMENT_PROVIDER: 'none' }).PAYMENT_PROVIDER).toBe('none');
+  });
+
+  it('APP_URL https liga o cookie Secure por padrão; http local não', async () => {
+    const { loadConfig } = await import('../server/config.ts');
+    expect(loadConfig({ APP_URL: 'https://falvi.exemplo' }).COOKIE_SECURE).toBe(true);
+    expect(loadConfig({ APP_URL: 'http://localhost:8787' }).COOKIE_SECURE).toBe(false);
+    expect(loadConfig({ APP_URL: 'https://falvi.exemplo', COOKIE_SECURE: '0' }).COOKIE_SECURE).toBe(false);
+  });
+});

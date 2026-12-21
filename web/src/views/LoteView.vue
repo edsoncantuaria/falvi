@@ -19,10 +19,14 @@
     <StateCard
       v-if="outcome"
       class="done"
-      :tone="outcome.failed ? 'err' : 'ok'"
-      :title="outcome.failed ? 'Lote com falha' : 'Lote renderizado'"
+      :tone="outcome.cancelled ? undefined : outcome.failed ? 'err' : 'ok'"
+      :title="outcome.cancelled ? 'Lote cancelado' : outcome.failed ? 'Lote com falha' : 'Lote renderizado'"
       :text="outcome.text"
-    />
+    >
+      <button v-if="canResume" type="button" class="btn btn-primary btn-sm" @click="resume">
+        Retomar lote
+      </button>
+    </StateCard>
 
     <div class="batch">
       <section class="panel folha" aria-labelledby="folha-title">
@@ -92,11 +96,16 @@
           :percent="percent"
           :status="status"
           :review-url="reviewUrl"
+          :review-active="reviewActive"
+          :can-resume="canResume"
           @render="render"
           @review="createReviewLink"
           @copy="copyReview"
           @text="downloadText"
           @cli="cliOpen = true"
+          @cancel="cancel"
+          @resume="resume"
+          @revoke="revokeLink"
         />
       </div>
     </div>
@@ -114,8 +123,13 @@
         <div class="drawer-box">
           <div class="modal-head">
             <h2 id="ajustes-title" class="modal-title">Ajustes de exportação</h2>
-            <button type="button" class="btn btn-ghost btn-icon" aria-label="Fechar" @click="ajustesOpen = false">
-              ✕
+            <button
+              type="button"
+              class="btn btn-ghost btn-icon"
+              aria-label="Fechar"
+              @click="ajustesOpen = false"
+            >
+              <X :size="18" aria-hidden="true" />
             </button>
           </div>
           <Ajustes
@@ -141,7 +155,7 @@
     >
       <p class="modal-body">
         Para quem automatiza o lote fora do navegador: baixe o ZIP “Só legendas e tempos”, extraia o
-        cortes.csv e rode no servidor do Snipa.
+        cortes.csv e rode no servidor do Falvi.
       </p>
       <pre class="cli-code" tabindex="0" aria-label="Comando">{{ cliCommand }}</pre>
       <div class="modal-actions">
@@ -153,6 +167,7 @@
 </template>
 
 <script setup lang="ts">
+import { X } from 'lucide-vue-next';
 import { computed, onMounted, reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import type { CaptionStyle, SafeZone } from '@shared/types.ts';
@@ -168,6 +183,7 @@ import { tc } from '../lib/format.ts';
 import { useRenderJob } from '../lib/render-job.ts';
 import { ZONES } from '../lib/zones.ts';
 import { approvedCuts, bench, openProject, pendingCuts, selectCut } from '../state/bench.ts';
+import { confirmDialog } from '../state/confirm.ts';
 import { showToast } from '../state/toast.ts';
 
 const router = useRouter();
@@ -182,6 +198,7 @@ const settings = reactive({
   fps: '30',
 });
 const reviewUrl = ref('');
+const reviewActive = ref(false);
 const cliOpen = ref(false);
 const ajustesOpen = ref(false);
 
@@ -190,7 +207,10 @@ function onDrawerKey(e: KeyboardEvent): void {
 }
 
 const projectId = computed(() => project.value?.id);
-const { job, running, percent, load, start, retry } = useRenderJob(projectId);
+const { job, running, percent, load, start, retry, cancel, resume } = useRenderJob(projectId);
+const canResume = computed(
+  () => !running.value && !!job.value?.clips.some((c) => c.state === 'cancelled' || c.state === 'failed'),
+);
 const chosen = computed(() => approved.value.filter((c) => !excluded.has(c.id)));
 const total = computed(() => chosen.value.reduce((n, c) => n + (c.end - c.start), 0));
 const cliCommand = computed(
@@ -206,20 +226,37 @@ const status = computed(() => {
 const outcome = computed(() => {
   const j = job.value;
   if (!j || j.state === 'running') return null;
+  if (j.state === 'cancelled') {
+    const done = j.clips.filter((c) => c.state === 'done').length;
+    return {
+      failed: false,
+      cancelled: true,
+      text: `${done} de ${j.clips.length} clipes já saíram. Retome para renderizar só os que faltam; o ZIP é gerado quando todos terminam.`,
+    };
+  }
   const failed = j.clips.filter((c) => c.state === 'failed');
   if (!failed.length)
     return {
       failed: false,
+      cancelled: false,
       text: `${j.clips.length} clipes em 1080×1920 · ${j.settings.fps} fps com legendas. O ZIP foi baixado com os mp4, srt, vtt, edl e csv.`,
     };
   return {
     failed: true,
+    cancelled: false,
     text: `${j.clips.length - failed.length} de ${j.clips.length} clipes prontos. ${failed.map((c) => c.code).join(', ')} falhou: use “Tentar de novo” na tira. O ZIP só é gerado com todos os clipes.`,
   };
 });
 
 onMounted(async () => {
-  if (project.value) await load();
+  if (project.value) {
+    await load();
+    reviewActive.value = (
+      await api<{ active: boolean }>('GET', `/projects/${project.value.id}/review-link`).catch(() => ({
+        active: false,
+      }))
+    ).active;
+  }
   if (pending.value.length) {
     const codes = pending.value.map((c) => c.code).join(', ');
     const one = pending.value.length === 1;
@@ -257,9 +294,29 @@ function review(): void {
 async function createReviewLink(): Promise<void> {
   try {
     reviewUrl.value = (await api<{ url: string }>('POST', `/projects/${project.value?.id}/review-link`)).url;
+    reviewActive.value = true;
   } catch (error) {
     showToast(error instanceof ApiError ? error.message : 'Não foi possível criar o link.', 'err');
   }
+}
+
+function revokeLink(): void {
+  confirmDialog({
+    title: 'Revogar o link de revisão?',
+    message: 'Quem tem o link perde o acesso na hora. É possível criar um link novo depois.',
+    confirmLabel: 'Revogar link',
+    danger: true,
+    onConfirm: async () => {
+      try {
+        await api('DELETE', `/projects/${project.value?.id}/review-link`);
+        reviewUrl.value = '';
+        reviewActive.value = false;
+        showToast('Link revogado.', 'warn');
+      } catch (error) {
+        showToast(error instanceof ApiError ? error.message : 'Não foi possível revogar o link.', 'err');
+      }
+    },
+  });
 }
 
 async function copy(text: string, message: string): Promise<void> {
@@ -276,7 +333,7 @@ const copyCli = (): Promise<void> => copy(cliCommand.value.replace(/\\\n\s*/g, '
 function downloadText(): void {
   const link = document.createElement('a');
   link.href = `/api/projects/${project.value?.id}/export/text?cuts=${chosen.value.map((c) => c.id).join(',')}`;
-  link.download = 'snipa-legendas-e-tempos.zip';
+  link.download = 'falvi-legendas-e-tempos.zip';
   link.click();
   showToast('Legendas e tempos baixados.');
 }

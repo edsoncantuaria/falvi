@@ -79,12 +79,31 @@ export function readRender(db: Db, id: string): RenderJob | null {
   };
 }
 
+/** Lê o lote só se ele pertence ao projeto: o id sozinho nunca basta para alcançar outro projeto. */
+export function readProjectRender(db: Db, projectId: string, renderId: string): RenderJob | null {
+  const owned = db.get<{ id: string }>(
+    'SELECT id FROM renders WHERE id = ? AND project_id = ?',
+    renderId,
+    projectId,
+  );
+  return owned ? readRender(db, owned.id) : null;
+}
+
 export function latestRender(db: Db, projectId: string): RenderJob | null {
   const row = db.get<{ id: string }>(
     'SELECT id FROM renders WHERE project_id = ? ORDER BY created_at DESC, rowid DESC LIMIT 1',
     projectId,
   );
   return row ? readRender(db, row.id) : null;
+}
+
+/** Cancela o lote: o clipe em curso termina, os que esperavam na fila viram cancelados. */
+export function cancelRender(db: Db, renderId: string): void {
+  db.run("UPDATE render_clips SET state = 'cancelled' WHERE render_id = ? AND state = 'queued'", renderId);
+  db.run(
+    "UPDATE renders SET state = 'cancelled', zip_ready = 0 WHERE id = ? AND state = 'running'",
+    renderId,
+  );
 }
 
 /** Renders que estavam rodando quando o servidor caiu viram falha, para a tela oferecer nova tentativa. */

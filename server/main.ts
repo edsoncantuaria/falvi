@@ -13,7 +13,7 @@ import { failInterrupted } from './services/pipeline.ts';
 /** Monta as dependências reais a partir das variáveis de ambiente. */
 export function buildDeps(env: Record<string, string | undefined> = process.env): Deps {
   const config = loadConfig(env);
-  const db = new Db(join(config.DATA_DIR, 'snipa.db'));
+  const db = new Db(join(config.DATA_DIR, 'falvi.db'));
   failInterrupted(db);
   failInterruptedRenders(db);
   const payments = createPaymentProviders(config);

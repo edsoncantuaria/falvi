@@ -10,3 +10,4 @@ test-results/
 .e2e-data/
 *.log
 exemplos-locais/
+capturas-*/

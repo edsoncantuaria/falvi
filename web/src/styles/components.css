@@ -1,12 +1,12 @@
-/* Snipa — Componentes compartilhados (botões, chips, inputs, popover ⓘ, menu, modal alertdialog, estados) */
+/* Falvi — Componentes compartilhados (botões, chips, inputs, popover ⓘ, menu, modal alertdialog, estados) */
 
-/* Marca Snipa */
+/* Marca Falvi */
 .brand-link {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 1.125rem;
   letter-spacing: -0.02em;
   color: var(--ink);
@@ -88,7 +88,7 @@
 }
 
 .btn-primary:hover:not(:disabled) {
-  background: #f27a2c;
+  background: var(--cut-press);
   border-color: var(--cut-press);
 }
 
@@ -108,7 +108,7 @@
 }
 
 .btn-ghost:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(23, 24, 28, 0.08);
   border-color: var(--grid);
 }
 
@@ -120,7 +120,7 @@
 }
 
 .btn-danger:hover:not(:disabled) {
-  background: #ee5f9f;
+  background: var(--err-press);
 }
 
 .btn-sm {
@@ -147,10 +147,10 @@
   border-right-color: transparent;
   border-radius: 50%;
   display: inline-block;
-  animation: snipa-spin 650ms linear infinite;
+  animation: falvi-spin 650ms linear infinite;
 }
 
-@keyframes snipa-spin {
+@keyframes falvi-spin {
   to {
     transform: rotate(360deg);
   }
@@ -322,7 +322,7 @@
 
 .info-btn:hover {
   color: var(--ink);
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(23, 24, 28, 0.08);
 }
 
 .info-btn-glyph {
@@ -334,7 +334,7 @@
   align-items: center;
   justify-content: center;
   font-size: 12px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1;
 }
 
@@ -536,11 +536,11 @@
 }
 
 .toast--warn {
-  border-left-color: #f2c94c;
+  border-left-color: var(--warn);
 }
 
 .toast--err {
-  border-left-color: #e5488c;
+  border-left-color: var(--err);
 }
 
 /* Estados desenhados como conjunto (§2A.10) */
@@ -589,10 +589,10 @@
   background: linear-gradient(90deg, var(--mat) 0%, var(--sheet-tint) 50%, var(--mat) 100%);
   background-size: 200% 100%;
   border-radius: var(--radius-chip);
-  animation: snipa-skel 1.4s ease-in-out infinite;
+  animation: falvi-skel 1.4s ease-in-out infinite;
 }
 
-@keyframes snipa-skel {
+@keyframes falvi-skel {
   0% {
     background-position: 200% 0;
   }
@@ -610,4 +610,39 @@
   .toast {
     max-width: 100%;
   }
+}
+
+/* Filtro: combobox próprio ao lado da busca e chips removíveis dos filtros ativos */
+.filter {
+  min-width: 190px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 8px 0 12px;
+  border: 1px solid var(--cut);
+  border-radius: 14px;
+  background: var(--cut-tint);
+  color: var(--cut-text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.chip:hover {
+  background: var(--sheet-tint);
+}
+.chip:focus-visible {
+  outline: 2px solid var(--cut);
+  outline-offset: 2px;
 }

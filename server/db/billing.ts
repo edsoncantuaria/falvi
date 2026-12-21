@@ -17,13 +17,15 @@ export interface PaymentRow extends Record<string, unknown> {
   provider: string | null;
   provider_ref: string | null;
   paid_at: number | null;
+  refunded_at: number | null;
+  credited: number;
   plan_id: string;
   minutes: number;
   method: PayMethod;
   installments: number;
 }
 
-const SELECT = `SELECT p.*, o.plan_id, o.minutes, o.method, o.installments
+const SELECT = `SELECT p.*, o.plan_id, o.minutes, o.method, o.installments, o.credited
   FROM payments p JOIN orders o ON o.id = p.order_id`;
 
 export interface OrderInput {
@@ -119,6 +121,40 @@ export function settlePayment(
   });
 }
 
+/** Estorno confirmado pelo provedor: o saldo perde os minutos do pedido, uma única vez. */
+export function refundPayment(db: Db, paymentId: string, now: number): boolean {
+  return db.transaction(() => {
+    const payment = getPayment(db, paymentId);
+    if (!payment || payment.status !== 'paid' || payment.refunded_at) return false;
+    db.run('UPDATE payments SET refunded_at = ? WHERE id = ?', now, paymentId);
+    const reverted = db.run(
+      'UPDATE orders SET credited = 2 WHERE id = ? AND credited = 1',
+      payment.order_id,
+    ).changes;
+    if (reverted)
+      db.run(
+        'UPDATE workspaces SET minutes_credited = minutes_credited - ? WHERE id = ?',
+        payment.minutes,
+        payment.workspace_id,
+      );
+    return true;
+  });
+}
+
+/** Cancela um pedido que ainda não creditou minutos: a cobrança aberta e as demais partes dele. */
+export function cancelOrderOf(db: Db, paymentId: string, workspaceId: string): boolean {
+  return db.transaction(() => {
+    const payment = getPayment(db, paymentId);
+    if (!payment || payment.workspace_id !== workspaceId) return false;
+    if (payment.status !== 'pending' || payment.credited !== 0) return false;
+    db.run(
+      "UPDATE payments SET status = 'failed' WHERE order_id = ? AND status = 'pending'",
+      payment.order_id,
+    );
+    return true;
+  });
+}
+
 export function minutesCredited(db: Db, workspaceId: string): number {
   return (
     db.get<{ n: number }>('SELECT minutes_credited AS n FROM workspaces WHERE id = ?', workspaceId)?.n ?? 0
@@ -142,6 +178,7 @@ export function toReceipt(p: PaymentRow): Receipt {
   const plan = PLANS[p.plan_id as PlanId]?.name ?? p.plan_id;
   const part = p.kind === 'entrada' ? ' · primeira parte' : p.kind === 'restante' ? ' · restante' : '';
   const paid = p.status === 'paid';
+  const refunded = paid && p.refunded_at !== null;
   const how =
     paid || p.kind !== 'restante'
       ? p.method === 'pix'
@@ -153,9 +190,15 @@ export function toReceipt(p: PaymentRow): Receipt {
     code: `${paid ? 'REC' : 'COB'}-${pad(p.seq)}`,
     date: formatDate(paid && p.paid_at ? p.paid_at : p.due_at),
     what: `${plan} · ${p.minutes} min${part}`,
-    how: paid || p.kind === 'restante' ? how : `${how} · aguardando pagamento`,
+    how: refunded
+      ? `${how} · estornado`
+      : paid || p.kind === 'restante'
+        ? how
+        : `${how} · aguardando pagamento`,
     cents: p.amount_cents,
     pending: !paid,
+    refunded,
+    cancellable: !paid && p.status === 'pending' && p.credited === 0,
     dueDate: paid ? null : formatDate(p.due_at),
   };
 }

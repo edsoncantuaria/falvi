@@ -1,13 +1,13 @@
 services:
-  snipa:
+  falvi:
     build: .
     ports:
-      - '${SNIPA_PORT:-8787}:8787'
+      - '${FALVI_PORT:-8787}:8787'
     env_file:
       - path: .env
         required: false
     volumes:
-      - snipa-data:/data
+      - falvi-data:/data
 
   # Linha de comando: docker compose run --rm cli cut --input aula.mp4 --cuts cortes.csv
   # Os caminhos são relativos à pasta ./exemplos-locais do seu computador.
@@ -16,9 +16,9 @@ services:
     profiles: [cli]
     working_dir: /work
     user: '${UID:-1000}:${GID:-1000}'
-    entrypoint: ['/app/node_modules/.bin/tsx', '/app/cli/snipa.ts']
+    entrypoint: ['/app/node_modules/.bin/tsx', '/app/cli/falvi.ts']
     volumes:
       - ./exemplos-locais:/work
 
 volumes:
-  snipa-data:
+  falvi-data:
