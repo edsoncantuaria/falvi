@@ -1,6 +1,6 @@
 <template>
   <a class="skip-link" href="#app-main">Pular para o conteúdo</a>
-  <div class="shell" :class="{ 'is-collapsed': ui.sidebarCollapsed }">
+  <div class="shell">
     <SideNav @leave="leave" />
     <main id="app-main">
       <RouterView />
@@ -14,7 +14,6 @@ import { RouterView, useRoute, useRouter } from 'vue-router';
 import SideNav from '../components/SideNav.vue';
 import { bench, refreshProjects, restoreProject, startPolling, stopPolling } from '../state/bench.ts';
 import { logout } from '../state/session.ts';
-import { ui } from '../state/ui.ts';
 
 const route = useRoute();
 const router = useRouter();

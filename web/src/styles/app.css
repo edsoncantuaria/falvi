@@ -1,46 +1,42 @@
-/* Falvi — casca do app: barra lateral recolhível (bancada precisa de altura) e barra de abas no celular */
+/* Falvi — casca do app: faixa superior de rolo de filme (perfuração + quadros) e barra de abas no celular.
+   Auditoria navbar lote B (21/12/2026): a sidebar clara genérica convergia com Sazumi/Pautra;
+   a navegação vira o rolo do domínio — destinos como quadros, vídeo aberto como timecode. */
 .shell {
-  display: grid;
-  grid-template-columns: var(--side-w) minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
   min-height: 100dvh;
-  --side-w: 216px;
-  transition: grid-template-columns var(--dur-base) var(--ease-out);
-}
-.shell.is-collapsed {
-  --side-w: 64px;
 }
 .sidenav {
   position: sticky;
   top: 0;
-  height: 100dvh;
+  z-index: 60;
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 10px 8px;
-  background: var(--sheet);
-  border-right: 1px solid var(--grid);
-  overflow: hidden;
+  align-items: stretch;
+  gap: 18px;
+  padding: 10px 20px;
+  background:
+    radial-gradient(circle, var(--mat-deep) 2.2px, transparent 2.6px) 8px 3px / 22px 7px repeat-x,
+    radial-gradient(circle, var(--mat-deep) 2.2px, transparent 2.6px) 8px calc(100% - 3px) / 22px 7px repeat-x,
+    var(--monitor);
+  color: var(--mon-ink);
+  border-bottom: 1px solid var(--monitor);
 }
 .side-head {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 4px;
-  min-height: 44px;
-  margin-bottom: 10px;
 }
 .side-brand {
   min-height: 44px;
-  min-width: 44px;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 4px;
+  padding: 4px 6px;
   border-radius: var(--radius-btn);
   text-decoration: none;
   font-weight: 600;
   font-size: 17px;
   letter-spacing: -0.01em;
+  color: var(--mon-ink);
 }
 .brand-mark {
   display: inline-grid;
@@ -50,37 +46,22 @@
   background: var(--cut);
   color: var(--on-cut);
 }
-.side-toggle {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  border-radius: var(--radius-btn);
-  background: transparent;
-  color: var(--ink-2);
-  cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-out);
-}
-.side-toggle:hover {
-  background: var(--mat);
-  color: var(--ink);
-}
 .side-nav {
   display: flex;
-  flex-direction: column;
-  gap: 2px;
+  align-items: stretch;
+  gap: 6px;
+  margin-inline: auto;
 }
 .side-link {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 9px;
   min-height: 44px;
-  padding: 0 12px;
-  border-radius: var(--radius-btn);
-  color: var(--ink-2);
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  color: var(--mon-ink-2);
   text-decoration: none;
   font-weight: 500;
   font-size: 14px;
@@ -93,69 +74,66 @@
   flex: none;
 }
 .side-link:hover {
-  background: var(--mat);
-  color: var(--ink);
+  background: var(--monitor-stage);
+  color: var(--mon-ink);
 }
 .side-link.router-link-active {
-  background: var(--cut-tint);
-  color: var(--cut-text);
+  background: var(--sheet);
+  color: var(--ink);
   font-weight: 600;
-}
-.side-link.router-link-active::before {
-  content: '';
-  position: absolute;
-  left: -8px;
-  top: 8px;
-  bottom: 8px;
-  width: 3px;
-  border-radius: 0 2px 2px 0;
-  background: var(--cut);
+  box-shadow: inset 0 -3px 0 var(--cut);
 }
 .side-open {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  margin-top: 16px;
-  padding: 10px 12px;
-  border: 1px solid var(--grid-soft);
-  border-radius: var(--radius-surface);
-  background: var(--sheet-tint);
+  justify-content: center;
+  gap: 1px;
+  padding: 4px 14px;
+  border-left: 1px dashed var(--ink-2);
+  border-right: 1px dashed var(--ink-2);
   text-decoration: none;
   font-size: 12px;
-  color: var(--ink-2);
+  color: var(--mon-ink-2);
   min-width: 0;
+  max-width: 260px;
 }
 .side-open strong {
   font-size: 13px;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--mon-ink);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.side-open-kicker {
+.side-open .tabular {
+  font-family: var(--mono);
   font-size: 11px;
-  letter-spacing: 0.04em;
+  color: var(--cut-text-on-monitor);
+}
+.side-open-kicker {
+  font-size: 10px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 .side-account-wrap {
-  margin-top: auto;
+  display: flex;
+  align-items: center;
 }
 .side-account {
-  width: 100%;
   min-height: 48px;
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 6px;
+  padding: 6px 8px;
   border: 0;
   border-radius: var(--radius-btn);
   background: transparent;
   text-align: left;
   cursor: pointer;
+  color: var(--mon-ink);
 }
 .side-account:hover {
-  background: var(--mat);
+  background: var(--monitor-stage);
 }
 .side-avatar {
   flex: none;
@@ -164,8 +142,8 @@
   width: 32px;
   height: 32px;
   border-radius: 8px;
-  background: var(--ink);
-  color: var(--mon-ink);
+  background: var(--sheet);
+  color: var(--ink);
   font-size: 12px;
   font-weight: 600;
 }
@@ -184,30 +162,24 @@
 }
 .side-who small {
   font-size: 11px;
-  color: var(--ink-2);
+  color: var(--mon-ink-2);
 }
 .menu-item svg {
   margin-right: 6px;
   vertical-align: -2px;
 }
-
-/* recolhida: só ícones, rótulos escondidos mas acessíveis por title/aria */
-.sidenav.is-collapsed .side-label,
-.sidenav.is-collapsed .side-open,
-.sidenav.is-collapsed .side-who {
-  display: none;
+@media (max-width: 1100px) {
+  .side-open {
+    display: none;
+  }
+  .side-who {
+    display: none;
+  }
 }
-.sidenav.is-collapsed .side-head {
-  flex-direction: column;
-  gap: 8px;
-}
-.sidenav.is-collapsed .side-link {
-  justify-content: center;
-  padding: 0;
-}
-.sidenav.is-collapsed .side-account {
-  justify-content: center;
-  padding: 4px 0;
+@media (prefers-reduced-motion: reduce) {
+  .side-link {
+    transition: none;
+  }
 }
 
 #app-main {
@@ -261,23 +233,6 @@ a.menu-item {
   flex-wrap: wrap;
 }
 
-@media (max-width: 1023px) {
-  .shell:not(.is-collapsed) {
-    --side-w: 64px;
-  }
-  .shell:not(.is-collapsed) .sidenav .side-label,
-  .shell:not(.is-collapsed) .sidenav .side-open,
-  .shell:not(.is-collapsed) .sidenav .side-who {
-    display: none;
-  }
-  .shell:not(.is-collapsed) .side-toggle {
-    display: none;
-  }
-  .shell:not(.is-collapsed) .side-link {
-    justify-content: center;
-    padding: 0;
-  }
-}
 @media (max-width: 767px) {
   .shell {
     display: block;

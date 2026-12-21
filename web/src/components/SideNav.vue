@@ -1,26 +1,15 @@
 <template>
-  <aside class="sidenav" :class="{ 'is-collapsed': ui.sidebarCollapsed }">
+  <header class="sidenav">
     <div class="side-head">
       <RouterLink class="side-brand" to="/" aria-label="Falvi — página inicial">
         <BrandMark :size="30" /><span class="side-label">Falvi</span>
       </RouterLink>
-      <button
-        type="button"
-        class="side-toggle"
-        :aria-label="ui.sidebarCollapsed ? 'Expandir a navegação' : 'Recolher a navegação'"
-        :aria-expanded="!ui.sidebarCollapsed"
-        @click="ui.sidebarCollapsed = !ui.sidebarCollapsed"
-      >
-        <PanelLeftOpen v-if="ui.sidebarCollapsed" :size="18" />
-        <PanelLeftClose v-else :size="18" />
-      </button>
     </div>
 
     <nav class="side-nav" aria-label="Áreas do Falvi">
       <RouterLink
         v-for="item in items"
         :key="item.to"
-        v-tip="ui.sidebarCollapsed ? item.label : ''"
         :to="item.to"
         class="side-link"
         :aria-label="item.label"
@@ -42,7 +31,6 @@
       :label="`Conta de ${session.me?.name ?? ''}`"
       trigger-class="side-account"
       class="side-account-wrap"
-      up
     >
       <template #trigger>
         <span class="side-avatar" aria-hidden="true">{{ initials(session.me?.name ?? '') }}</span>
@@ -59,7 +47,7 @@
         <LogOut :size="15" /> Sair
       </button>
     </MenuButton>
-  </aside>
+  </header>
 
   <nav class="tabbar" aria-label="Áreas do Falvi">
     <RouterLink v-for="item in items" :key="item.to" :to="item.to" class="tabbar-link">
@@ -70,20 +58,11 @@
 </template>
 
 <script setup lang="ts">
-import {
-  Clapperboard,
-  FolderOpen,
-  LogOut,
-  Package,
-  PanelLeftClose,
-  PanelLeftOpen,
-  WalletCards,
-} from 'lucide-vue-next';
+import { Clapperboard, FolderOpen, LogOut, Package, WalletCards } from 'lucide-vue-next';
 import { RouterLink, useRouter } from 'vue-router';
 import { tc } from '../lib/format.ts';
 import { bench } from '../state/bench.ts';
 import { initials, session } from '../state/session.ts';
-import { ui } from '../state/ui.ts';
 import BrandMark from './ui/BrandMark.vue';
 import MenuButton from './ui/MenuButton.vue';
 
