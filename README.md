@@ -183,3 +183,11 @@ Reasons and trade-offs: [docs/decisions.md](docs/decisions.md).
 [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [CHANGELOG.md](CHANGELOG.md) · [MIT](LICENSE). Demo photos keep their own licenses ([credits](web/public/demo/CREDITOS.md)). Uploaded videos stay on your server; audio is sent to the transcription provider you configure and transcript excerpts to OpenRouter if enabled.
 
 <p align="center"><a href="https://edsondev.com.br">Edson Cantuaria</a> · <a href="#readme-top">↑</a></p>
+
+## Ecosystem
+
+Complete on its own. Declared integration is narrow on purpose: there is no
+lead/customer flow, so no conversation-hub (Ostiva) integration is planned.
+The real cross-product flow is publishing: a finished Short can be scheduled
+by the posts product (Crenvo). Today the product is connectable through its
+HTTP API; that connector is not implemented yet and no screen depends on it.
