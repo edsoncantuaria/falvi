@@ -7,9 +7,10 @@ import { SESSION_COOKIE, currentPrincipal, requireAuth, requireCan } from '../au
 import type { Principal } from '../auth/policy.ts';
 import * as accounts from '../db/accounts.ts';
 import type { Deps } from '../deps.ts';
-import { HttpError, appUrl, readBody, type Env } from '../http.ts';
+import { HttpError, appUrl, langOf, readBody, type Env } from '../http.ts';
 import { rmSync } from 'node:fs';
 import { join } from 'node:path';
+import { resetMail } from '../i18n/mail.ts';
 import { email, newPassword, personName } from './schemas.ts';
 
 const DAY = 86_400_000;
@@ -74,8 +75,7 @@ export function authRoutes(deps: Deps): Hono<Env> {
       try {
         await deps.mailer.send({
           to: user.email,
-          subject: 'Redefinir sua senha do Falvi',
-          text: `Use o link abaixo para criar uma nova senha. Ele vale uma vez e expira em 30 minutos.\n\n${appUrl(deps, `/redefinir?token=${token}`)}\n\nSe não foi você, ignore esta mensagem.`,
+          ...resetMail(langOf(c), appUrl(deps, `/redefinir?token=${token}`)),
         });
       } catch (error) {
         console.error('falha ao enviar e-mail de recuperação', error);

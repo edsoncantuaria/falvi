@@ -4,7 +4,8 @@ import { Hono } from 'hono';
 import { serveStatic } from '@hono/node-server/serve-static';
 import { sameOrigin } from './auth/middleware.ts';
 import type { Deps } from './deps.ts';
-import { HttpError, type Env } from './http.ts';
+import { serverText } from '../shared/messages.ts';
+import { HttpError, errorBody, langOf, type Env } from './http.ts';
 import { authRoutes } from './routes/auth.ts';
 import { billingRoutes, webhookRoutes } from './routes/billing.ts';
 import { cutRoutes } from './routes/cuts.ts';
@@ -45,13 +46,12 @@ export function createApp(deps: Deps): Hono<Env> {
 
   app.onError((error, c) => {
     if (error instanceof HttpError)
-      return c.json({ error: error.message, code: error.code, fields: error.fields }, error.status);
+      return c.json(errorBody(error.message, error.code, error.fields), error.status);
     console.error('erro não tratado', error);
-    return c.json({ error: 'Algo deu errado no servidor. Tente de novo.', code: 'DEC-500' }, 500);
+    return c.json(errorBody('Algo deu errado no servidor. Tente de novo.', 'DEC-500'), 500);
   });
   app.notFound((c) => {
-    if (c.req.path.startsWith('/api/'))
-      return c.json({ error: 'Rota não encontrada.', code: 'DEC-404' }, 404);
+    if (c.req.path.startsWith('/api/')) return c.json(errorBody('Rota não encontrada.', 'DEC-404'), 404);
     return serveSpa(deps.webDir, c.req.path, c);
   });
 
@@ -64,6 +64,7 @@ type NotFoundContext = Parameters<Parameters<Hono<Env>['notFound']>[0]>[0];
 /** Rotas do Vue (/app/..., /entrar...) caem no index.html; arquivo que não existe continua sendo 404. */
 function serveSpa(webDir: string | null, path: string, c: NotFoundContext): Response | Promise<Response> {
   const index = webDir ? join(webDir, 'index.html') : '';
-  if (!webDir || !existsSync(index) || /\.[a-z0-9]+$/i.test(path)) return c.text('Não encontrado', 404);
+  if (!webDir || !existsSync(index) || /\.[a-z0-9]+$/i.test(path))
+    return c.text(serverText(langOf(c), 'pageNotFound'), 404);
   return c.html(readFileSync(index, 'utf8'));
 }

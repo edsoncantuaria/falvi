@@ -3,7 +3,7 @@
     <button
       type="button"
       class="fiada-side"
-      :aria-label="`Editar a legenda de ${tc(item.cue.start)}`"
+      :aria-label="t('row.edit', { at: tc(item.cue.start) })"
       @click="emit('edit', item.cue.id)"
     >
       <span class="fiada-tc tabular">{{ tc(item.start) }}</span>
@@ -14,8 +14,12 @@
     </button>
     <div class="fiada-band" :style="{ '--w': `${width}%` }">
       <div class="fiada-ticks tabular" aria-hidden="true">
-        <i v-for="t in ticks" :key="t.at" :class="{ 'is-major': t.major }" :style="{ left: `${t.left}%` }"
-          ><span v-if="t.major && t.left < 88">{{ tc(t.at) }}</span></i
+        <i
+          v-for="tick in ticks"
+          :key="tick.at"
+          :class="{ 'is-major': tick.major }"
+          :style="{ left: `${tick.left}%` }"
+          ><span v-if="tick.major && tick.left < 88">{{ tc(tick.at) }}</span></i
         >
       </div>
       <div ref="body" class="fiada-body">
@@ -43,7 +47,7 @@
           </button>
         </p>
         <p v-if="originalText && originalText !== item.cue.text && item.part === 0" class="fiada-original">
-          <span>Original:</span> {{ originalText }}
+          <span>{{ t('row.original') }}</span> {{ originalText }}
         </p>
         <TrimBracket v-if="item.active" :item="item" :cut="cut" :body="body" />
         <i
@@ -54,12 +58,12 @@
         ></i>
       </div>
       <div v-if="item.active && (item.ownsIn || item.ownsOut)" class="fiada-foot">
-        <span v-if="item.ownsIn" class="flag tabular" :style="{ left: `${from}%` }"
-          >Entrada {{ tc(cut.start) }}</span
-        >
-        <span v-if="item.ownsOut" class="flag tabular" :style="{ right: `${100 - to}%` }"
-          >Saída {{ tc(cut.end) }}</span
-        >
+        <span v-if="item.ownsIn" class="flag tabular" :style="{ left: `${from}%` }">{{
+          t('row.in', { at: tc(cut.start) })
+        }}</span>
+        <span v-if="item.ownsOut" class="flag tabular" :style="{ right: `${100 - to}%` }">{{
+          t('row.out', { at: tc(cut.end) })
+        }}</span>
       </div>
     </div>
   </li>
@@ -71,6 +75,7 @@ import type { Cut, Word } from '@shared/types.ts';
 import { ticksOf, wavePath, type PieceItem } from '../../lib/partitura.ts';
 import { mediaUrl } from '../../api/http.ts';
 import { tc } from '../../lib/format.ts';
+import { t } from '../../lib/i18n/index.ts';
 import { useElementWidth } from '../../lib/element-width.ts';
 import TrimBracket from './TrimBracket.vue';
 

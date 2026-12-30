@@ -2,19 +2,19 @@
   <section class="app-view is-active" aria-labelledby="projects-heading">
     <div class="view-header">
       <div>
-        <h1 id="projects-heading">Ingestão</h1>
-        <p class="view-sub">Cada gravação é um rolo: as marcas mostram onde estão os cortes.</p>
+        <h1 id="projects-heading">{{ t('projects.title') }}</h1>
+        <p class="view-sub">{{ t('projects.sub') }}</p>
       </div>
       <div class="view-tools">
         <SearchToggle
           v-if="bench.projects.length"
           id="project-search"
           v-model="query"
-          label="Buscar projetos"
-          placeholder="Título ou arquivo"
+          :label="t('projects.search')"
+          :placeholder="t('projects.searchHint')"
         />
         <div v-if="bench.projects.length" class="filter">
-          <span id="status-filter-label" class="sr-only">Filtrar por situação</span>
+          <span id="status-filter-label" class="sr-only">{{ t('projects.filter') }}</span>
           <SelectBox v-model="status" :options="STATUS_OPTIONS" labelledby="status-filter-label" />
         </div>
         <button
@@ -23,14 +23,19 @@
           class="btn btn-primary"
           @click="ingest = true"
         >
-          Enviar vídeo
+          {{ t('projects.upload') }}
         </button>
       </div>
     </div>
 
-    <ul v-if="chips.length" class="chips" aria-label="Filtros ativos">
+    <ul v-if="chips.length" class="chips" :aria-label="t('projects.chips')">
       <li v-for="chip in chips" :key="chip.key">
-        <button type="button" class="chip" :aria-label="`Remover filtro ${chip.label}`" @click="chip.clear()">
+        <button
+          type="button"
+          class="chip"
+          :aria-label="t('projects.removeChip', { label: chip.label })"
+          @click="chip.clear()"
+        >
           {{ chip.label }}<Icon name="cross-2" />
         </button>
       </li>
@@ -48,27 +53,27 @@
       </template>
       <StateCard
         v-else-if="bench.projectsError"
-        :title="offline ? 'Você está sem conexão' : 'Não foi possível carregar os projetos'"
-        :text="bench.projectsError"
+        :title="t(offline ? 'projects.offline' : 'projects.loadFailed')"
+        :text="errorText(bench.projectsError, 'projects.loadError')"
         :tone="offline ? undefined : 'err'"
       >
-        <button type="button" class="btn btn-primary" @click="refreshProjects">Tentar novamente</button>
-      </StateCard>
-      <StateCard
-        v-else-if="!bench.projects.length"
-        title="Nenhum vídeo enviado ainda"
-        text="Envie uma gravação longa (.mp4, .mov ou .mkv) para gerar o roteiro e os cortes revisáveis."
-      >
-        <button v-if="canUpload" type="button" class="btn btn-primary" @click="ingest = true">
-          Enviar primeiro vídeo
+        <button type="button" class="btn btn-primary" @click="refreshProjects">
+          {{ t('common.retry') }}
         </button>
       </StateCard>
       <StateCard
-        v-else-if="!rows.length"
-        title="Nenhum vídeo com esse filtro"
-        text="Limpe os filtros para ver todas as gravações."
+        v-else-if="!bench.projects.length"
+        :title="t('projects.emptyTitle')"
+        :text="t('projects.emptyText')"
       >
-        <button type="button" class="btn btn-secondary" @click="clearFilters">Limpar filtros</button>
+        <button v-if="canUpload" type="button" class="btn btn-primary" @click="ingest = true">
+          {{ t('projects.uploadFirst') }}
+        </button>
+      </StateCard>
+      <StateCard v-else-if="!rows.length" :title="t('projects.noneTitle')" :text="t('projects.noneText')">
+        <button type="button" class="btn btn-secondary" @click="clearFilters">
+          {{ t('projects.clear') }}
+        </button>
       </StateCard>
       <template v-else>
         <ReelCard
@@ -93,7 +98,8 @@ import Icon from '../components/ui/Icon.vue';
 import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import type { ProjectSummary } from '@shared/types.ts';
-import { api, ApiError } from '../api/http.ts';
+import { api, ApiError, errorText } from '../api/http.ts';
+import { t, tn } from '../lib/i18n/index.ts';
 import ReelCard from '../components/projects/ReelCard.vue';
 import IngestModal from '../components/projects/IngestModal.vue';
 import type { ChoiceOption } from '../components/ui/ChoiceGroup.vue';
@@ -110,14 +116,15 @@ const router = useRouter();
 const query = ref('');
 const ingest = ref(false);
 const canUpload = computed(() => session.me?.role !== 'Revisor');
-const offline = computed(() => bench.projectsError.startsWith('Sem conexão'));
-const STATUS_OPTIONS: ChoiceOption[] = [
-  { value: 'todos', label: 'Todas as situações' },
-  { value: 'andamento', label: 'Em processamento' },
-  { value: 'revisar', label: 'Para revisar' },
-  { value: 'exportado', label: 'Exportados' },
-  { value: 'falhou', label: 'Falhos ou cancelados' },
-];
+const offline = computed(
+  () => bench.projectsError instanceof ApiError && bench.projectsError.code === 'DEC-0',
+);
+const STATUS_OPTIONS = computed<ChoiceOption[]>(() =>
+  (['todos', 'andamento', 'revisar', 'exportado', 'falhou'] as const).map((value) => ({
+    value,
+    label: t(`filter.${value}`),
+  })),
+);
 const GROUPS: Record<string, ProjectSummary['status'][]> = {
   andamento: ['enviando', 'processando'],
   revisar: ['sugerido', 'revisando'],
@@ -142,7 +149,7 @@ const chips = computed(() => [
     ? [
         {
           key: 's',
-          label: STATUS_OPTIONS.find((o) => o.value === status.value)?.label ?? status.value,
+          label: STATUS_OPTIONS.value.find((o) => o.value === status.value)?.label ?? status.value,
           clear: () => (status.value = 'todos'),
         },
       ]
@@ -162,25 +169,25 @@ async function open(id: string, to: 'bancada' | 'lote'): Promise<void> {
 async function retry(p: ProjectSummary): Promise<void> {
   try {
     await api('POST', `/projects/${p.id}/retry`);
-    showToast('Nova tentativa iniciada.');
+    showToast(t('projects.retried'));
   } catch (error) {
-    showToast(error instanceof ApiError ? error.message : 'Não foi possível tentar de novo.', 'err');
+    showToast(errorText(error, 'projects.retryFailed'), 'err');
   }
   await refreshProjects();
 }
 
 function remove(p: ProjectSummary): void {
   confirmDialog({
-    title: 'Excluir projeto e cortes?',
-    message: `“${p.title}” e seus ${p.cutsTotal} cortes serão apagados. Não dá para desfazer.`,
-    confirmLabel: 'Excluir definitivamente',
+    title: t('projects.deleteTitle'),
+    message: tn('projects.deleteText', p.cutsTotal, { title: p.title }),
+    confirmLabel: t('projects.deleteConfirm'),
     onConfirm: async () => {
       try {
         await api('DELETE', `/projects/${p.id}`);
         if (bench.project?.id === p.id) closeProject();
-        showToast('Projeto excluído.', 'warn');
+        showToast(t('projects.deleted'), 'warn');
       } catch (error) {
-        showToast(error instanceof ApiError ? error.message : 'Não foi possível excluir.', 'err');
+        showToast(errorText(error, 'projects.deleteFailed'), 'err');
       }
       await refreshProjects();
     },

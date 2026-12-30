@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { register, uniqueEmail, uploadAndWait } from './support.ts';
+import { PT_BR, register, uniqueEmail, uploadAndWait } from './support.ts';
+
+test.use({ storageState: PT_BR });
 
 test('link de revisão público aprova um corte sem conta', async ({ page, browser }) => {
   await register(page, uniqueEmail('rev'));
@@ -16,7 +18,7 @@ test('link de revisão público aprova um corte sem conta', async ({ page, brows
   const url = await page.locator('#review-url').inputValue();
   expect(url).toContain('/revisao/');
 
-  const guest = await browser.newPage();
+  const guest = await browser.newPage({ storageState: PT_BR });
   await guest.goto(url);
   await expect(guest.getByRole('heading', { name: 'Episódio para o cliente' })).toBeVisible();
   await guest.getByRole('button', { name: 'Recusar' }).first().click();

@@ -7,7 +7,8 @@ import { SESSION_COOKIE, requireAuth, requireCan } from '../auth/middleware.ts';
 import { setCookie } from 'hono/cookie';
 import * as accounts from '../db/accounts.ts';
 import type { Deps } from '../deps.ts';
-import { HttpError, appUrl, notFound, readBody, type Env } from '../http.ts';
+import { HttpError, appUrl, langOf, notFound, readBody, type Env } from '../http.ts';
+import { inviteMail } from '../i18n/mail.ts';
 import { email, newPassword, personName } from './schemas.ts';
 
 export function teamRoutes(deps: Deps): Hono<Env> {
@@ -48,8 +49,12 @@ export function teamRoutes(deps: Deps): Hono<Env> {
     try {
       await deps.mailer.send({
         to: body.email,
-        subject: `${p.name} convidou você para o Falvi`,
-        text: `Você foi convidado(a) para ${p.workspaceName} como ${body.role}. Crie sua senha em até 7 dias:\n\n${appUrl(deps, `/convite/${result.token}`)}`,
+        ...inviteMail(langOf(c), {
+          inviter: p.name,
+          workspace: p.workspaceName,
+          role: body.role,
+          link: appUrl(deps, `/convite/${result.token}`),
+        }),
       });
     } catch (error) {
       console.error('falha ao enviar convite', error);

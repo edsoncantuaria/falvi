@@ -5,11 +5,13 @@ import type { MinutesBalance, PlanId } from '../../shared/types.ts';
 import type { Principal } from '../auth/policy.ts';
 import { requireAuth, requireCan } from '../auth/middleware.ts';
 import { limits, rateLimit } from '../auth/rate-limit.ts';
+import type { Lang } from '../../shared/i18n.ts';
+import { planName } from '../../shared/plans.ts';
 import * as billing from '../db/billing.ts';
 import * as projects from '../db/projects.ts';
 import type { Deps } from '../deps.ts';
 import { isTestPayment } from '../providers/payments.ts';
-import { HttpError, appUrl, notFound, readBody, type Env } from '../http.ts';
+import { HttpError, appUrl, langOf, notFound, readBody, type Env } from '../http.ts';
 
 const checkoutSchema = z
   .object({
@@ -40,12 +42,21 @@ export function billingRoutes(deps: Deps): Hono<Env> {
       receipts: billing.listReceipts(deps.db, p.workspaceId),
       plans: Object.values(PLANS),
       paymentsEnabled: deps.activePayment !== null,
-      pagamentoTeste: isTestPayment(deps.activePayment, deps.config.STRIPE_SECRET_KEY),
+      pagamentoTeste: isTestPayment(
+        deps.activePayment,
+        deps.config.STRIPE_SECRET_KEY,
+        deps.config.MERCADOPAGO_ACCESS_TOKEN,
+      ),
+      provedorPagamento: deps.activePayment,
     });
   });
 
   /** Abre a cobrança no provedor configurado e devolve o endereço onde a pessoa conclui o pagamento. */
-  async function openCheckout(p: Principal, paymentId: string): Promise<{ url: string; paymentId: string }> {
+  async function openCheckout(
+    p: Principal,
+    paymentId: string,
+    lang: Lang,
+  ): Promise<{ url: string; paymentId: string }> {
     const provider = deps.activePayment ? deps.payments.get(deps.activePayment) : undefined;
     if (!provider)
       throw new HttpError(
@@ -59,7 +70,7 @@ export function billingRoutes(deps: Deps): Hono<Env> {
     try {
       const charge = await provider.createCheckout({
         paymentId,
-        title: `Falvi · ${plan.name} · ${plan.minutes} min`,
+        title: `Falvi · ${planName(lang, plan.id)} · ${plan.minutes} min`,
         amountCents: payment.amount_cents,
         method: payment.method,
         installments: payment.installments,
@@ -93,7 +104,7 @@ export function billingRoutes(deps: Deps): Hono<Env> {
       now: deps.now(),
     });
     try {
-      return c.json(await openCheckout(c.get('principal'), firstPaymentId), 201);
+      return c.json(await openCheckout(c.get('principal'), firstPaymentId, langOf(c)), 201);
     } catch (error) {
       billing.discardPayment(deps.db, firstPaymentId);
       throw error;
@@ -102,7 +113,7 @@ export function billingRoutes(deps: Deps): Hono<Env> {
 
   /** Paga uma cobrança que já existe (o restante de uma compra em partes, ou uma tentativa abandonada). */
   app.post('/payments/:id/charge', requireCan('billing'), async (c) =>
-    c.json(await openCheckout(c.get('principal'), c.req.param('id'))),
+    c.json(await openCheckout(c.get('principal'), c.req.param('id'), langOf(c))),
   );
 
   /** Desiste de um pedido aberto antes de qualquer minuto ser creditado. */

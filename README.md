@@ -12,7 +12,7 @@
 </p>
 
 > [!IMPORTANT]
-> Automatic cuts are suggestions based on speech density, length and pauses. A person checks the beginning, the end, the framing and every caption. The web interface is in Brazilian Portuguese.
+> Automatic cuts are suggestions based on speech density, length and pauses. A person checks the beginning, the end, the framing and every caption. The web interface and its e-mails come in English (default), Brazilian Portuguese and Spanish.
 
 <p align="center"><img src="docs/assets/preview.gif" width="760" alt="Review bench: the 9:16 window moves across the frame and the start of a cut jumps to another word"></p>
 
@@ -172,7 +172,7 @@ Reasons and trade-offs: [docs/decisions.md](docs/decisions.md).
 ## Roadmap
 
 - [x] Upload, transcription, suggested cuts, review, batch, billing, team, review link
-- [ ] Interface in English and Spanish (today: Brazilian Portuguese)
+- [x] Interface, API messages and e-mails in English, Portuguese and Spanish
 - [ ] Dark theme
 - [ ] Versioned database migrations
 - [ ] Activity log per user

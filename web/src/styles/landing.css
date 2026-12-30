@@ -548,3 +548,10 @@ main#conteudo,
     display: none;
   }
 }
+
+/* em telas estreitas o seletor e o botão de conta quebram em duas linhas, alinhados à direita */
+.landing-header-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  padding-block: 8px;
+}

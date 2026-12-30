@@ -1,6 +1,7 @@
 import { computed, reactive } from 'vue';
 import type { Cut, ProjectDetail, ProjectSummary } from '@shared/types.ts';
-import { api, ApiError } from '../api/http.ts';
+import { api } from '../api/http.ts';
+import { t, tn } from '../lib/i18n/index.ts';
 import { showToast } from './toast.ts';
 
 const STORAGE_KEY = 'falvi.project';
@@ -10,7 +11,7 @@ const USABLE = ['sugerido', 'revisando', 'exportado'];
 export const bench = reactive({
   projects: [] as ProjectSummary[],
   projectsLoaded: false,
-  projectsError: '',
+  projectsError: null as unknown,
   project: null as ProjectDetail | null,
   peaks: [] as number[],
   cutId: '',
@@ -77,17 +78,16 @@ export async function refreshProjects(): Promise<void> {
   try {
     const before = new Map(bench.projects.map((p) => [p.id, p.status]));
     bench.projects = await api<ProjectSummary[]>('GET', '/projects');
-    bench.projectsError = '';
+    bench.projectsError = null;
     for (const p of bench.projects) {
       const was = before.get(p.id);
       if (was === 'processando' && p.status === 'sugerido')
-        showToast(`Transcrição concluída: “${p.title}” tem ${p.cutsTotal} cortes sugeridos.`);
+        showToast(tn('bench.transcribed', p.cutsTotal, { title: p.title }));
       if (was === 'processando' && p.status === 'falhou')
-        showToast(`“${p.title}” não pôde ser processado.`, 'err');
+        showToast(t('bench.processFailed', { title: p.title }), 'err');
     }
   } catch (error) {
-    bench.projectsError =
-      error instanceof ApiError ? error.message : 'Não foi possível carregar os projetos.';
+    bench.projectsError = error;
   } finally {
     bench.projectsLoaded = true;
   }

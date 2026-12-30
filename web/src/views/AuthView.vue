@@ -1,16 +1,16 @@
 <template>
   <AuthLayout>
-    <div class="auth-tabs" role="tablist" aria-label="Tipo de acesso">
+    <div class="auth-tabs" role="tablist" :aria-label="t('auth.tabs')">
       <button
-        v-for="t in TABS"
-        :key="t.id"
+        v-for="item in TABS"
+        :key="item.id"
         type="button"
         class="auth-tab"
         role="tab"
-        :aria-selected="tab === t.id"
-        @click="router.replace(t.path)"
+        :aria-selected="tab === item.id"
+        @click="router.replace(item.path)"
       >
-        {{ t.label }}
+        {{ t(item.label) }}
       </button>
     </div>
     <LoginForm v-if="tab === 'login'" />
@@ -20,6 +20,7 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '../lib/i18n/index.ts';
 import { useRouter } from 'vue-router';
 import AuthLayout from '../components/auth/AuthLayout.vue';
 import LoginForm from '../components/auth/LoginForm.vue';
@@ -29,8 +30,8 @@ import RegisterForm from '../components/auth/RegisterForm.vue';
 defineProps<{ tab: 'login' | 'cadastro' | 'recuperar' }>();
 const router = useRouter();
 const TABS = [
-  { id: 'login', label: 'Entrar', path: '/entrar' },
-  { id: 'cadastro', label: 'Criar conta', path: '/cadastro' },
-  { id: 'recuperar', label: 'Recuperar', path: '/recuperar' },
+  { id: 'login', label: 'common.signIn' as const, path: '/entrar' },
+  { id: 'cadastro', label: 'common.signUp' as const, path: '/cadastro' },
+  { id: 'recuperar', label: 'auth.recover' as const, path: '/recuperar' },
 ];
 </script>

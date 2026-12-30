@@ -28,7 +28,7 @@
       <button
         type="button"
         class="btn btn-ghost btn-icon search-close-btn"
-        aria-label="Fechar busca"
+        :aria-label="t('search.close')"
         @click="closeSearch"
       >
         <Icon name="cross-2" />
@@ -38,6 +38,7 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '../../lib/i18n/index.ts';
 import Icon from './Icon.vue';
 import { computed, nextTick, ref } from 'vue';
 

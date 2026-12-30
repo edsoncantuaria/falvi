@@ -1,11 +1,7 @@
 <template>
-  <StateCard
-    v-if="!cut"
-    title="Nenhum corte para revisar"
-    text="Envie um vídeo na ingestão para gerar os cortes sugeridos."
-  >
+  <StateCard v-if="!cut" :title="t('bench.noneTitle')" :text="t('bench.noneText')">
     <button type="button" class="btn btn-primary" @click="router.push('/app/projetos')">
-      Ir para a ingestão
+      {{ t('common.goIngest') }}
     </button>
   </StateCard>
   <section
@@ -15,7 +11,7 @@
     :data-shown="shown"
     aria-labelledby="bench-title"
   >
-    <h1 id="bench-title" class="sr-only">Bancada de corte</h1>
+    <h1 id="bench-title" class="sr-only">{{ t('bench.title') }}</h1>
     <div class="bench">
       <Partitura :cut="cut" />
       <PlayerPanel v-model:shown="shown" :cut="cut" />
@@ -32,6 +28,8 @@ import Partitura from '../components/bench/Partitura.vue';
 import PlayerPanel from '../components/bench/PlayerPanel.vue';
 import StateCard from '../components/ui/StateCard.vue';
 import { tc } from '../lib/format.ts';
+import { t } from '../lib/i18n/index.ts';
+import { cutTitle } from '../lib/status.ts';
 import { currentCut, selectCut } from '../state/bench.ts';
 import { approve, nextToReview, reject } from '../state/cut-actions.ts';
 import { confirmDialog } from '../state/confirm.ts';
@@ -49,15 +47,15 @@ function approveCut(): void {
   const next = nextToReview();
   if (next && isMobile()) {
     selectCut(next.id);
-    showToast(`${c.code} aprovado e enviado ao lote.`);
+    showToast(t('bench.sent', { code: c.code }));
     return;
   }
   showToast(
-    `${c.code} aprovado e enviado ao lote.`,
+    t('bench.sent', { code: c.code }),
     'ok',
     next
-      ? { label: `Revisar ${next.code}`, onClick: () => selectCut(next.id) }
-      : { label: 'Abrir lote', onClick: () => void router.push('/app/lote') },
+      ? { label: t('bench.reviewNext', { code: next.code }), onClick: () => selectCut(next.id) }
+      : { label: t('bench.openBatch'), onClick: () => void router.push('/app/lote') },
   );
 }
 
@@ -65,12 +63,12 @@ function rejectCut(): void {
   const c = cut.value;
   if (!c) return;
   confirmDialog({
-    title: `Rejeitar o corte ${c.code}?`,
-    message: `“${c.title}” (${tc(c.start)} → ${tc(c.end)}) sai do lote de exportação. O vídeo original não muda.`,
-    confirmLabel: 'Rejeitar corte',
+    title: t('bench.rejectTitle', { code: c.code }),
+    message: t('bench.rejectText', { title: cutTitle(c.title), start: tc(c.start), end: tc(c.end) }),
+    confirmLabel: t('bench.reject'),
     onConfirm: () => {
       reject(c);
-      showToast(`${c.code} rejeitado.`, 'warn');
+      showToast(t('bench.rejected', { code: c.code }), 'warn');
     },
   });
 }
@@ -78,6 +76,6 @@ function rejectCut(): void {
 function skip(): void {
   const next = nextToReview();
   if (next) selectCut(next.id);
-  else showToast('Não há outro corte esperando revisão.', 'warn');
+  else showToast(t('bench.noOther'), 'warn');
 }
 </script>

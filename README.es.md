@@ -12,7 +12,7 @@
 </p>
 
 > [!IMPORTANT]
-> El corte automático es una sugerencia basada en densidad de habla, duración y pausas. Una persona revisa el inicio, el final, el encuadre y cada subtítulo. La interfaz web está en portugués de Brasil.
+> El corte automático es una sugerencia basada en densidad de habla, duración y pausas. Una persona revisa el inicio, el final, el encuadre y cada subtítulo. La interfaz web y sus correos están en inglés (por defecto), portugués de Brasil y español.
 
 <p align="center"><img src="docs/assets/preview.gif" width="760" alt="Mesa de revisión: la ventana 9:16 se desliza por el cuadro y el inicio del corte salta a otra palabra"></p>
 
@@ -162,7 +162,7 @@ Medido aquí, no es un benchmark: un clip de 35 s desde un video 1080p tardó un
 ## Hoja de ruta
 
 - [x] Subida, transcripción, cortes sugeridos, revisión, lote, cobro, equipo, enlace de revisión
-- [ ] Interfaz en inglés y español (hoy: portugués)
+- [x] Interfaz, mensajes de la API y correos en inglés, portugués y español
 - [ ] Tema oscuro
 - [ ] Migraciones versionadas
 - [ ] Registro de actividad por persona

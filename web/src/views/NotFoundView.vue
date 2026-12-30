@@ -1,21 +1,23 @@
 <template>
   <main class="notfound-wrap">
     <section class="notfound-card" aria-labelledby="nf-title">
-      <span class="cut-chip cut-chip--active tabular">TIMECODE 00:00:00 · FORA DO GABARITO</span>
+      <LangSwitch />
+      <span class="cut-chip cut-chip--active tabular">{{ t('nf.chip') }}</span>
       <div class="notfound-code tabular">404</div>
-      <h1 id="nf-title" class="notfound-title">Este corte não existe na timeline.</h1>
+      <h1 id="nf-title" class="notfound-title">{{ t('nf.title') }}</h1>
       <p class="notfound-text">
-        O endereço que você abriu pode ter sido movido ou descartado. Volte para a página inicial ou abra a
-        bancada.
+        {{ t('nf.text') }}
       </p>
       <div class="notfound-actions">
-        <RouterLink class="btn btn-primary" to="/">Voltar para a landing</RouterLink>
-        <RouterLink class="btn btn-secondary" to="/app">Abrir bancada</RouterLink>
+        <RouterLink class="btn btn-primary" to="/">{{ t('nf.home') }}</RouterLink>
+        <RouterLink class="btn btn-secondary" to="/app">{{ t('nf.bench') }}</RouterLink>
       </div>
     </section>
   </main>
 </template>
 
 <script setup lang="ts">
+import LangSwitch from '../components/ui/LangSwitch.vue';
+import { t } from '../lib/i18n/index.ts';
 import { RouterLink } from 'vue-router';
 </script>

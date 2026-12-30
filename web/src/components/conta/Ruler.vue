@@ -2,11 +2,11 @@
   <div class="ruler">
     <div class="ruler-ticks tabular" aria-hidden="true">
       <span
-        v-for="t in layout.ticks"
-        :key="`${t.kind}${t.at}`"
-        :class="{ 'tick-now': t.kind === 'now', 'tick-end': t.kind === 'end' }"
-        :style="{ left: `${t.left.toFixed(3)}%` }"
-        >{{ t.label }}</span
+        v-for="tick in layout.ticks"
+        :key="`${tick.kind}${tick.at}`"
+        :class="{ 'tick-now': tick.kind === 'now', 'tick-end': tick.kind === 'end' }"
+        :style="{ left: `${tick.left.toFixed(3)}%` }"
+        >{{ tick.label }}</span
       >
     </div>
     <div class="ruler-bar" role="img" :aria-label="aria">
@@ -30,12 +30,15 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
+import { t } from '../../lib/i18n/index.ts';
 import { rulerLayout } from '../../lib/ruler.ts';
 
 const props = defineProps<{ used: { title: string; minutes: number }[]; free: number; add: number }>();
 const layout = computed(() => rulerLayout(props.used, props.free, props.add));
-const aria = computed(
-  () =>
-    `Régua de ${layout.value.total} minutos: ${layout.value.segments.map((s) => `${s.label} ${s.minutes}`).join(', ')}`,
+const aria = computed(() =>
+  t('ruler.aria', {
+    total: layout.value.total,
+    parts: layout.value.segments.map((s) => `${s.label} ${s.minutes}`).join(', '),
+  }),
 );
 </script>

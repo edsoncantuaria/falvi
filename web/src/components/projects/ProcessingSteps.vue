@@ -2,7 +2,7 @@
   <div
     class="proc"
     role="progressbar"
-    :aria-label="`Progresso de ${title}`"
+    :aria-label="t('stage.progress', { title })"
     aria-valuemin="0"
     aria-valuemax="100"
     :aria-valuenow="Math.round(progress)"
@@ -14,15 +14,20 @@
       :class="{ 'is-now': i === now, 'is-done': progress >= (i + 1) * 25 }"
     >
       <span class="proc-fill" :style="{ transform: `scaleX(${fill(i).toFixed(2)})` }"></span>
-      <b>{{ name }}</b>
+      <b>{{ t(name) }}</b>
       <em class="tabular">{{
-        progress >= (i + 1) * 25 ? 'pronto' : i === now ? `${Math.round(fill(i) * 100)}%` : 'na fila'
+        progress >= (i + 1) * 25
+          ? t('stage.done')
+          : i === now
+            ? `${Math.round(fill(i) * 100)}%`
+            : t('stage.queued')
       }}</em>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+import { t } from '../../lib/i18n/index.ts';
 import { computed } from 'vue';
 import { STAGES } from '../../lib/status.ts';
 

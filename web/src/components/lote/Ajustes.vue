@@ -1,7 +1,7 @@
 <template>
-  <section class="panel ajustes" aria-label="Ajustes de exportação">
+  <section class="panel ajustes" :aria-label="t('batch.settings')">
     <div class="aj-group">
-      <span id="lbl-style" class="aj-label">Estilo da legenda</span>
+      <span id="lbl-style" class="aj-label">{{ t('settings.style') }}</span>
       <ChoiceGroup v-model="style" :options="STYLES" labelledby="lbl-style" variant="opts--swatch">
         <template #default="{ option }">
           <span class="sample" :class="`cap--${option.value}`"
@@ -11,19 +11,21 @@
       </ChoiceGroup>
     </div>
     <div class="aj-group">
-      <span id="lbl-zone" class="aj-label">Áreas cobertas pela plataforma</span>
+      <span id="lbl-zone" class="aj-label">{{ t('settings.zone') }}</span>
       <ChoiceGroup v-model="zone" :options="ZONE_OPTIONS" labelledby="lbl-zone" />
-      <ToggleControl v-model="guide">Mostrar guia nas prévias</ToggleControl>
+      <ToggleControl v-model="guide">{{ t('settings.guide') }}</ToggleControl>
     </div>
     <div class="aj-group">
-      <span id="lbl-fps" class="aj-label">Vídeo</span>
+      <span id="lbl-fps" class="aj-label">{{ t('settings.video') }}</span>
       <ChoiceGroup v-model="fps" :options="FPS" labelledby="lbl-fps" />
-      <span class="field-hint">Áudio nivelado em −14 LUFS.</span>
+      <span class="field-hint">{{ t('settings.loudness') }}</span>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue';
+import { t } from '../../lib/i18n/index.ts';
 import type { CaptionStyle, SafeZone } from '@shared/types.ts';
 import ChoiceGroup, { type ChoiceOption } from '../ui/ChoiceGroup.vue';
 import ToggleControl from '../ui/ToggleControl.vue';
@@ -33,11 +35,9 @@ const zone = defineModel<SafeZone>('zone', { required: true });
 const guide = defineModel<boolean>('guide', { required: true });
 const fps = defineModel<string>('fps', { required: true });
 
-const STYLES: ChoiceOption[] = [
-  { value: 'caixa', label: 'Caixa' },
-  { value: 'palavra', label: 'Palavra ativa' },
-  { value: 'contorno', label: 'Contorno' },
-];
+const STYLES = computed<ChoiceOption[]>(() =>
+  (['caixa', 'palavra', 'contorno'] as const).map((value) => ({ value, label: t(`style.${value}`) })),
+);
 const ZONE_OPTIONS: ChoiceOption[] = [
   { value: 'reels', label: 'Reels' },
   { value: 'tiktok', label: 'TikTok' },

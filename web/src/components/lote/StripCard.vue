@@ -5,7 +5,7 @@
       class="tick"
       role="checkbox"
       :aria-checked="!off"
-      :aria-label="`Incluir ${cut.code} no lote`"
+      :aria-label="t('strip.include', { code: cut.code })"
       @click="emit('toggle')"
     >
       <span class="tick-box" aria-hidden="true"></span>
@@ -51,7 +51,7 @@
           v-if="clipUrl"
           type="button"
           class="clip-play"
-          :aria-label="`Reproduzir ${cut.code}`"
+          :aria-label="t('strip.play', { code: cut.code })"
           @click="previewing = true"
         ></button>
       </template>
@@ -60,39 +60,45 @@
     </div>
     <div class="strip-info">
       <h3>
-        <span class="strip-code">{{ cut.code }}</span> {{ cut.title }}
+        <span class="strip-code">{{ cut.code }}</span> {{ cutTitle(cut.title) }}
       </h3>
       <p class="tabular">{{ tc(cut.start) }} → {{ tc(cut.end) }} · {{ dur(cut.end - cut.start) }}</p>
       <div class="strip-map" aria-hidden="true">
         <span :style="{ left: `${left}%`, width: `${width}%` }"></span>
       </div>
-      <p class="strip-legend">Legenda: “{{ line.join(' ') }}…”</p>
+      <p class="strip-legend">{{ t('strip.caption', { text: line.join(' ') }) }}</p>
     </div>
     <div class="strip-status">
-      <span v-if="off" class="cut-chip">fora do lote</span>
-      <span v-else-if="!clip" class="cut-chip cut-chip--ok">pronto para renderizar</span>
+      <span v-if="off" class="cut-chip">{{ t('strip.off') }}</span>
+      <span v-else-if="!clip" class="cut-chip cut-chip--ok">{{ t('strip.ready') }}</span>
       <template v-else-if="clip.state === 'rendering' || clip.state === 'queued'">
         <span class="cut-chip cut-chip--active tabular">{{
-          clip.state === 'queued' ? 'na fila' : `renderizando ${clip.pct}%`
+          clip.state === 'queued' ? t('strip.queued') : t('strip.pct', { pct: clip.pct })
         }}</span>
         <span
           class="strip-prog"
           role="progressbar"
-          :aria-label="`Renderizando ${cut.code}`"
+          :aria-label="t('strip.rendering', { code: cut.code })"
           aria-valuemin="0"
           aria-valuemax="100"
           :aria-valuenow="clip.pct"
           ><i :style="{ transform: `scaleX(${(clip.pct / 100).toFixed(2)})` }"></i
         ></span>
       </template>
-      <span v-else-if="clip.state === 'cancelled'" class="cut-chip">cancelado</span>
+      <span v-else-if="clip.state === 'cancelled'" class="cut-chip">{{ t('strip.cancelled') }}</span>
       <template v-else-if="clip.state === 'failed'">
-        <span class="cut-chip cut-chip--err">{{ clip.error ?? 'falhou ao gerar o clipe' }}</span>
-        <button type="button" class="btn btn-primary btn-sm" @click="emit('retry')">Tentar de novo</button>
+        <span class="cut-chip cut-chip--err">{{
+          clip.error ? serverMessage(clip.error) : t('strip.failed')
+        }}</span>
+        <button type="button" class="btn btn-primary btn-sm" @click="emit('retry')">
+          {{ t('common.tryAgain') }}
+        </button>
       </template>
       <template v-else>
-        <span class="cut-chip cut-chip--ok">{{ cut.code }}.mp4 pronto</span>
-        <a class="btn btn-secondary btn-sm" :href="clipUrl" :download="`${cut.code}.mp4`">Baixar clipe</a>
+        <span class="cut-chip cut-chip--ok">{{ t('strip.done', { code: cut.code }) }}</span>
+        <a class="btn btn-secondary btn-sm" :href="clipUrl" :download="`${cut.code}.mp4`">{{
+          t('strip.download')
+        }}</a>
       </template>
     </div>
   </li>
@@ -103,6 +109,9 @@ import { computed, ref } from 'vue';
 import type { CaptionStyle, Cue, Cut, RenderClip } from '@shared/types.ts';
 import { mediaUrl } from '../../api/http.ts';
 import { dur, tc } from '../../lib/format.ts';
+import { t } from '../../lib/i18n/index.ts';
+import { serverMessage } from '../../lib/i18n/server-text.ts';
+import { cutTitle } from '../../lib/status.ts';
 import type { ZoneDef } from '../../lib/zones.ts';
 
 const props = defineProps<{

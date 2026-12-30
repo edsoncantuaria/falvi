@@ -1,3 +1,5 @@
+import type { Params } from '@shared/i18n.ts';
+import { lang, t, type Key } from '../lib/i18n/index.ts';
 import { network } from '../state/network.ts';
 
 export class ApiError extends Error {
@@ -5,11 +7,25 @@ export class ApiError extends Error {
     readonly status: number,
     readonly code: string,
     message: string,
-    readonly fields: Record<string, string> = {},
+    /** Chaves do texto de cada campo recusado. */
+    readonly fields: Record<string, Key> = {},
+    readonly key?: Key,
+    readonly params?: Params,
   ) {
     super(message);
   }
 }
+
+/** O erro no idioma ativo: pela chave do servidor; sem chave, o texto alternativo. */
+export function errorText(error: unknown, fallback: Key): string {
+  if (!(error instanceof ApiError)) return t(fallback);
+  if (error.key) return t(error.key, error.params);
+  return lang.value === 'pt-BR' ? error.message : t(fallback);
+}
+
+/** Erro criado no próprio navegador: mensagem e chave são a mesma frase. */
+const local = (status: number, code: string, key: Key): ApiError =>
+  new ApiError(status, code, t(key), {}, key);
 
 /** Código local do envio cancelado pela própria pessoa: não é erro para exibir. */
 export const ABORTED = 'DEC-ABORT';
@@ -18,16 +34,31 @@ interface ErrorBody {
   error?: string;
   code?: string;
   fields?: Record<string, string>;
+  key?: string;
+  params?: Params;
+  fieldKeys?: Record<string, string>;
+}
+
+function fromBody(status: number, body: ErrorBody, fallback: Key): ApiError {
+  const fields = Object.fromEntries(
+    Object.keys(body.fields ?? {}).map((name): [string, Key] => {
+      const key = body.fieldKeys?.[name];
+      return [name, key ? (`api.${key}` as Key) : 'http.invalidField'];
+    }),
+  );
+  return new ApiError(
+    status,
+    body.code ?? 'DEC-500',
+    body.error ?? t(fallback),
+    fields,
+    body.key ? (`api.${body.key}` as Key) : body.error ? undefined : fallback,
+    body.params,
+  );
 }
 
 async function toError(res: Response): Promise<ApiError> {
   const body = (await res.json().catch(() => ({}))) as ErrorBody;
-  return new ApiError(
-    res.status,
-    body.code ?? 'DEC-500',
-    body.error ?? 'Algo deu errado. Tente de novo.',
-    body.fields ?? {},
-  );
+  return fromBody(res.status, body, 'http.generic');
 }
 
 async function request<T>(method: string, path: string, body?: unknown, signal?: AbortSignal): Promise<T> {
@@ -42,7 +73,7 @@ async function request<T>(method: string, path: string, body?: unknown, signal?:
     });
   } catch {
     if (!signal?.aborted) network.down = true;
-    throw new ApiError(0, 'DEC-0', 'Sem conexão com o servidor. Verifique sua rede e tente de novo.');
+    throw local(0, 'DEC-0', 'http.offline');
   }
   network.down = false;
   if (!res.ok) throw await toError(res);
@@ -101,14 +132,12 @@ export function uploadFile(
     xhr.upload.onprogress = (e): void => {
       if (e.lengthComputable) onProgress(e.loaded / e.total);
     };
-    xhr.onerror = (): void =>
-      reject(new ApiError(0, 'DEC-0', 'O envio foi interrompido. Verifique sua rede e tente de novo.'));
+    xhr.onerror = (): void => reject(local(0, 'DEC-0', 'http.uploadInterrupted'));
     xhr.onload = (): void => {
       if (xhr.status < 300) return resolve();
-      const body = safeParse(xhr.responseText);
-      reject(new ApiError(xhr.status, body.code ?? 'DEC-500', body.error ?? 'O envio falhou.'));
+      reject(fromBody(xhr.status, safeParse(xhr.responseText), 'http.uploadFailed'));
     };
-    xhr.onabort = (): void => reject(new ApiError(0, ABORTED, 'Envio cancelado.'));
+    xhr.onabort = (): void => reject(local(0, ABORTED, 'http.uploadCancelled'));
     signal?.addEventListener('abort', () => xhr.abort());
     xhr.send(file);
   });

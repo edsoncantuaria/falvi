@@ -1,5 +1,6 @@
 import { reactive } from 'vue';
-import { ABORTED, api, ApiError, uploadFile } from '../api/http.ts';
+import { ABORTED, api, ApiError, errorText, uploadFile } from '../api/http.ts';
+import { t } from '../lib/i18n/index.ts';
 import { refreshProjects } from './bench.ts';
 import { showToast } from './toast.ts';
 
@@ -13,9 +14,9 @@ export async function cancelProject(id: string): Promise<void> {
   controllers[id]?.abort();
   try {
     await api('POST', `/projects/${id}/cancel`);
-    showToast('Processamento cancelado. Dá para tentar de novo quando quiser.', 'warn');
+    showToast(t('upload.cancelled'), 'warn');
   } catch (error) {
-    showToast(error instanceof ApiError ? error.message : 'Não foi possível cancelar.', 'err');
+    showToast(errorText(error, 'upload.cancelFailed'), 'err');
   }
   await refreshProjects();
 }
@@ -46,10 +47,10 @@ export async function startUpload(input: NewVideo): Promise<void> {
   controllers[id] = controller;
   await refreshProjects();
   void uploadFile(`/projects/${id}/video`, input.file, (f) => (uploads[id] = f), controller.signal)
-    .then(() => showToast('Vídeo recebido. A transcrição entrou na fila.'))
+    .then(() => showToast(t('upload.received')))
     .catch((error: unknown) => {
       if (error instanceof ApiError && error.code === ABORTED) return;
-      showToast(error instanceof ApiError ? error.message : 'O envio falhou.', 'err');
+      showToast(errorText(error, 'http.uploadFailed'), 'err');
     })
     .finally(async () => {
       delete uploads[id];

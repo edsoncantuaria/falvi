@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { PASSWORD, register, uniqueEmail } from './support.ts';
+import { PT_BR, PASSWORD, register, uniqueEmail } from './support.ts';
+
+test.use({ storageState: PT_BR });
 
 interface Mail {
   to: string;
@@ -10,7 +12,7 @@ interface Mail {
 test('recuperação de senha por e-mail de uso único', async ({ page, browser }) => {
   const email = uniqueEmail('rec');
   await register(page, email);
-  await page.context().clearCookies();
+  await page.context().clearCookies({ name: 'falvi_session' });
 
   await page.goto('/recuperar');
   await page.getByLabel('E-mail cadastrado').fill(email);
@@ -28,7 +30,7 @@ test('recuperação de senha por e-mail de uso único', async ({ page, browser }
   await expect(page.getByText('Senha alterada')).toBeVisible();
 
   // o link não vale uma segunda vez
-  const second = await browser.newPage();
+  const second = await browser.newPage({ storageState: PT_BR });
   await second.goto(link ?? '');
   await second.getByLabel(/^Nova senha/).fill('terceira-senha-789');
   await second.getByRole('button', { name: 'Salvar nova senha' }).click();
@@ -45,7 +47,7 @@ test('recuperação de senha por e-mail de uso único', async ({ page, browser }
 test('login recusa senha errada e o formulário valida no cliente', async ({ page }) => {
   const email = uniqueEmail('login');
   await register(page, email);
-  await page.context().clearCookies();
+  await page.context().clearCookies({ name: 'falvi_session' });
 
   await page.goto('/entrar');
   await page.getByRole('button', { name: 'Entrar na bancada' }).click();

@@ -1,21 +1,21 @@
 <template>
   <div class="toast-region" role="status" aria-live="polite">
     <div
-      v-for="t in toasts"
-      :key="t.id"
+      v-for="item in toasts"
+      :key="item.id"
       class="toast"
-      :class="[{ 'is-open': t.open }, t.variant !== 'ok' ? `toast--${t.variant}` : '']"
+      :class="[{ 'is-open': item.open }, item.variant !== 'ok' ? `toast--${item.variant}` : '']"
     >
-      <span>{{ t.message }}</span>
-      <button v-if="t.action" type="button" class="toast-action" @click="run(t.id, t.action)">
-        {{ t.action.label }}
+      <span>{{ item.message }}</span>
+      <button v-if="item.action" type="button" class="toast-action" @click="run(item.id, item.action)">
+        {{ item.action.label }}
       </button>
       <button
-        v-if="t.variant === 'err'"
+        v-if="item.variant === 'err'"
         type="button"
         class="toast-close"
-        aria-label="Fechar aviso"
-        @click="dismissToast(t.id)"
+        :aria-label="t('toast.close')"
+        @click="dismissToast(item.id)"
       >
         <Icon name="cross-2" />
       </button>
@@ -24,6 +24,7 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '../../lib/i18n/index.ts';
 import Icon from './Icon.vue';
 import { dismissToast, toasts, type ToastAction } from '../../state/toast.ts';
 

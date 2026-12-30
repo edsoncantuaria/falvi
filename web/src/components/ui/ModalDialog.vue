@@ -14,7 +14,12 @@
         <div ref="box" class="modal-box">
           <div class="modal-head">
             <h2 :id="titleId" class="modal-title">{{ title }}</h2>
-            <button type="button" class="btn btn-ghost btn-icon" aria-label="Fechar" @click="emit('close')">
+            <button
+              type="button"
+              class="btn btn-ghost btn-icon"
+              :aria-label="t('common.close')"
+              @click="emit('close')"
+            >
               <Icon name="cross-2" :size="18" />
             </button>
           </div>
@@ -26,6 +31,7 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '../../lib/i18n/index.ts';
 import { nextTick, onBeforeUnmount, ref, watch } from 'vue';
 import { lockScroll } from '../../lib/scroll-lock.ts';
 import Icon from './Icon.vue';

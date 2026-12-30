@@ -1,18 +1,14 @@
 <template>
-  <StateCard
-    v-if="!project"
-    title="Nenhum vídeo aberto"
-    text="Abra um vídeo na ingestão para montar o lote 9:16."
-  >
+  <StateCard v-if="!project" :title="t('batch.noVideoTitle')" :text="t('batch.noVideoText')">
     <button type="button" class="btn btn-primary" @click="router.push('/app/projetos')">
-      Ir para a ingestão
+      {{ t('common.goIngest') }}
     </button>
   </StateCard>
   <section v-else class="app-view is-active" aria-labelledby="export-heading">
     <div class="view-header">
       <div>
-        <h1 id="export-heading">Lote 9:16</h1>
-        <p class="view-sub">Só o que foi aprovado na bancada entra na folha.</p>
+        <h1 id="export-heading">{{ t('batch.title') }}</h1>
+        <p class="view-sub">{{ t('batch.sub') }}</p>
       </div>
     </div>
 
@@ -20,22 +16,20 @@
       v-if="outcome"
       class="done"
       :tone="outcome.cancelled ? undefined : outcome.failed ? 'err' : 'ok'"
-      :title="outcome.cancelled ? 'Lote cancelado' : outcome.failed ? 'Lote com falha' : 'Lote renderizado'"
+      :title="t(outcome.cancelled ? 'batch.cancelled' : outcome.failed ? 'batch.failed' : 'batch.done')"
       :text="outcome.text"
     >
       <button v-if="canResume" type="button" class="btn btn-primary btn-sm" @click="resume">
-        Retomar lote
+        {{ t('batch.resume') }}
       </button>
     </StateCard>
 
     <div class="batch">
       <section class="panel folha" aria-labelledby="folha-title">
         <header class="folha-head">
-          <h2 id="folha-title">Folha de cortes</h2>
-          <InfoPopover label="Como ler a folha" left>
-            Uma tira por clipe, na ordem do vídeo. A barra mostra onde o corte está na gravação. A parte
-            hachurada da prévia é o que o app da plataforma cobre com abas, botões e descrição: mantenha rosto
-            e legenda fora dela.
+          <h2 id="folha-title">{{ t('batch.sheet') }}</h2>
+          <InfoPopover :label="t('batch.sheetHelpLabel')" left>
+            {{ t('batch.sheetHelp') }}
           </InfoPopover>
           <ToggleControl
             kind="checkbox"
@@ -43,20 +37,14 @@
             :mixed="chosen.length > 0 && chosen.length < approved.length"
             @update:model-value="selectAll"
           >
-            Selecionar todos
+            {{ t('batch.all') }}
           </ToggleControl>
-          <strong class="tabular"
-            >{{ chosen.length }} {{ chosen.length === 1 ? 'clipe' : 'clipes' }} · {{ tc(total) }}</strong
-          >
+          <strong class="tabular">{{ tn('batch.count', chosen.length, { time: tc(total) }) }}</strong>
         </header>
         <ul class="strips">
-          <StateCard
-            v-if="!approved.length"
-            title="Nenhum corte aprovado ainda"
-            text="Aprove um corte na bancada para montar o lote."
-          >
+          <StateCard v-if="!approved.length" :title="t('batch.emptyTitle')" :text="t('batch.emptyText')">
             <button type="button" class="btn btn-primary btn-sm" @click="router.push('/app/bancada')">
-              Voltar à bancada
+              {{ t('batch.back') }}
             </button>
           </StateCard>
           <StripCard
@@ -77,17 +65,13 @@
           />
         </ul>
         <p class="safe-note">
-          {{
-            settings.guide
-              ? `Hachurado: onde o ${ZONES[settings.zone].name} cobre o vídeo com abas, botões laterais e descrição (medidas aproximadas). A legenda fica fora.`
-              : ''
-          }}
+          {{ settings.guide ? t('batch.safe', { app: ZONES[settings.zone].name }) : '' }}
         </p>
       </section>
 
       <div class="side">
         <button type="button" class="btn btn-secondary" @click="ajustesOpen = true">
-          Ajustes de exportação
+          {{ t('batch.settings') }}
         </button>
         <Romaneio
           :n="chosen.length"
@@ -112,7 +96,7 @@
 
     <ModalDialog
       :open="ajustesOpen"
-      title="Ajustes de exportação"
+      :title="t('batch.settings')"
       title-id="ajustes-title"
       top
       @close="ajustesOpen = false"
@@ -124,24 +108,22 @@
         v-model:fps="settings.fps"
       />
       <div class="modal-actions">
-        <button type="button" class="btn btn-primary" @click="ajustesOpen = false">Aplicar ajustes</button>
+        <button type="button" class="btn btn-primary" @click="ajustesOpen = false">
+          {{ t('batch.apply') }}
+        </button>
       </div>
     </ModalDialog>
 
-    <ModalDialog
-      :open="cliOpen"
-      title="Render por linha de comando"
-      title-id="cli-title"
-      @close="cliOpen = false"
-    >
+    <ModalDialog :open="cliOpen" :title="t('batch.cliTitle')" title-id="cli-title" @close="cliOpen = false">
       <p class="modal-body">
-        Para quem automatiza o lote fora do navegador: baixe o ZIP “Só legendas e tempos”, extraia o
-        cortes.csv e rode no servidor do Falvi.
+        {{ t('batch.cliText') }}
       </p>
-      <pre class="cli-code" tabindex="0" aria-label="Comando">{{ cliCommand }}</pre>
+      <pre class="cli-code" tabindex="0" :aria-label="t('batch.command')">{{ cliCommand }}</pre>
       <div class="modal-actions">
-        <button type="button" class="btn btn-secondary" @click="cliOpen = false">Fechar</button>
-        <button type="button" class="btn btn-secondary" @click="copyCli">Copiar comando</button>
+        <button type="button" class="btn btn-secondary" @click="cliOpen = false">
+          {{ t('common.close') }}
+        </button>
+        <button type="button" class="btn btn-secondary" @click="copyCli">{{ t('batch.copyCommand') }}</button>
       </div>
     </ModalDialog>
   </section>
@@ -151,7 +133,8 @@
 import { computed, onMounted, reactive, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import type { CaptionStyle, SafeZone } from '@shared/types.ts';
-import { api, ApiError } from '../api/http.ts';
+import { api, errorText } from '../api/http.ts';
+import { t, tn } from '../lib/i18n/index.ts';
 import Ajustes from '../components/lote/Ajustes.vue';
 import Romaneio from '../components/lote/Romaneio.vue';
 import StripCard from '../components/lote/StripCard.vue';
@@ -196,7 +179,7 @@ const cliCommand = computed(
 
 const status = computed(() => {
   const clip = job.value?.clips.find((c) => c.state === 'rendering');
-  return running.value && clip ? `Renderizando ${clip.code} · 1080×1920 · ${settings.fps} fps` : '';
+  return running.value && clip ? t('batch.rendering', { code: clip.code, fps: settings.fps }) : '';
 });
 
 const outcome = computed(() => {
@@ -207,7 +190,7 @@ const outcome = computed(() => {
     return {
       failed: false,
       cancelled: true,
-      text: `${done} de ${j.clips.length} clipes já saíram. Retome para renderizar só os que faltam; o ZIP é gerado quando todos terminam.`,
+      text: t('batch.cancelledText', { done, total: j.clips.length }),
     };
   }
   const failed = j.clips.filter((c) => c.state === 'failed');
@@ -215,12 +198,16 @@ const outcome = computed(() => {
     return {
       failed: false,
       cancelled: false,
-      text: `${j.clips.length} clipes em 1080×1920 · ${j.settings.fps} fps com legendas. O ZIP foi baixado com os mp4, srt, vtt, edl e csv.`,
+      text: t('batch.doneText', { total: j.clips.length, fps: j.settings.fps }),
     };
   return {
     failed: true,
     cancelled: false,
-    text: `${j.clips.length - failed.length} de ${j.clips.length} clipes prontos. ${failed.map((c) => c.code).join(', ')} falhou: use “Tentar de novo” na tira. O ZIP só é gerado com todos os clipes.`,
+    text: t('batch.failedText', {
+      done: j.clips.length - failed.length,
+      total: j.clips.length,
+      codes: failed.map((c) => c.code).join(', '),
+    }),
   };
 });
 
@@ -240,12 +227,10 @@ watch(
 onMounted(() => {
   if (pending.value.length) {
     const codes = pending.value.map((c) => c.code).join(', ');
-    const one = pending.value.length === 1;
-    showToast(
-      `${codes} ${one ? 'ainda espera' : 'ainda esperam'} revisão e não ${one ? 'entra' : 'entram'} no lote.`,
-      'warn',
-      { label: 'Revisar', onClick: review },
-    );
+    showToast(tn('batch.waiting', pending.value.length, { codes }), 'warn', {
+      label: t('batch.review'),
+      onClick: review,
+    });
   }
 });
 
@@ -277,24 +262,24 @@ async function createReviewLink(): Promise<void> {
     reviewUrl.value = (await api<{ url: string }>('POST', `/projects/${project.value?.id}/review-link`)).url;
     reviewActive.value = true;
   } catch (error) {
-    showToast(error instanceof ApiError ? error.message : 'Não foi possível criar o link.', 'err');
+    showToast(errorText(error, 'batch.linkFailed'), 'err');
   }
 }
 
 function revokeLink(): void {
   confirmDialog({
-    title: 'Revogar o link de revisão?',
-    message: 'Quem tem o link perde o acesso na hora. É possível criar um link novo depois.',
-    confirmLabel: 'Revogar link',
+    title: t('batch.revokeTitle'),
+    message: t('batch.revokeText'),
+    confirmLabel: t('batch.revoke'),
     danger: true,
     onConfirm: async () => {
       try {
         await api('DELETE', `/projects/${project.value?.id}/review-link`);
         reviewUrl.value = '';
         reviewActive.value = false;
-        showToast('Link revogado.', 'warn');
+        showToast(t('batch.revoked'), 'warn');
       } catch (error) {
-        showToast(error instanceof ApiError ? error.message : 'Não foi possível revogar o link.', 'err');
+        showToast(errorText(error, 'batch.revokeFailed'), 'err');
       }
     },
   });
@@ -305,17 +290,17 @@ async function copy(text: string, message: string): Promise<void> {
     await navigator.clipboard.writeText(text);
     showToast(message);
   } catch {
-    showToast('O navegador não deixou copiar. Selecione o texto e copie com Ctrl+C.', 'warn');
+    showToast(t('batch.copyDenied'), 'warn');
   }
 }
-const copyReview = (): Promise<void> => copy(reviewUrl.value, 'Link de revisão copiado.');
-const copyCli = (): Promise<void> => copy(cliCommand.value.replace(/\\\n\s*/g, ''), 'Comando copiado.');
+const copyReview = (): Promise<void> => copy(reviewUrl.value, t('batch.linkCopied'));
+const copyCli = (): Promise<void> => copy(cliCommand.value.replace(/\\\n\s*/g, ''), t('batch.commandCopied'));
 
 function downloadText(): void {
   const link = document.createElement('a');
   link.href = `/api/projects/${project.value?.id}/export/text?cuts=${chosen.value.map((c) => c.id).join(',')}`;
   link.download = 'falvi-legendas-e-tempos.zip';
   link.click();
-  showToast('Legendas e tempos baixados.');
+  showToast(t('batch.textDownloaded'));
 }
 </script>

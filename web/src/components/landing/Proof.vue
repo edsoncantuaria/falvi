@@ -1,12 +1,12 @@
 <template>
   <div class="proof">
     <div class="proof-head">
-      <h2 class="proof-title">Folha de decupagem</h2>
-      <p class="proof-tag">Exemplo com fala fictícia · trecho de {{ tc(run.durationS) }}</p>
+      <h2 class="proof-title">{{ t('landing.proofTitle') }}</h2>
+      <p class="proof-tag">{{ t('landing.proofTag', { time: tc(run.durationS) }) }}</p>
     </div>
 
     <div class="proof-body">
-      <ol class="folha-cortes" aria-label="Cortes sugeridos">
+      <ol class="folha-cortes" :aria-label="t('landing.proofList')">
         <li v-for="(c, i) in rows" :key="c.start">
           <button
             type="button"
@@ -18,7 +18,7 @@
             <b class="tabular">{{ String(i + 1).padStart(2, '0') }}</b>
             <span class="folha-tempo tabular">{{ tc(c.start) }}–{{ tc(c.end) }}</span>
             <span class="cut-chip" :class="c.ready ? 'cut-chip--ok' : 'cut-chip--warn'">{{
-              c.ready ? 'pronto' : 'revisar'
+              t(c.ready ? 'landing.proofReady' : 'landing.proofReview')
             }}</span>
             <span class="folha-frase">{{ c.phrase }}</span>
           </button>
@@ -31,7 +31,7 @@
             <img
               :key="current"
               :src="frame.src"
-              :alt="frame.alt"
+              :alt="t(frame.altKey)"
               width="1280"
               height="720"
               :style="{ transform: `translateX(${-frame.speaker * 100}%)`, width: `${100 / FRAME_RATIO}%` }"
@@ -48,7 +48,7 @@
             </span>
           </p>
         </div>
-        <figcaption>Saída 9:16 · C0{{ current + 1 }}</figcaption>
+        <figcaption>{{ t('landing.proofOutput', { n: current + 1 }) }}</figcaption>
       </figure>
     </div>
 
@@ -56,7 +56,7 @@
       <button
         type="button"
         class="btn btn-icon"
-        :aria-label="playing ? 'Pausar a demonstração' : 'Reproduzir a demonstração'"
+        :aria-label="t(playing ? 'landing.proofPause' : 'landing.proofPlay')"
         @click="playing ? halt() : play()"
       >
         <PlayMorph :playing="playing" />
@@ -64,11 +64,11 @@
       <RangeField
         v-model="pause"
         class="proof-pause"
-        label="Pausa que separa falas"
+        :label="t('landing.proofRange')"
         :min="0.4"
         :max="2"
         :step="0.2"
-        :format="(v: number) => `${v.toFixed(1).replace('.', ',')} s`"
+        :format="(v: number) => `${decimal(v, 1)} s`"
       />
     </div>
   </div>
@@ -77,7 +77,8 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue';
 import { FRAME_RATIO } from '@shared/limits.ts';
-import { tc } from '../../lib/format.ts';
+import { decimal, tc } from '../../lib/format.ts';
+import { t } from '../../lib/i18n/index.ts';
 import { PROOF_FRAMES, runProof } from '../../lib/proof.ts';
 import PlayMorph from '../ui/PlayMorph.vue';
 import RangeField from '../ui/RangeField.vue';

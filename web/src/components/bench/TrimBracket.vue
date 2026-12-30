@@ -34,6 +34,8 @@ import { bench } from '../../state/bench.ts';
 import { trim } from '../../state/cut-actions.ts';
 import { showToast } from '../../state/toast.ts';
 import { tc } from '../../lib/format.ts';
+import { t } from '../../lib/i18n/index.ts';
+import { serverMessage } from '../../lib/i18n/server-text.ts';
 import type { PieceItem } from '../../lib/partitura.ts';
 
 const props = defineProps<{ item: PieceItem; cut: Cut; body: HTMLElement | null }>();
@@ -46,11 +48,11 @@ const from = computed(() => clamp01((props.cut.start - props.item.start) / lengt
 const to = computed(() => clamp01((props.cut.end - props.item.start) / length.value) * 100);
 
 function slider(edge: 'start' | 'end'): Record<string, string | number> {
-  const label = edge === 'start' ? 'Entrada' : 'Saída';
+  const label = t(edge === 'start' ? 'trim.in' : 'trim.out');
   return {
     role: 'slider',
     'data-trim': edge,
-    'aria-label': `${label} de ${props.cut.code}`,
+    'aria-label': t('trim.label', { edge: label, code: props.cut.code }),
     'aria-valuemin': 0,
     'aria-valuemax': Math.round(bench.project?.durationS ?? 0),
     'aria-valuenow': Math.round(props.cut[edge]),
@@ -72,7 +74,7 @@ function drag(edge: 'start' | 'end', e: PointerEvent): void {
   const stop = (): void => {
     window.removeEventListener('pointermove', move);
     window.removeEventListener('pointerup', stop);
-    if (refused) showToast(refused, 'err');
+    if (refused) showToast(serverMessage(refused), 'err');
   };
   window.addEventListener('pointermove', move);
   window.addEventListener('pointerup', stop);
@@ -87,6 +89,6 @@ function key(edge: 'start' | 'end', e: KeyboardEvent): void {
     edge,
     props.cut[edge] + dir * (e.shiftKey ? BIG_STEP_SECONDS : STEP_SECONDS),
   );
-  if (problem) showToast(problem, 'err');
+  if (problem) showToast(serverMessage(problem), 'err');
 }
 </script>

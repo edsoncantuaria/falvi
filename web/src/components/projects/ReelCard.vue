@@ -2,7 +2,7 @@
   <article class="reel" :class="{ 'reel--busy': busy, 'reel--failed': failed }">
     <div class="reel-poster">
       <img v-if="poster" :src="poster" alt="" loading="lazy" />
-      <span v-else>sem quadro</span>
+      <span v-else>{{ t('reel.noFrame') }}</span>
     </div>
     <div class="reel-main">
       <div class="reel-head">
@@ -11,9 +11,9 @@
       </div>
       <p class="reel-meta tabular">{{ meta }}</p>
       <ProcessingSteps v-if="busy" :progress="progress" :title="project.title" />
-      <p v-else-if="cancelled" class="reel-meta">Processamento cancelado. Nenhum minuto foi cobrado.</p>
+      <p v-else-if="cancelled" class="reel-meta">{{ t('reel.cancelledNote') }}</p>
       <p v-else-if="failed" class="reel-error" role="alert">
-        {{ project.errorMessage }} <span class="tabular">({{ project.errorCode }})</span>
+        {{ serverMessage(project.errorMessage ?? '') }} <span class="tabular">({{ project.errorCode }})</span>
       </p>
       <div v-else class="cut-map" aria-hidden="true">
         <span
@@ -26,23 +26,23 @@
     </div>
     <div class="reel-actions">
       <button v-if="busy" type="button" class="btn btn-secondary btn-sm" @click="emit('cancel')">
-        Cancelar
+        {{ t('common.cancel') }}
       </button>
       <button v-else-if="failed" type="button" class="btn btn-secondary btn-sm" @click="emit('retry')">
-        Tentar de novo
+        {{ t('common.tryAgain') }}
       </button>
       <button v-else type="button" class="btn btn-secondary btn-sm" @click="emit('open')">
-        Abrir bancada
+        {{ t('common.openBench') }}
       </button>
-      <MenuButton :label="`Mais ações para ${project.title}`" trigger-class="btn btn-ghost btn-icon">
+      <MenuButton :label="t('reel.more', { title: project.title })" trigger-class="btn btn-ghost btn-icon">
         <template v-if="!busy && !failed">
           <button type="button" class="menu-item" role="menuitem" @click="emit('batch')">
-            Ir para o lote
+            {{ t('reel.toBatch') }}
           </button>
           <div class="menu-sep"></div>
         </template>
         <button type="button" class="menu-item menu-item--danger" role="menuitem" @click="emit('delete')">
-          Excluir projeto
+          {{ t('reel.delete') }}
         </button>
       </MenuButton>
     </div>
@@ -54,6 +54,8 @@ import { computed } from 'vue';
 import type { ProjectSummary } from '@shared/types.ts';
 import { mediaUrl } from '../../api/http.ts';
 import { tc } from '../../lib/format.ts';
+import { lang, t } from '../../lib/i18n/index.ts';
+import { serverMessage } from '../../lib/i18n/server-text.ts';
 import { STAGES, projectChip } from '../../lib/status.ts';
 import { uploads } from '../../state/uploads.ts';
 import MenuButton from '../ui/MenuButton.vue';
@@ -74,19 +76,20 @@ const poster = computed(() =>
     ? mediaUrl(`/projects/${props.project.id}/thumb?t=${Math.floor(props.project.durationS * 0.3)}`)
     : '',
 );
-const label = computed(() =>
-  busy.value
-    ? `${STAGES[Math.min(3, Math.floor(progress.value / 25))]?.toLowerCase()} ${Math.round(progress.value)}%`
-    : cancelled.value
-      ? 'cancelado'
-      : props.project.status,
-);
+const label = computed(() => {
+  if (busy.value) {
+    const stage = STAGES[Math.min(3, Math.floor(progress.value / 25))] ?? STAGES[0];
+    return `${t(stage).toLowerCase()} ${Math.round(progress.value)}%`;
+  }
+  return cancelled.value ? t('reel.cancelled') : t(`projectStatus.${props.project.status}`);
+});
 const meta = computed(() => {
   const p = props.project;
-  const duration = p.durationS ? tc(p.durationS) : 'lendo…';
-  if (busy.value) return `${p.file} · ${duration} · os cortes aparecem aqui quando a transcrição terminar`;
+  const duration = p.durationS ? tc(p.durationS) : t('reel.reading');
+  if (busy.value) return t('reel.busyMeta', { file: p.file, duration });
   if (failed.value) return p.file;
-  const ai = p.aiTokens ? ` · IA: ${p.aiTokens.toLocaleString('pt-BR')} tokens` : '';
-  return `${p.file} · ${duration} · ${p.minutes} min · ${p.cutsOk} de ${p.cutsTotal} cortes aprovados${ai}`;
+  const ai = p.aiTokens ? t('reel.ai', { tokens: p.aiTokens.toLocaleString(lang.value) }) : '';
+  const numbers = { file: p.file, duration, minutes: p.minutes, ok: p.cutsOk, total: p.cutsTotal };
+  return `${t('reel.meta', numbers)}${ai}`;
 });
 </script>

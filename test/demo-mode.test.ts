@@ -11,14 +11,17 @@ describe('aviso de pagamento de demonstração', () => {
     expect(isTestPayment('stripe', 'sk_test_abc')).toBe(true);
     expect(isTestPayment('stripe', 'sk_live_abc')).toBe(false);
     expect(isTestPayment('mercadopago', 'sk_test_abc')).toBe(false);
+    expect(isTestPayment('mercadopago', undefined, 'TEST-123')).toBe(true);
+    expect(isTestPayment('mercadopago', 'sk_test_abc', 'APP_USR-123')).toBe(false);
     expect(isTestPayment(null, 'sk_test_abc')).toBe(false);
     expect(isTestPayment('fake', undefined)).toBe(true);
   });
 
-  it('escolhe o idioma do navegador, com pt-BR como padrão', () => {
+  it('segue o idioma do app, com inglês como padrão', () => {
     expect(testPaymentText('en-US').title).toBe('Demo payment');
     expect(testPaymentText('es-AR').title).toBe('Pago de demostración');
-    expect(testPaymentText('fr-FR').title).toBe('Pagamento de demonstração');
+    expect(testPaymentText('pt-BR').title).toBe('Pagamento de demonstração');
+    expect(testPaymentText('fr-FR').title).toBe('Demo payment');
   });
 });
 

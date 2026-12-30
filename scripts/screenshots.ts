@@ -2,6 +2,7 @@ import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from '@playwright/test';
 import { SCREENS, WIDTHS, openScreen, seedAccount } from '../e2e/tour.ts';
+import { PT_BR } from '../e2e/support.ts';
 import { withShowcaseServer } from './showcase-server.ts';
 
 /** Percorre as telas nas 4 larguras e grava capturas/<tela>-<largura>.png, subindo o próprio servidor. */
@@ -11,7 +12,7 @@ mkdirSync(out, { recursive: true });
 await withShowcaseServer(8872, async (base) => {
   const browser = await chromium.launch();
   const seeded = await seedAccount(browser, base);
-  const guest = await browser.newContext({ baseURL: base, locale: 'pt-BR' });
+  const guest = await browser.newContext({ baseURL: base, locale: 'pt-BR', storageState: PT_BR });
   const screens = [
     ...SCREENS,
     { name: 'revisao', path: seeded.reviewPath, account: false, ready: '.review-cut' },

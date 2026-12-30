@@ -1,52 +1,66 @@
 <template>
-  <AuthLayout title="Você foi convidado para uma bancada de cortes.">
-    <StateCard v-if="missing" tone="err" title="Convite indisponível" :text="missing" />
+  <AuthLayout title="invite.title">
+    <StateCard
+      v-if="missing"
+      tone="err"
+      :title="t('invite.unavailable')"
+      :text="errorText(missing, 'invite.openFailed')"
+    />
     <form v-else class="auth-panel is-active" novalidate @submit.prevent="submit">
       <p class="field-hint">
-        {{ info ? `Convite de ${info.workspace} para ${info.email}.` : 'Carregando convite…' }}
+        {{ info ? t('invite.info', { ...info }) : t('invite.loading') }}
       </p>
-      <TextField id="inv-name" v-model="name" label="Seu nome" autocomplete="name" :error="errors.name" />
+      <TextField
+        id="inv-name"
+        v-model="name"
+        :label="t('invite.name')"
+        autocomplete="name"
+        :error="errors.name && t(errors.name)"
+      />
       <TextField
         id="inv-pass"
         v-model="password"
-        label="Crie uma senha (mín. 8 caracteres e 1 número)"
+        :label="t('invite.password')"
         type="password"
         autocomplete="new-password"
-        :error="errors.password"
+        :error="errors.password && t(errors.password)"
       />
-      <p v-if="failure" class="field-error is-visible" role="alert">{{ failure }}</p>
+      <p v-if="failure" class="field-error is-visible" role="alert">
+        {{ errorText(failure, 'invite.joinFailed') }}
+      </p>
       <button type="submit" class="btn btn-primary btn-block" :disabled="busy || !info">
-        Entrar na equipe
+        {{ t('invite.join') }}
       </button>
     </form>
   </AuthLayout>
 </template>
 
 <script setup lang="ts">
-import { onMounted, reactive, ref } from 'vue';
+import { onMounted, reactive, ref, shallowRef } from 'vue';
 import { useRouter } from 'vue-router';
-import { api, ApiError } from '../api/http.ts';
+import { api, errorText } from '../api/http.ts';
+import { t } from '../lib/i18n/index.ts';
 import AuthLayout from '../components/auth/AuthLayout.vue';
 import StateCard from '../components/ui/StateCard.vue';
 import TextField from '../components/ui/TextField.vue';
-import { checkName, checkNewPassword, hasErrors } from '../lib/validate.ts';
+import { checkName, checkNewPassword, hasErrors, type FieldError } from '../lib/validate.ts';
 import { loadMe } from '../state/session.ts';
 
 const props = defineProps<{ token: string }>();
 const router = useRouter();
 const info = ref<{ email: string; workspace: string } | null>(null);
-const missing = ref('');
+const missing = shallowRef<unknown>(null);
 const name = ref('');
 const password = ref('');
-const failure = ref('');
+const failure = shallowRef<unknown>(null);
 const busy = ref(false);
-const errors = reactive({ name: '', password: '' });
+const errors = reactive<{ name: FieldError; password: FieldError }>({ name: '', password: '' });
 
 onMounted(async () => {
   try {
     info.value = await api('GET', `/invites/${props.token}`);
   } catch (e) {
-    missing.value = e instanceof ApiError ? e.message : 'Não foi possível abrir o convite.';
+    missing.value = e;
   }
 });
 
@@ -59,7 +73,7 @@ async function submit(): Promise<void> {
     await loadMe();
     await router.push('/app/projetos');
   } catch (e) {
-    failure.value = e instanceof ApiError ? e.message : 'Não foi possível entrar na equipe agora.';
+    failure.value = e;
   } finally {
     busy.value = false;
   }

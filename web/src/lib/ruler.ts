@@ -19,6 +19,8 @@ export interface RulerLayout {
   ticks: RulerTick[];
 }
 
+import { t, tn } from './i18n/index.ts';
+
 const STEPS = [50, 100, 150, 200, 300];
 const MAX_TICKS = 8;
 /** Distância mínima, em % da régua, entre o texto de uma marca e o de "hoje" ou do fim. */
@@ -32,7 +34,7 @@ function groupUsed(used: { title: string; minutes: number }[]): { label: string;
     .map((g) => ({ label: g.title, minutes: g.minutes }));
   if (rest.length)
     groups.push({
-      label: rest.length === 1 ? (rest[0]?.title ?? '') : `Outros ${rest.length} projetos`,
+      label: rest.length === 1 ? (rest[0]?.title ?? '') : tn('ruler.others', rest.length),
       minutes: rest.reduce((n, r) => n + r.minutes, 0),
     });
   return groups;
@@ -54,8 +56,8 @@ export function rulerLayout(
     minutes: g.minutes,
     width: share(g.minutes),
   }));
-  segments.push({ key: 'free', label: 'Livres hoje', minutes: free, width: share(free) });
-  segments.push({ key: 'new', label: 'Bloco novo', minutes: add, width: share(add) });
+  segments.push({ key: 'free', label: t('ruler.free'), minutes: free, width: share(free) });
+  segments.push({ key: 'new', label: t('ruler.new'), minutes: add, width: share(add) });
 
   const step = STEPS.find((s) => total / s <= MAX_TICKS) ?? 300;
   const ticks: RulerTick[] = [];
@@ -64,7 +66,7 @@ export function rulerLayout(
     Math.abs(share(at) - share(cycle)) < MIN_TICK_GAP || Math.abs(share(at) - 100) < MIN_TICK_GAP;
   for (let at = 0; at < total; at += step)
     if (at === 0 || !crowded(at)) ticks.push({ at, left: share(at), kind: 'plain', label: String(at) });
-  ticks.push({ at: cycle, left: share(cycle), kind: 'now', label: `hoje ${cycle}` });
+  ticks.push({ at: cycle, left: share(cycle), kind: 'now', label: t('ruler.today', { n: cycle }) });
   ticks.push({ at: total, left: 100, kind: 'end', label: `${total} min` });
   return { total, cycle, segments, ticks };
 }

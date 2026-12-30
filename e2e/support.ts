@@ -1,6 +1,24 @@
 import { expect, type Page } from '@playwright/test';
 
 export const PASSWORD = 'senha-forte-123';
+
+/** Cookie do idioma salvo. Os testes das telas em português partem dele; sem ele o app abre em inglês. */
+export const langState = (value: 'en' | 'pt-BR' | 'es') => ({
+  cookies: [
+    {
+      name: 'falvi_lang',
+      value,
+      domain: 'localhost',
+      path: '/',
+      expires: -1,
+      httpOnly: false,
+      secure: false,
+      sameSite: 'Lax' as const,
+    },
+  ],
+  origins: [],
+});
+export const PT_BR = langState('pt-BR');
 export const uniqueEmail = (tag: string): string => `${tag}-${Date.now()}@exemplo.test`;
 
 export async function register(page: Page, email: string, name = 'Estúdio Maré'): Promise<void> {

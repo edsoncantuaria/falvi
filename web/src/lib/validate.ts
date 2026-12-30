@@ -1,19 +1,21 @@
+import type { Key } from './i18n/index.ts';
+
 /** Validação do cliente: espelha o servidor (que é quem decide) para o erro aparecer ao lado do campo, sem ida à rede. */
 const EMAIL = /^\S+@\S+\.\S+$/;
 
-export const checkEmail = (value: string): string =>
-  EMAIL.test(value.trim()) ? '' : 'Informe um e-mail válido.';
+/** Chave do texto a mostrar; vazio quando o campo está certo. */
+export type FieldError = Key | '';
 
-export const checkName = (value: string): string =>
-  value.trim().length >= 2 ? '' : 'Informe pelo menos 2 caracteres.';
+export const checkEmail = (value: string): FieldError => (EMAIL.test(value.trim()) ? '' : 'valid.email');
 
-export function checkNewPassword(value: string): string {
-  if (value.length < 8) return 'A senha precisa ter pelo menos 8 caracteres.';
-  return /\d/.test(value) ? '' : 'A senha precisa ter pelo menos 1 número.';
+export const checkName = (value: string): FieldError => (value.trim().length >= 2 ? '' : 'valid.name');
+
+export function checkNewPassword(value: string): FieldError {
+  if (value.length < 8) return 'valid.passwordShort';
+  return /\d/.test(value) ? '' : 'valid.passwordDigit';
 }
 
-export const checkTitle = (value: string): string =>
-  value.trim().length >= 4 ? '' : 'Informe um título com pelo menos 4 caracteres.';
+export const checkTitle = (value: string): FieldError => (value.trim().length >= 4 ? '' : 'valid.title');
 
 export type Errors<T extends string> = Partial<Record<T, string>>;
 

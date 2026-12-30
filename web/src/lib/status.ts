@@ -1,4 +1,5 @@
 import type { CutStatus, ProjectStatus } from '@shared/types.ts';
+import { t } from './i18n/index.ts';
 
 export const cutChip: Record<CutStatus, string> = {
   aprovado: 'cut-chip--ok',
@@ -16,4 +17,7 @@ export const projectChip: Record<ProjectStatus, string> = {
   falhou: 'cut-chip--err',
 };
 
-export const STAGES = ['Envio', 'Áudio extraído', 'Transcrição', 'Cortes sugeridos'] as const;
+export const STAGES = ['stage.upload', 'stage.audio', 'stage.transcript', 'stage.cuts'] as const;
+
+/** O título que o servidor dá ao corte criado à mão aparece no idioma ativo; os outros são do usuário. */
+export const cutTitle = (title: string): string => (title === 'Corte manual' ? t('cut.manualTitle') : title);

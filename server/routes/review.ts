@@ -5,7 +5,7 @@ import { hashToken, newToken } from '../auth/crypto.ts';
 import { limits, rateLimit } from '../auth/rate-limit.ts';
 import * as projects from '../db/projects.ts';
 import type { Deps } from '../deps.ts';
-import { HttpError, appUrl, readBody, type Env } from '../http.ts';
+import { HttpError, errorBody, appUrl, readBody, type Env } from '../http.ts';
 import { thumbNameAt } from '../services/previews.ts';
 import { serveFile } from '../services/serve-file.ts';
 import { ProjectFiles } from '../services/storage.ts';
@@ -106,7 +106,7 @@ export function reviewRoutes(deps: Deps): Hono<Env> {
     );
     return name
       ? serveFile(c, name, 'image/jpeg')
-      : c.json({ error: 'Miniatura indisponível.', code: 'DEC-404' }, 404);
+      : c.json(errorBody('Miniatura indisponível.', 'DEC-404'), 404);
   });
 
   return app;

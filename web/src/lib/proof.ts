@@ -7,84 +7,11 @@ import {
   type Pick,
 } from '@shared/suggest.ts';
 import type { Cue, Silence, Word } from '@shared/types.ts';
+import { DICTIONARIES, lang, type Key, type Lang } from './i18n/index.ts';
 
-/** Trecho de exemplo da landing: fala fictícia, rotulada como demonstração. As pausas são reais no tempo. */
-const SENTENCES: { gap: number; text: string }[] = [
-  {
-    gap: 0,
-    text: 'Todo vídeo longo esconde três ou quatro ideias que funcionam sozinhas, e o trabalho é achar onde cada uma começa.',
-  },
-  {
-    gap: 1.9,
-    text: 'A primeira pista é a pausa: quem respira antes de uma frase costuma estar abrindo um assunto novo.',
-  },
-  { gap: 0.7, text: 'Por isso o corte nasce na pausa e termina na pausa, nunca no meio de uma palavra.' },
-  { gap: 1.3, text: 'Depois vem a densidade: trecho cheio de fala vale mais que trecho cheio de silêncio.' },
-  { gap: 0.5, text: 'Um Short precisa de gancho nos primeiros segundos e de um fim que feche a ideia.' },
-  {
-    gap: 2.2,
-    text: 'Com o trecho escolhido, a janela vertical acompanha quem fala, e a legenda entra palavra por palavra.',
-  },
-  {
-    gap: 0.9,
-    text: 'Quem revisa mexe no início, no fim e na janela, e só então aprova o corte para o lote.',
-  },
-  {
-    gap: 1.7,
-    text: 'No lote saem os clipes em 1080 por 1920, as legendas e a lista de tempos para qualquer editor.',
-  },
-  {
-    gap: 0.6,
-    text: 'Nada disso é publicado sozinho: o arquivo fica pronto, e a decisão continua com quem assina o vídeo.',
-  },
-  {
-    gap: 1.4,
-    text: 'Se o cliente precisa aprovar, um link de revisão mostra só o que foi liberado e vale por sete dias.',
-  },
-  {
-    gap: 2.1,
-    text: 'Entrevista longa costuma render mais de um corte, porque cada pergunta abre uma ideia própria.',
-  },
-  {
-    gap: 0.8,
-    text: 'Vale conferir o nome próprio e o termo técnico na legenda antes de aprovar o trecho.',
-  },
-  {
-    gap: 1.8,
-    text: 'Quando a janela fica fora de quem fala, basta arrastar o gabarito até o rosto certo.',
-  },
-  {
-    gap: 0.7,
-    text: 'A folha de cortes mostra o tempo de entrada e de saída de cada clipe do lote.',
-  },
-  {
-    gap: 1.6,
-    text: 'Um trecho fraco é descartado na revisão e simplesmente não entra no arquivo final.',
-  },
-  {
-    gap: 0.9,
-    text: 'O resto segue para o render em 1080 por 1920 com a legenda já no lugar.',
-  },
-  {
-    gap: 2.0,
-    text: 'Quem produz para clientes ganha um histórico claro do que foi aprovado e do que ficou de fora.',
-  },
-  {
-    gap: 0.8,
-    text: 'O link de revisão evita arquivo pesado em conversa e resposta perdida no meio do caminho.',
-  },
-  {
-    gap: 1.9,
-    text: 'Estúdio pequeno costuma gravar uma vez por semana e publicar recortes durante vários dias.',
-  },
-  {
-    gap: 0.7,
-    text: 'Com a lista de tempos em mãos, qualquer editor reabre o material e ajusta o que quiser.',
-  },
-  {
-    gap: 1.7,
-    text: 'No fim, o lote chega em um arquivo compactado, com vídeo, legenda e tempos de cada corte.',
-  },
+/** Pausa antes de cada frase do trecho de exemplo (fala fictícia, rotulada como demonstração). */
+const GAPS = [
+  0, 1.9, 0.7, 1.3, 0.5, 2.2, 0.9, 1.7, 0.6, 1.4, 2.1, 0.8, 1.8, 0.7, 1.6, 0.9, 2.0, 0.8, 1.9, 0.7, 1.7,
 ];
 
 const SECONDS_PER_CHAR = 0.085;
@@ -97,17 +24,18 @@ export interface ProofRun {
   durationS: number;
 }
 
-const BASE_WORDS: Word[] = (() => {
+function wordsOf(locale: Lang): Word[] {
   const out: Word[] = [];
   let at = 0;
-  for (const s of SENTENCES) {
-    at += s.gap;
-    const length = s.text.length * SECONDS_PER_CHAR;
-    out.push(...spreadWords(s.text, at, at + length));
+  GAPS.forEach((gap, i) => {
+    const text = DICTIONARIES[locale][`demo.s${i + 1}` as keyof (typeof DICTIONARIES)[Lang]];
+    at += gap;
+    const length = text.length * SECONDS_PER_CHAR;
+    out.push(...spreadWords(text, at, at + length));
     at += length;
-  }
+  });
   return out;
-})();
+}
 
 /** Pausas entre palavras que passam do limite escolhido, como o detector de silêncio do servidor as veria. */
 export function silencesAbove(words: Word[], minSeconds: number): Silence[] {
@@ -126,8 +54,8 @@ export function silencesAbove(words: Word[], minSeconds: number): Silence[] {
 const PROOF_CUTS = 5;
 
 /** Roda a regra do servidor (falas por pausa, nota por densidade/duração/pausas) sobre o trecho de exemplo. */
-export function runProof(pauseSeconds: number): ProofRun {
-  const words = BASE_WORDS;
+export function runProof(pauseSeconds: number, locale: Lang = lang.value): ProofRun {
+  const words = wordsOf(locale);
   const last = words[words.length - 1];
   const durationS = last ? last.end + 1 : 0;
   const silences = silencesAbove(words, pauseSeconds);
@@ -143,23 +71,14 @@ export function runProof(pauseSeconds: number): ProofRun {
 
 export interface ProofFrame {
   src: string;
-  alt: string;
+  altKey: Key;
   /** Posição esquerda do gabarito 9:16 quando centrado no falante (fração da largura). */
   speaker: number;
 }
 
-const Q1 = {
-  src: '/demo/q1.jpg',
-  alt: 'Duas pessoas frente a frente numa mesa de gravação, com um microfone para cada uma',
-};
-const Q2 = {
-  src: '/demo/q2.jpg',
-  alt: 'Uma pessoa à esquerda fala ao microfone e a outra a ouve, de perfil, à direita',
-};
-const Q3 = {
-  src: '/demo/q3.jpg',
-  alt: 'Uma pessoa fala ao microfone enquanto a outra, de costas, a escuta',
-};
+const Q1 = { src: '/demo/q1.jpg', altKey: 'landing.altQ1' } as const;
+const Q2 = { src: '/demo/q2.jpg', altKey: 'landing.altQ2' } as const;
+const Q3 = { src: '/demo/q3.jpg', altKey: 'landing.altQ3' } as const;
 
 export const PROOF_FRAMES: ProofFrame[] = [
   { ...Q2, speaker: 0.02 },

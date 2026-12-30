@@ -115,3 +115,9 @@ video.stage-scene {
   flex-direction: column;
   gap: 14px;
 }
+.review-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}

@@ -3,9 +3,14 @@ import { createMercadoPago } from './mercadopago.ts';
 import { createStripe } from './stripe.ts';
 import type { PaymentProvider } from './types.ts';
 
-/** Cobrança de demonstração: Stripe com chave de teste, ou o dublê `fake` dos testes de ponta a ponta. */
-export function isTestPayment(activePayment: string | null, stripeSecretKey: string | undefined): boolean {
+/** Cobrança de demonstração: Stripe ou Mercado Pago com chave de teste, ou o dublê `fake` dos testes de ponta a ponta. */
+export function isTestPayment(
+  activePayment: string | null,
+  stripeSecretKey: string | undefined,
+  mercadoPagoToken?: string,
+): boolean {
   if (activePayment === 'fake') return true;
+  if (activePayment === 'mercadopago') return mercadoPagoToken?.startsWith('TEST-') ?? false;
   return activePayment === 'stripe' && (stripeSecretKey?.startsWith('sk_test') ?? false);
 }
 

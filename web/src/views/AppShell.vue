@@ -1,5 +1,5 @@
 <template>
-  <a class="skip-link" href="#app-main">Pular para o conteúdo</a>
+  <a class="skip-link" href="#app-main">{{ t('common.skip') }}</a>
   <div class="shell">
     <TopNav @leave="leave" />
     <main id="app-main">
@@ -9,6 +9,7 @@
 </template>
 
 <script setup lang="ts">
+import { t } from '../lib/i18n/index.ts';
 import { onBeforeUnmount, onMounted, watch } from 'vue';
 import { RouterView, useRoute, useRouter } from 'vue-router';
 import TopNav from '../components/TopNav.vue';

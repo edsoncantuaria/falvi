@@ -37,9 +37,12 @@ em linhas, porque a largura não comporta a proporção exata.
 | Folha de decupagem ao lado de um quadro 9:16 na primeira dobra                                   | mostra o produto em uso                                            |
 | Radix Icons (MIT), raio 4 e 6, cantoneiras de gabarito                                           | a forma vem da ferramenta, sem enfeite                             |
 
+## Idiomas
+
+Inglês é o padrão; pt-BR e espanhol ficam no cookie `falvi_lang`, escolhido no seletor EN / PT / ES. O idioma do navegador não conta. A API mantém o texto em `error` e acrescenta `key`, que o cliente traduz; os e-mails usam o cookie de quem fez o pedido. Sem biblioteca: três dicionários tipados, com as mesmas chaves conferidas em teste. Rotas, nomes dos arquivos exportados e cabeçalhos do CSV não mudam, porque a CLI os consome.
+
 ## O que ficou de fora
 
-- Interface em inglês e espanhol: só o README é trilíngue; por isso não há seletor de idioma nem bandeiras no app.
 - Cancelar o processamento só interrompe na marca seguinte: a etapa de ffmpeg em curso termina antes de parar.
 - Tema escuro, PWA, migrações versionadas (o esquema usa `CREATE TABLE IF NOT EXISTS`) e registro de atividade.
 - `canonical` e `sitemap`: dependem do domínio, definido na publicação.

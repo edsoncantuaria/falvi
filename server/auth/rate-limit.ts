@@ -1,6 +1,7 @@
 import { getConnInfo } from '@hono/node-server/conninfo';
 import type { Context, MiddlewareHandler } from 'hono';
 import type { Deps } from '../deps.ts';
+import { errorBody } from '../http.ts';
 
 interface Bucket {
   hits: number[];
@@ -57,10 +58,7 @@ export function rateLimit(
     if (bucket.hits.length >= perMinute) {
       const wait = Math.ceil((60_000 - (at - (bucket.hits[0] ?? at))) / 1000);
       c.header('Retry-After', String(wait));
-      return c.json(
-        { error: 'Muitas tentativas. Aguarde um instante e tente de novo.', code: 'DEC-429' },
-        429,
-      );
+      return c.json(errorBody('Muitas tentativas. Aguarde um instante e tente de novo.', 'DEC-429'), 429);
     }
     bucket.hits.push(at);
     buckets.set(key, bucket);

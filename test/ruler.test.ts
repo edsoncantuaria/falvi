@@ -1,7 +1,10 @@
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { setLang } from '../web/src/lib/i18n/index.ts';
 import { rulerLayout } from '../web/src/lib/ruler.ts';
 
 describe('rulerLayout', () => {
+  beforeAll(() => setLang('pt-BR'));
+
   it('usa uma escala só: os segmentos somam 100% do total', () => {
     const r = rulerLayout([{ title: 'A', minutes: 2 }], 328, 300);
     expect(r.total).toBe(630);

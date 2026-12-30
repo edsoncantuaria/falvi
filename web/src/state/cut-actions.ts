@@ -1,7 +1,8 @@
 import { clampCrop, validateCutRange } from '@shared/limits.ts';
 import { retimeCue } from '@shared/cues.ts';
 import type { Cue, Cut } from '@shared/types.ts';
-import { api, ApiError } from '../api/http.ts';
+import { api, errorText } from '../api/http.ts';
+import { t } from '../lib/i18n/index.ts';
 import { bench, currentCut, liveCuts, openProject, refreshProjects, selectCut } from './bench.ts';
 import { showToast } from './toast.ts';
 
@@ -15,7 +16,7 @@ const pending = new Map<string, Patch>();
 let saveTimer: ReturnType<typeof setTimeout> | null = null;
 
 function describe(error: unknown): string {
-  return error instanceof ApiError ? error.message : 'Não foi possível salvar. Tente de novo.';
+  return errorText(error, 'save.failed');
 }
 
 async function flush(): Promise<void> {
@@ -95,7 +96,7 @@ export async function addCut(): Promise<void> {
     });
     project.cuts.push(created);
     selectCut(created.id);
-    showToast(`Corte ${created.code} criado. Ajuste as alças na partitura.`);
+    showToast(t('cut.created', { code: created.code }));
   } catch (error) {
     showToast(describe(error), 'err');
   }

@@ -12,7 +12,7 @@
 </p>
 
 > [!IMPORTANT]
-> O corte automático é sugestão, baseada em densidade de fala, duração e pausas. Uma pessoa confere o começo, o fim, o enquadramento e cada legenda.
+> O corte automático é sugestão, baseada em densidade de fala, duração e pausas. Uma pessoa confere o começo, o fim, o enquadramento e cada legenda. A interface web e os e-mails saem em inglês (padrão), português do Brasil e espanhol.
 
 <p align="center"><img src="docs/assets/preview.gif" width="760" alt="Bancada de revisão: a janela 9:16 desliza pelo quadro e a entrada do corte pula para outra palavra"></p>
 
@@ -172,7 +172,7 @@ Motivos e trocas: [docs/decisions.md](docs/decisions.md).
 ## Próximos passos
 
 - [x] Envio, transcrição, cortes sugeridos, revisão, lote, cobrança, equipe, link de revisão
-- [ ] Interface em inglês e espanhol (hoje: português)
+- [x] Interface, mensagens da API e e-mails em inglês, português e espanhol
 - [ ] Tema escuro
 - [ ] Migrações versionadas do banco
 - [ ] Registro de atividade por pessoa

@@ -1,6 +1,7 @@
 import { computed, onBeforeUnmount, ref, type Ref } from 'vue';
 import type { RenderJob, RenderSettings } from '@shared/types.ts';
-import { api, ApiError } from '../api/http.ts';
+import { api, errorText } from '../api/http.ts';
+import { t } from './i18n/index.ts';
 import { showToast } from '../state/toast.ts';
 
 const POLL_MS = 700;
@@ -39,7 +40,7 @@ export function useRenderJob(projectId: Ref<string | undefined>): {
     const j = job.value;
     if (!j || !projectId.value || j.state === 'cancelled') return;
     if (j.zipReady) downloadZip(projectId.value, j.id);
-    else showToast('Alguns clipes falharam. Use “Tentar de novo” na tira.', 'err');
+    else showToast(t('render.someFailed'), 'err');
   }
 
   async function start(cutIds: string[], settings: RenderSettings): Promise<void> {
@@ -50,7 +51,7 @@ export function useRenderJob(projectId: Ref<string | undefined>): {
       });
       timer = setTimeout(() => void load(), POLL_MS);
     } catch (error) {
-      showToast(error instanceof ApiError ? error.message : 'Não foi possível iniciar o render.', 'err');
+      showToast(errorText(error, 'render.startFailed'), 'err');
     }
   }
 
@@ -60,7 +61,7 @@ export function useRenderJob(projectId: Ref<string | undefined>): {
       await api('POST', `/projects/${projectId.value}/render/${job.value.id}/retry/${cutId}`);
       await load();
     } catch (error) {
-      showToast(error instanceof ApiError ? error.message : 'Não foi possível tentar de novo.', 'err');
+      showToast(errorText(error, 'projects.retryFailed'), 'err');
     }
   }
 
@@ -70,12 +71,12 @@ export function useRenderJob(projectId: Ref<string | undefined>): {
       await api('POST', `/projects/${projectId.value}/render/${job.value.id}/cancel`);
       if (timer) clearTimeout(timer);
       await load();
-      showToast('Lote cancelado. Os clipes que já terminaram ficam guardados.', 'warn', {
-        label: 'Retomar',
+      showToast(t('render.cancelled'), 'warn', {
+        label: t('render.resume'),
         onClick: () => void resume(),
       });
     } catch (error) {
-      showToast(error instanceof ApiError ? error.message : 'Não foi possível cancelar o lote.', 'err');
+      showToast(errorText(error, 'render.cancelFailed'), 'err');
     }
   }
 
@@ -85,7 +86,7 @@ export function useRenderJob(projectId: Ref<string | undefined>): {
       await api('POST', `/projects/${projectId.value}/render/${job.value.id}/resume`);
       await load();
     } catch (error) {
-      showToast(error instanceof ApiError ? error.message : 'Não foi possível retomar o lote.', 'err');
+      showToast(errorText(error, 'render.resumeFailed'), 'err');
     }
   }
 

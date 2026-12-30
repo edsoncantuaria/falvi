@@ -189,6 +189,13 @@ export function toReceipt(p: PaymentRow): Receipt {
     id: p.id,
     code: `${paid ? 'REC' : 'COB'}-${pad(p.seq)}`,
     date: formatDate(paid && p.paid_at ? p.paid_at : p.due_at),
+    planId: p.plan_id as PlanId,
+    minutes: p.minutes,
+    kind: p.kind,
+    method: p.method,
+    installments: p.installments,
+    at: paid && p.paid_at ? p.paid_at : p.due_at,
+    dueAt: p.due_at,
     what: `${plan} · ${p.minutes} min${part}`,
     how: refunded
       ? `${how} · estornado`

@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { SCREENS, WIDTHS, openScreen, seedAccount, type Seeded } from './tour.ts';
+import { PT_BR } from './support.ts';
 
 let seeded: Seeded;
 
@@ -18,7 +19,7 @@ for (const width of WIDTHS) {
       }) => {
         const context = screen.account
           ? seeded.context
-          : await browser.newContext({ baseURL, locale: 'pt-BR' });
+          : await browser.newContext({ baseURL, locale: 'pt-BR', storageState: PT_BR });
         const page = await context.newPage();
         const errors: string[] = [];
         page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
@@ -83,7 +84,7 @@ test('no celular o miolo começa abaixo da barra superior e a fiada ativa fica a
 });
 
 test('landing segue a ordem das seções e o modal trava o scroll do fundo', async ({ browser, baseURL }) => {
-  const visitor = await browser.newContext({ baseURL, locale: 'pt-BR' });
+  const visitor = await browser.newContext({ baseURL, locale: 'pt-BR', storageState: PT_BR });
   const landing = await visitor.newPage();
   await landing.goto('/');
   await expect(landing.locator('main h2')).toHaveText([
@@ -111,6 +112,7 @@ test('landing segue a ordem das seções e o modal trava o scroll do fundo', asy
 test('revisão pública abre em celular e respeita movimento reduzido', async ({ browser, baseURL }) => {
   const context = await browser.newContext({
     baseURL,
+    storageState: PT_BR,
     reducedMotion: 'reduce',
     viewport: { width: 390, height: 844 },
   });

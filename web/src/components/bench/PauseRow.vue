@@ -4,11 +4,11 @@
     <button
       type="button"
       class="quebra-btn"
-      :aria-label="`Silêncio de ${ms(item.silence.ms)} em ${tc(item.silence.start)}: encaixar o corte aqui`"
+      :aria-label="t('pause.fit', { length: ms(item.silence.ms), at: tc(item.silence.start) })"
       @click="emit('fit', item.silence.start)"
     >
       <i class="quebra-bar" :style="{ width: `${width}%` }" aria-hidden="true"></i>
-      <span>silêncio de {{ ms(item.silence.ms) }}</span>
+      <span>{{ t('pause.label', { length: ms(item.silence.ms) }) }}</span>
     </button>
   </li>
 </template>
@@ -17,6 +17,7 @@
 import { computed } from 'vue';
 import type { PauseItem } from '../../lib/partitura.ts';
 import { ms, tc } from '../../lib/format.ts';
+import { t } from '../../lib/i18n/index.ts';
 
 const props = defineProps<{ item: PauseItem; span: number }>();
 const emit = defineEmits<{ fit: [at: number] }>();

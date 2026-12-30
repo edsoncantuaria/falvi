@@ -1,6 +1,7 @@
 import { createReadStream, statSync } from 'node:fs';
 import { Readable } from 'node:stream';
 import type { Context } from 'hono';
+import { errorBody } from '../http.ts';
 
 /** Entrega um arquivo com suporte a Range, que é o que o <video> precisa para avançar e voltar. */
 export function serveFile(c: Context, path: string, type: string, download?: string): Response {
@@ -8,7 +9,7 @@ export function serveFile(c: Context, path: string, type: string, download?: str
   try {
     size = statSync(path).size;
   } catch {
-    return c.json({ error: 'Arquivo não encontrado.', code: 'DEC-404' }, 404);
+    return c.json(errorBody('Arquivo não encontrado.', 'DEC-404'), 404);
   }
   const headers: Record<string, string> = {
     'Content-Type': type,

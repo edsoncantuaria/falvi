@@ -1,7 +1,10 @@
 import type { Context } from 'hono';
+import { getCookie } from 'hono/cookie';
 import type { ZodType } from 'zod';
 import type { Deps } from './deps.ts';
 import type { Principal } from './auth/policy.ts';
+import { LANG_COOKIE, toLang, type Lang } from '../shared/i18n.ts';
+import { identify } from '../shared/messages.ts';
 
 export interface Env {
   Variables: { principal: Principal };
@@ -16,6 +19,21 @@ export class HttpError extends Error {
   ) {
     super(message);
   }
+}
+
+/** Idioma salvo por quem fez o pedido (cookie `falvi_lang`); sem ele, inglês. */
+export const langOf = (c: Context): Lang => toLang(getCookie(c, LANG_COOKIE));
+
+/** Corpo de erro da API: a mensagem de sempre, mais a chave estável que o cliente traduz. */
+export function errorBody(error: string, code: string, fields?: Record<string, string>): object {
+  const known = identify(error);
+  const fieldKeys = Object.fromEntries(
+    Object.entries(fields ?? {}).flatMap(([name, text]) => {
+      const field = identify(text);
+      return field ? [[name, field.key]] : [];
+    }),
+  );
+  return { error, code, ...known, fields, ...(fields && { fieldKeys }) };
 }
 
 export const notFound = (what: string): HttpError => new HttpError(404, 'DEC-404', `${what} não encontrado.`);

@@ -1,7 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { unzipSync, strFromU8 } from 'fflate';
-import { PASSWORD, register, uniqueEmail, uploadAndWait } from './support.ts';
+import { PT_BR, PASSWORD, register, uniqueEmail, uploadAndWait } from './support.ts';
+
+test.use({ storageState: PT_BR });
 
 const CAPTION = 'Legenda corrigida durante a jornada';
 
@@ -45,7 +47,7 @@ test('jornada entre telas: vídeo, corte, legenda corrigida, lote, link revogado
   // link de revisão: o cliente abre, a pessoa revoga e o link morre na hora
   await page.getByRole('button', { name: 'Criar link de revisão' }).click();
   const url = await page.locator('#review-url').inputValue();
-  const guest = await browser.newPage();
+  const guest = await browser.newPage({ storageState: PT_BR });
   await guest.goto(url);
   await expect(guest.getByRole('heading', { name: 'Vídeo da jornada' })).toBeVisible();
   await page.getByRole('button', { name: 'Revogar link' }).first().click();

@@ -11,7 +11,7 @@ import { seesClient } from '../auth/policy.ts';
 import { requireAuth, requireCan } from '../auth/middleware.ts';
 import * as projects from '../db/projects.ts';
 import type { Deps } from '../deps.ts';
-import { HttpError, notFound, readBody, type Env } from '../http.ts';
+import { HttpError, errorBody, notFound, readBody, type Env } from '../http.ts';
 import { CANCELLED_CODE, runPipeline, type PipelineDeps } from '../services/pipeline.ts';
 import { thumbNameAt } from '../services/previews.ts';
 import { serveFile } from '../services/serve-file.ts';
@@ -177,7 +177,7 @@ export function projectRoutes(deps: Deps): Hono<Env> {
     const name = thumbNameAt(files(row.id).thumbsDir, Number(c.req.query('t') ?? 0));
     return name
       ? serveFile(c, name, 'image/jpeg')
-      : c.json({ error: 'Miniatura indisponível.', code: 'DEC-404' }, 404);
+      : c.json(errorBody('Miniatura indisponível.', 'DEC-404'), 404);
   });
 
   return app;

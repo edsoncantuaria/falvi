@@ -128,4 +128,13 @@ export interface Receipt {
   /** Cobrança ainda aberta e sem minutos creditados: dá para cancelar o pedido. */
   cancellable: boolean;
   dueDate: string | null;
+  /** Partes do recibo, para o cliente escrever no idioma ativo. */
+  planId: PlanId;
+  minutes: number;
+  kind: 'total' | 'entrada' | 'restante';
+  method: PayMethod;
+  installments: number;
+  /** Data do recibo (pagamento, ou vencimento enquanto em aberto), em ms. */
+  at: number;
+  dueAt: number;
 }

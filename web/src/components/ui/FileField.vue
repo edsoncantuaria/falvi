@@ -16,19 +16,19 @@
         :aria-invalid="invalid || undefined"
         @click="input?.click()"
       >
-        {{ modelValue ? 'Trocar arquivo' : 'Escolher arquivo' }}
+        {{ t(modelValue ? 'file.replace' : 'file.choose') }}
       </button>
       <span :id="`${id}-name`" class="file-name" :class="{ 'is-empty': !modelValue }">
-        {{ modelValue ? modelValue.name : dragging ? 'Solte o arquivo aqui' : 'Arraste o arquivo para cá' }}
+        {{ modelValue ? modelValue.name : t(dragging ? 'file.drop' : 'file.drag') }}
       </span>
       <button
         v-if="modelValue"
         type="button"
         class="btn btn-ghost btn-sm"
-        :aria-label="`Remover ${modelValue.name}`"
+        :aria-label="t('file.removeName', { name: modelValue.name })"
         @click="clear"
       >
-        Remover
+        {{ t('file.remove') }}
       </button>
       <input
         :id="id"
@@ -47,6 +47,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue';
+import { t } from '../../lib/i18n/index.ts';
 
 /** Botão de arquivo próprio: o input nativo fica oculto, sem a cara do navegador. */
 const props = defineProps<{

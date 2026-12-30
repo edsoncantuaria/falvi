@@ -3,39 +3,44 @@
     <TextField
       id="reg-name"
       v-model="name"
-      label="Nome ou estúdio"
+      :label="t('auth.nameLabel')"
       autocomplete="name"
-      placeholder="Seu nome"
-      :error="errors.name"
+      :placeholder="t('auth.namePlaceholder')"
+      :error="errors.name && t(errors.name)"
     />
     <TextField
       id="reg-email"
       v-model="email"
-      label="E-mail"
+      :label="t('common.email')"
       type="email"
       autocomplete="email"
-      placeholder="voce@estudio.com.br"
-      :error="errors.email"
+      :placeholder="t('common.emailHint')"
+      :error="errors.email && t(errors.email)"
     />
     <TextField
       id="reg-pass"
       v-model="password"
-      label="Senha (mín. 8 caracteres e 1 número)"
+      :label="t('auth.newPasswordLabel')"
       type="password"
       autocomplete="new-password"
-      placeholder="Crie uma senha forte"
-      :error="errors.password"
+      :placeholder="t('auth.newPasswordPlaceholder')"
+      :error="errors.password && t(errors.password)"
     />
-    <p v-if="failure" class="field-error is-visible" role="alert">{{ failure }}</p>
-    <button type="submit" class="btn btn-primary btn-block" :disabled="busy">Abrir bancada</button>
+    <p v-if="failure" class="field-error is-visible" role="alert">
+      {{ errorText(failure, 'auth.registerFailed') }}
+    </p>
+    <button type="submit" class="btn btn-primary btn-block" :disabled="busy">
+      {{ t('auth.openAccount') }}
+    </button>
   </form>
 </template>
 
 <script setup lang="ts">
-import { reactive, ref } from 'vue';
+import { reactive, ref, shallowRef } from 'vue';
 import { useRouter } from 'vue-router';
-import { api, ApiError } from '../../api/http.ts';
-import { checkEmail, checkName, checkNewPassword, hasErrors } from '../../lib/validate.ts';
+import { api, ApiError, errorText } from '../../api/http.ts';
+import { t } from '../../lib/i18n/index.ts';
+import { checkEmail, checkName, checkNewPassword, hasErrors, type FieldError } from '../../lib/validate.ts';
 import { loadMe } from '../../state/session.ts';
 import TextField from '../ui/TextField.vue';
 
@@ -44,8 +49,12 @@ const name = ref('');
 const email = ref('');
 const password = ref('');
 const busy = ref(false);
-const failure = ref('');
-const errors = reactive({ name: '', email: '', password: '' });
+const failure = shallowRef<unknown>(null);
+const errors = reactive<{ name: FieldError; email: FieldError; password: FieldError }>({
+  name: '',
+  email: '',
+  password: '',
+});
 
 async function submit(): Promise<void> {
   Object.assign(errors, {
@@ -53,7 +62,7 @@ async function submit(): Promise<void> {
     email: checkEmail(email.value),
     password: checkNewPassword(password.value),
   });
-  failure.value = '';
+  failure.value = null;
   if (hasErrors(errors)) return;
   busy.value = true;
   try {
@@ -62,7 +71,7 @@ async function submit(): Promise<void> {
     await router.push('/app/projetos');
   } catch (error) {
     if (error instanceof ApiError && Object.keys(error.fields).length) Object.assign(errors, error.fields);
-    else failure.value = error instanceof ApiError ? error.message : 'Não foi possível criar a conta agora.';
+    else failure.value = error;
   } finally {
     busy.value = false;
   }

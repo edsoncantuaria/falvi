@@ -3,40 +3,43 @@
     <TextField
       id="rec-email"
       v-model="email"
-      label="E-mail cadastrado"
+      :label="t('auth.registeredEmail')"
       type="email"
       autocomplete="email"
-      placeholder="voce@estudio.com.br"
-      :error="error"
+      :placeholder="t('common.emailHint')"
+      :error="error && t(error)"
     />
-    <p class="field-hint">O link de redefinição chega por e-mail, vale uma vez e expira em 30 minutos.</p>
-    <p v-if="failure" class="field-error is-visible" role="alert">{{ failure }}</p>
+    <p class="field-hint">{{ t('auth.recoverHint') }}</p>
+    <p v-if="failure" class="field-error is-visible" role="alert">
+      {{ errorText(failure, 'auth.recoverFailed') }}
+    </p>
     <button type="submit" class="btn btn-primary btn-block" :disabled="busy">
-      Enviar link de recuperação
+      {{ t('auth.sendRecovery') }}
     </button>
     <div v-if="sent" class="state-card state-card--ok state-card--tight" role="status">
       <p class="sent-note">
-        Se esse e-mail tiver conta, o link acabou de ser enviado. Confira também o spam.
+        {{ t('auth.recoverSent') }}
       </p>
     </div>
   </form>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
-import { api, ApiError } from '../../api/http.ts';
-import { checkEmail } from '../../lib/validate.ts';
+import { ref, shallowRef } from 'vue';
+import { api, errorText } from '../../api/http.ts';
+import { t } from '../../lib/i18n/index.ts';
+import { checkEmail, type FieldError } from '../../lib/validate.ts';
 import TextField from '../ui/TextField.vue';
 
 const email = ref('');
-const error = ref('');
-const failure = ref('');
+const error = ref<FieldError>('');
+const failure = shallowRef<unknown>(null);
 const sent = ref(false);
 const busy = ref(false);
 
 async function submit(): Promise<void> {
   error.value = checkEmail(email.value);
-  failure.value = '';
+  failure.value = null;
   sent.value = false;
   if (error.value) return;
   busy.value = true;
@@ -44,7 +47,7 @@ async function submit(): Promise<void> {
     await api('POST', '/auth/forgot', { email: email.value });
     sent.value = true;
   } catch (e) {
-    failure.value = e instanceof ApiError ? e.message : 'Não foi possível enviar o e-mail agora.';
+    failure.value = e;
   } finally {
     busy.value = false;
   }

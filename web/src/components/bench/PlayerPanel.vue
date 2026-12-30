@@ -1,12 +1,12 @@
 <template>
-  <aside class="panel player" aria-label="Quadros do corte">
+  <aside class="panel player" :aria-label="t('player.label')">
     <figure class="screen screen--source">
       <div
         ref="stage"
         class="stage-monitor"
         tabindex="0"
         role="group"
-        aria-label="Quadro original 16:9. Arraste ou use as setas para mover o recorte 9:16"
+        :aria-label="t('player.source')"
         @pointerdown="startDrag"
         @pointermove="onDrag"
         @keydown="onKey"
@@ -22,13 +22,7 @@
           @loadeddata="sync"
           @seeked="paint"
         ></video>
-        <img
-          v-else
-          class="stage-scene"
-          :src="thumb"
-          alt="Quadro do vídeo no instante selecionado"
-          draggable="false"
-        />
+        <img v-else class="stage-scene" :src="thumb" :alt="t('player.still')" draggable="false" />
         <div class="crop-frame" :style="{ transform: cropShift(cut.crop, FRAME_RATIO) }" aria-hidden="true">
           <span class="crop-handle crop-handle--l"></span><span class="crop-handle crop-handle--r"></span>
           <span class="crop-corner crop-corner--tl"></span><span class="crop-corner crop-corner--tr"></span
@@ -36,7 +30,7 @@
           <span class="crop-ratio-tag tabular">9:16</span>
         </div>
       </div>
-      <figcaption>Original 16:9 · arraste o gabarito</figcaption>
+      <figcaption>{{ t('player.sourceCaption') }}</figcaption>
     </figure>
     <div class="player-row">
       <figure class="screen screen--out">
@@ -48,13 +42,13 @@
             width="270"
             height="480"
             role="img"
-            aria-label="Prévia vertical do clipe"
+            :aria-label="t('player.preview')"
           ></canvas>
           <img
             v-else
             class="out-img"
             :src="thumb"
-            alt="Prévia vertical do clipe"
+            :alt="t('player.preview')"
             draggable="false"
             :style="{ transform: `translateX(${(-cut.crop * 100).toFixed(2)}%)` }"
           />
@@ -72,7 +66,7 @@
           <span class="out-corner out-corner--tl"></span><span class="out-corner out-corner--tr"></span
           ><span class="out-corner out-corner--bl"></span><span class="out-corner out-corner--br"></span>
         </div>
-        <figcaption>Saída 9:16</figcaption>
+        <figcaption>{{ t('player.output') }}</figcaption>
       </figure>
       <div class="player-controls">
         <div class="play-line">
@@ -80,7 +74,7 @@
             type="button"
             class="play-btn"
             :class="{ 'is-playing': bench.playing }"
-            :aria-label="bench.playing ? 'Pausar' : 'Reproduzir'"
+            :aria-label="t(bench.playing ? 'player.pause' : 'player.play')"
             @click="toggle"
           >
             <PlayMorph :playing="bench.playing" />
@@ -89,7 +83,7 @@
             >{{ tc(bench.time - cut.start) }} / {{ tc(cut.end - cut.start) }}</span
           >
         </div>
-        <div class="frame-positions" role="group" aria-label="Posição do recorte 9:16">
+        <div class="frame-positions" role="group" :aria-label="t('player.positions')">
           <button
             v-for="p in POSITIONS"
             :key="p.id"
@@ -99,7 +93,7 @@
             :aria-pressed="isAt(p.crop)"
             @click="place(p.crop)"
           >
-            {{ p.label }}
+            {{ t(p.label) }}
           </button>
         </div>
         <button
@@ -108,7 +102,7 @@
           :aria-pressed="shown === 'source'"
           @click="emit('update:shown', shown === 'source' ? 'out' : 'source')"
         >
-          {{ shown === 'source' ? 'Ver saída 9:16' : 'Ver original 16:9' }}
+          {{ t(shown === 'source' ? 'player.seeOutput' : 'player.seeSource') }}
         </button>
       </div>
     </div>
@@ -123,6 +117,7 @@ import type { Cut } from '@shared/types.ts';
 import { mediaUrl } from '../../api/http.ts';
 import { captionAt } from '../../lib/partitura.ts';
 import { cropShift, tc } from '../../lib/format.ts';
+import { t } from '../../lib/i18n/index.ts';
 import { usePlayback } from '../../lib/playback.ts';
 import { bench } from '../../state/bench.ts';
 import { setCrop } from '../../state/cut-actions.ts';
@@ -131,9 +126,9 @@ const props = defineProps<{ cut: Cut; shown: 'source' | 'out' }>();
 const emit = defineEmits<{ 'update:shown': [value: 'source' | 'out'] }>();
 
 const POSITIONS = [
-  { id: 'left', label: 'Esquerda', crop: 0 },
-  { id: 'center', label: 'Centro', crop: MAX_CROP / 2 },
-  { id: 'right', label: 'Direita', crop: MAX_CROP },
+  { id: 'left', label: 'player.left' as const, crop: 0 },
+  { id: 'center', label: 'player.center' as const, crop: MAX_CROP / 2 },
+  { id: 'right', label: 'player.right' as const, crop: MAX_CROP },
 ];
 
 const project = computed(() => bench.project!);

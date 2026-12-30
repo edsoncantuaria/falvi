@@ -1,0 +1,112 @@
+/** Inglês é o idioma padrão e define o conjunto de chaves. */
+export const enLanding = {
+  'landing.mainNav': 'Main navigation',
+  'landing.rule': 'Rule',
+  'landing.outputs': 'Outputs',
+  'landing.limits': 'Limits',
+  'landing.prices': 'Pricing',
+  'landing.faq': 'FAQ',
+  'landing.tag': 'LONG VIDEO → 9:16 SHORTS',
+  'landing.title': 'Long video goes in. Reviewed Shorts come out.',
+  'landing.sub':
+    'It transcribes, suggests cuts from the pauses and delivers the 9:16 batch with captions. A person checks every cut before it ships.',
+  'landing.cta': 'Upload your first video',
+  'landing.watch': 'Watch the rule run',
+  'landing.ruleTitle': 'How the rule decides.',
+  'landing.step1': 'Pauses',
+  'landing.step1Text':
+    'The audio is scanned for silences. A pause longer than the chosen limit separates one line from the next.',
+  'landing.step2': 'Suggested cuts',
+  'landing.step2Text':
+    'Neighbouring lines form 18 to 60 second sections, scored by speech density, length and pauses at the edges.',
+  'landing.step3': 'Human review',
+  'landing.step3Text':
+    'Someone adjusts the start, end, 9:16 window and caption. Only what is approved goes into the batch.',
+  'landing.outputsTitle': 'What a batch gives you.',
+  'landing.outMp4': '1080×1920 clip with the approved crop and burned-in captions.',
+  'landing.outSubs': 'Word-synced captions, one per clip.',
+  'landing.outEdl': 'Exact timings to reopen in your video editor.',
+  'landing.outReview': 'Link for the client to watch and approve without an account, valid for 7 days.',
+  'landing.limitsTitle': 'Does and does not.',
+  'landing.does': 'What Falvi does',
+  'landing.does1': 'Detects silences, transcribes with timings and suggests reviewable cuts.',
+  'landing.does2': 'Lets you move the 9:16 frame, edit captions and discard sections before rendering.',
+  'landing.does3': 'Shows the minutes used by each video and issues a receipt per payment.',
+  'landing.not': 'What Falvi does not do',
+  'landing.not1': 'It does not post automatically to YouTube, TikTok or Instagram accounts.',
+  'landing.not2': 'It does not download videos protected by third-party copyright.',
+  'landing.not3': 'It does not make up a “guaranteed virality score”.',
+  'landing.faqTitle': 'Straight questions.',
+  'landing.q1': 'Can I cut a video without AI transcription?',
+  'landing.a1':
+    'Yes. You can import a ready-made .vtt/.srt file: the cuts come from the audio pauses, with no AI call.',
+  'landing.q2': 'How do partial and installment payments work?',
+  'landing.a2':
+    'At checkout you choose to pay in full (Pix or card), split into 2 to 12 card installments, or pay a down payment now (30%, 50% or 70%) and settle the balance within 30 days, with a receipt for each payment.',
+  'landing.q3': 'Can the cuts be reopened in Premiere or DaVinci Resolve?',
+  'landing.a3':
+    'Yes. Besides the 9:16 .mp4 files, the batch includes the cut list as .edl and .csv with the exact timings.',
+  'landing.builtBy': 'Built by',
+  'landing.recover': 'Recover password',
+  'landing.credits': 'Photo credits',
+  'landing.plansTitle': 'Packs by minutes of video, with flexible payment.',
+  'landing.aboutPlans': 'About the packs',
+  'landing.aboutPlansText':
+    'Minutes are counted per uploaded video. The provider confirms the payment (Pix or card) before the minutes reach your account, and each payment creates a receipt.',
+  'landing.noteCriador': '.srt and .vtt captions',
+  'landing.noteEstudio': '.zip batch with .edl and .csv',
+  'landing.noteAgencia': 'Several clients and a receipt per installment',
+  'landing.choose': 'Choose {name}',
+  'landing.simulator': 'Payment options simulator',
+  'landing.simTitle': 'How you can pay for the {name} pack ({value})',
+  'landing.modes': 'Payment mode',
+  'landing.full': 'In full',
+  'landing.installments': 'Installments {min}–{max}×',
+  'landing.part': 'Part now',
+  'landing.simFull': 'In full (Pix or card): {value} · minutes are added when the payment is confirmed.',
+  'landing.simInstallments': 'From {min}× to {max}× on your card: for example 6× {value}.',
+  'landing.simPart': 'Part now: {now} today + {later} within {days} days.',
+  'landing.proofTitle': 'Cut sheet',
+  'landing.proofTag': 'Example with made-up speech · {time} excerpt',
+  'landing.proofList': 'Suggested cuts',
+  'landing.proofReady': 'ready',
+  'landing.proofReview': 'review',
+  'landing.proofOutput': '9:16 output · C0{n}',
+  'landing.proofPause': 'Pause the demo',
+  'landing.proofPlay': 'Play the demo',
+  'landing.proofRange': 'Pause that separates lines',
+  'landing.altQ1': 'Two people facing each other at a recording table, each with a microphone',
+  'landing.altQ2':
+    'A person on the left speaks into the microphone while another listens in profile on the right',
+  'landing.altQ3': 'A person speaks into the microphone while another, seen from behind, listens',
+  'demo.s1':
+    'Every long video hides three or four ideas that stand on their own, and the job is finding where each one begins.',
+  'demo.s2':
+    'The first clue is the pause: someone who breathes before a sentence is usually opening a new subject.',
+  'demo.s3': 'That is why a cut starts on a pause and ends on a pause, never in the middle of a word.',
+  'demo.s4': 'Then comes density: a section full of speech is worth more than one full of silence.',
+  'demo.s5': 'A Short needs a hook in the first seconds and an ending that closes the idea.',
+  'demo.s6':
+    'Once the section is chosen, the vertical window follows the speaker and the caption appears word by word.',
+  'demo.s7':
+    'The reviewer adjusts the start, the end and the window, and only then approves the cut for the batch.',
+  'demo.s8': 'The batch delivers the clips at 1080 by 1920, the captions and the timing list for any editor.',
+  'demo.s9':
+    'None of this is published on its own: the file is ready, and the decision stays with whoever signs the video.',
+  'demo.s10':
+    'If the client needs to approve, a review link shows only what was released and lasts seven days.',
+  'demo.s11': 'A long interview usually yields more than one cut, because each question opens its own idea.',
+  'demo.s12': 'Check proper names and technical terms in the caption before approving the section.',
+  'demo.s13': 'When the window misses the speaker, just drag the frame to the right face.',
+  'demo.s14': 'The cut sheet shows the in and out time of every clip in the batch.',
+  'demo.s15': 'A weak section is discarded in review and simply stays out of the final file.',
+  'demo.s16': 'The rest goes to render at 1080 by 1920 with the caption already in place.',
+  'demo.s17':
+    'If you produce for clients, you get a clear record of what was approved and what was left out.',
+  'demo.s18': 'The review link avoids heavy files in chats and replies lost along the way.',
+  'demo.s19': 'A small studio often records once a week and publishes clips over several days.',
+  'demo.s20':
+    'With the timing list in hand, any editor can reopen the material and adjust whatever they like.',
+  'demo.s21':
+    'In the end the batch arrives as one compressed file, with video, captions and timings for each cut.',
+};

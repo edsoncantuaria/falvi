@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Interface, API messages and e-mails in English (default), Brazilian Portuguese and Spanish, with an EN / PT / ES switch on the public pages and in the account menu. The choice is kept in the `falvi_lang` cookie; API errors now also carry a stable `key`.
+- The test-payment notice follows the app language and also covers Mercado Pago `TEST-` tokens, with its test card and holder names.
 - Light slate-gray identity with a deep petrol-blue accent, Red Hat Display and Red Hat Text bundled locally, Radix Icons. The sidebar and phone tab bar give way to a two-line top bar; account lives in the avatar menu.
 - New landing built around a cut sheet: numbered suggested cuts with timecodes next to a single 9:16 frame.
 - Test-mode payments (Stripe `sk_test` keys) show a notice with the test cards, in Portuguese, English or Spanish, before leaving for checkout.

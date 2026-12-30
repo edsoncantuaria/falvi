@@ -1,17 +1,18 @@
 <template>
-  <MenuButton label="Mais ações do corte" :up="up">
-    <button type="button" class="menu-item" role="menuitem" @click="addCut">Novo corte</button>
+  <MenuButton :label="t('cutMenu.label')" :up="up">
+    <button type="button" class="menu-item" role="menuitem" @click="addCut">{{ t('cutMenu.new') }}</button>
     <button type="button" class="menu-item" role="menuitem" @click="router.push('/app/lote')">
-      Ver o lote
+      {{ t('cutMenu.batch') }}
     </button>
     <div class="menu-sep"></div>
     <button type="button" class="menu-item menu-item--danger" role="menuitem" @click="emit('reject')">
-      Rejeitar corte
+      {{ t('bench.reject') }}
     </button>
   </MenuButton>
 </template>
 
 <script setup lang="ts">
+import { t } from '../../lib/i18n/index.ts';
 import { useRouter } from 'vue-router';
 import { addCut } from '../../state/cut-actions.ts';
 import MenuButton from '../ui/MenuButton.vue';

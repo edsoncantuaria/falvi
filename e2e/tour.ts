@@ -1,5 +1,5 @@
 import type { Browser, BrowserContext, Page } from '@playwright/test';
-import { register, uniqueEmail, uploadAndWait } from './support.ts';
+import { PT_BR, register, uniqueEmail, uploadAndWait } from './support.ts';
 
 export const WIDTHS = [390, 768, 1366, 1440] as const;
 
@@ -46,6 +46,7 @@ export async function seedAccount(browser: Browser, baseURL: string): Promise<Se
   const context = await browser.newContext({
     baseURL,
     locale: 'pt-BR',
+    storageState: PT_BR,
     viewport: { width: 1440, height: 900 },
   });
   const page = await context.newPage();

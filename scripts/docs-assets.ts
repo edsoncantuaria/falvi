@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { chromium, type Browser, type Page } from '@playwright/test';
 import { SCREENS, openScreen, seedAccount, type Screen } from '../e2e/tour.ts';
+import { PT_BR } from '../e2e/support.ts';
 import { withShowcaseServer } from './showcase-server.ts';
 
 /** Gera as imagens do README (docs/), o GIF da bancada e a imagem de compartilhamento (web/public/og.png). */
@@ -94,7 +95,7 @@ await withShowcaseServer(8873, async (base) => {
   await shoot(page, 'lote', 'lote.png');
   await shoot(page, 'conta', 'conta.png');
   await shoot(page, 'bancada', 'bancada-mobile.png', PHONE);
-  const guest = await browser.newPage({ baseURL: base, locale: 'pt-BR' });
+  const guest = await browser.newPage({ baseURL: base, locale: 'pt-BR', storageState: PT_BR });
   await shoot(guest, 'landing', 'landing.png');
   await recordGif(page);
   await socialImage(browser);

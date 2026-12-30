@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
-import { register, uniqueEmail, uploadAndWait } from './support.ts';
+import { PT_BR, register, uniqueEmail, uploadAndWait } from './support.ts';
+
+test.use({ storageState: PT_BR });
 
 test('cadastro, envio, revisão, lote, pagamento e recibo', async ({ page }) => {
   const errors: string[] = [];

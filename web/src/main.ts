@@ -1,5 +1,6 @@
 import { createApp } from 'vue';
 import App from './App.vue';
+import { applyDocument } from './lib/i18n/index.ts';
 import { vTip } from './lib/tooltip.ts';
 import { router } from './router.ts';
 import '@fontsource-variable/red-hat-display';
@@ -20,4 +21,5 @@ import './styles/extra.css';
 import './styles/status.css';
 import './styles/enterprise.css';
 
+applyDocument();
 createApp(App).directive('tip', vTip).use(router).mount('#app');
