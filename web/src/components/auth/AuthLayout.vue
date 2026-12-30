@@ -6,10 +6,6 @@
     </header>
     <section class="auth-form-side" aria-label="Formulários de acesso">
       <div class="auth-card">
-        <span class="gauge-corner gauge-corner--tl" aria-hidden="true"></span
-        ><span class="gauge-corner gauge-corner--tr" aria-hidden="true"></span>
-        <span class="gauge-corner gauge-corner--bl" aria-hidden="true"></span
-        ><span class="gauge-corner gauge-corner--br" aria-hidden="true"></span>
         <slot />
         <div class="auth-foot">
           <RouterLink to="/">← Voltar ao início</RouterLink>

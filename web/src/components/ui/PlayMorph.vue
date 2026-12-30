@@ -1,12 +1,12 @@
 <template>
   <span class="play-swap" :class="{ 'is-playing': playing }" aria-hidden="true">
-    <Play class="play-swap-play" :size="24" fill="currentColor" />
-    <Pause class="play-swap-pause" :size="24" fill="currentColor" />
+    <Icon name="play" class="play-swap-play" :size="18" />
+    <Icon name="pause" class="play-swap-pause" :size="18" />
   </span>
 </template>
 
 <script setup lang="ts">
-import { Pause, Play } from 'lucide-vue-next';
+import Icon from './Icon.vue';
 
 defineProps<{ playing: boolean }>();
 </script>

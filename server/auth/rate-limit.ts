@@ -6,12 +6,19 @@ interface Bucket {
   hits: number[];
 }
 
+/** Endereço informado pelo proxy: CF-Connecting-IP ou o último item de X-Forwarded-For, o que ele acrescentou. */
+function proxiedAddress(c: Context): string | undefined {
+  return (
+    c.req.header('cf-connecting-ip')?.trim() || c.req.header('x-forwarded-for')?.split(',').at(-1)?.trim()
+  );
+}
+
 /**
- * Quem está chamando: o endereço da conexão. Só atrás de um proxy seu (TRUST_PROXY=1) vale o último
- * item de X-Forwarded-For, o que o proxy acrescentou; o resto do cabeçalho é texto livre do cliente.
+ * Quem está chamando: o endereço da conexão. Os cabeçalhos só valem atrás de um proxy seu
+ * (TRUST_PROXY=1); sem ele são texto livre do cliente.
  */
 export function clientAddress(c: Context, trustProxy: boolean): string {
-  const forwarded = trustProxy ? c.req.header('x-forwarded-for')?.split(',').at(-1)?.trim() : undefined;
+  const forwarded = trustProxy ? proxiedAddress(c) : undefined;
   if (forwarded) return forwarded;
   try {
     return getConnInfo(c).remote.address ?? 'local';

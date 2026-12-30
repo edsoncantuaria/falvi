@@ -16,8 +16,6 @@ export const bench = reactive({
   cutId: '',
   time: 0,
   playing: false,
-  /** Sobe a cada troca de corte: dispara a lâmina nos quadros. */
-  slice: 0,
 });
 
 export const currentCut = computed<Cut | null>(
@@ -33,13 +31,12 @@ export const pendingCuts = computed<Cut[]>(() =>
   liveCuts.value.filter((c) => c.status === 'revisando' || c.status === 'sugerido'),
 );
 
-export function selectCut(id: string, notify = true): void {
+export function selectCut(id: string): void {
   const cut = bench.project?.cuts.find((c) => c.id === id);
   if (!cut) return;
   bench.cutId = id;
   bench.time = cut.start + Math.min(5, (cut.end - cut.start) / 2);
   bench.playing = false;
-  if (notify) bench.slice += 1;
 }
 
 function firstToReview(cuts: Cut[]): Cut | undefined {
@@ -58,7 +55,7 @@ export async function openProject(id: string, keepCut = false): Promise<void> {
   if (!same) bench.peaks = [];
   if (!same || !keepCut || !detail.cuts.some((c) => c.id === bench.cutId)) {
     const first = firstToReview(detail.cuts);
-    if (first) selectCut(first.id, false);
+    if (first) selectCut(first.id);
   }
   if (
     !same &&

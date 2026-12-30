@@ -28,7 +28,7 @@
 }
 .screen figcaption {
   font-size: 12px;
-  color: var(--ink-2);
+  color: var(--tinta-2);
   font-weight: 600;
   margin-top: 4px;
 }
@@ -57,9 +57,9 @@
   width: 9px;
   height: 34px;
   margin-top: -17px;
-  border-radius: 2px;
-  background: var(--sheet);
-  border: 2px solid var(--cut);
+  border-radius: var(--r-controle);
+  background: var(--superficie);
+  border: 2px solid var(--acento);
 }
 .crop-handle--l {
   left: -5px;
@@ -83,7 +83,7 @@
   height: 100%;
   width: auto;
   aspect-ratio: 9 / 16;
-  outline: 2px solid var(--cut);
+  outline: 2px solid var(--acento);
   outline-offset: -2px;
 }
 .screen--out .clip-out-caption {
@@ -111,8 +111,8 @@
   flex-shrink: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--ink);
-  color: var(--sheet);
+  background: var(--tinta);
+  color: var(--superficie);
   cursor: pointer;
   display: grid;
   place-items: center;
@@ -131,11 +131,10 @@
   min-height: 44px;
   min-width: 44px;
   padding: 0 12px;
-  border: 1px solid var(--ink-2);
-  border-bottom-width: 3px;
+  border: 1px solid var(--tinta-2);
   border-radius: 0;
-  background: var(--sheet);
-  color: var(--ink);
+  background: var(--superficie);
+  color: var(--tinta);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -144,14 +143,14 @@
   margin-left: -1px;
 }
 .pos-btn:first-child {
-  border-radius: var(--radius-btn) 0 0 var(--radius-btn);
+  border-radius: var(--r-controle) 0 0 var(--r-controle);
 }
 .pos-btn:last-child {
-  border-radius: 0 var(--radius-btn) var(--radius-btn) 0;
+  border-radius: 0 var(--r-controle) var(--r-controle) 0;
 }
 .pos-btn.is-active {
-  background: var(--cut-tint);
-  border-color: var(--cut);
+  background: var(--acento-suave);
+  border-color: var(--acento);
 }
 .player-controls .frame-positions {
   flex-direction: column;
@@ -161,38 +160,38 @@
   margin-top: -1px;
 }
 .player-controls .pos-btn:first-child {
-  border-radius: var(--radius-btn) var(--radius-btn) 0 0;
+  border-radius: var(--r-controle) var(--r-controle) 0 0;
 }
 .player-controls .pos-btn:last-child {
-  border-radius: 0 0 var(--radius-btn) var(--radius-btn);
+  border-radius: 0 0 var(--r-controle) var(--r-controle);
 }
 .out-corner {
   position: absolute;
   width: 12px;
   height: 12px;
-  border: solid var(--ink);
+  border: solid var(--acento);
   pointer-events: none;
   z-index: 2;
 }
 .out-corner--tl {
   top: 6px;
   left: 6px;
-  border-width: 2.5px 0 0 2.5px;
+  border-width: 2px 0 0 2px;
 }
 .out-corner--tr {
   top: 6px;
   right: 6px;
-  border-width: 2.5px 2.5px 0 0;
+  border-width: 2px 2px 0 0;
 }
 .out-corner--bl {
   bottom: 6px;
   left: 6px;
-  border-width: 0 0 2.5px 2.5px;
+  border-width: 0 0 2px 2px;
 }
 .out-corner--br {
   bottom: 6px;
   right: 6px;
-  border-width: 0 2.5px 2.5px 0;
+  border-width: 0 2px 2px 0;
 }
 .screen--source .crop-corner--tl,
 #hero-stage .crop-corner--tl {
@@ -220,7 +219,7 @@
   bottom: 0;
   height: 4px;
   width: 100%;
-  background: var(--cut);
+  background: var(--acento);
   transform: scaleX(0);
   transform-origin: left;
   z-index: 2;
@@ -235,23 +234,23 @@
   min-width: 52px;
   min-height: 44px;
   border: 0;
-  border-bottom: 3px solid var(--warn);
-  background: var(--mat);
+  border-bottom: 3px solid var(--revisar);
+  background: var(--fundo);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  border-radius: var(--radius-chip) var(--radius-chip) 0 0;
+  border-radius: var(--r-controle) var(--r-controle) 0 0;
 }
 .cut-tab--aprovado {
   border-bottom-color: var(--ok);
 }
 .cut-tab--descartado {
-  border-bottom-color: var(--err);
+  border-bottom-color: var(--falha);
   text-decoration: line-through;
 }
 .cut-tab[aria-pressed='true'] {
-  background: var(--ink);
-  color: var(--sheet);
+  background: var(--tinta);
+  color: var(--superficie);
 }
 
 @media (max-width: 767px) {

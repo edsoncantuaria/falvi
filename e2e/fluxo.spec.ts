@@ -44,7 +44,17 @@ test('cadastro, envio, revisão, lote, pagamento e recibo', async ({ page }) => 
 
   // compra de minutos: o pagamento só vale quando o aviso assinado do provedor chega
   await page.goto('/app/conta');
+  const notice = page.getByRole('dialog', { name: 'Pagamento de demonstração' });
   await page.locator('.pay-total button[type=submit]').click();
+  await expect(notice).toContainText('4242 4242 4242 4242');
+  await expect(notice).toContainText('4000 0000 0000 0002');
+  await notice.getByRole('button', { name: 'Cancelar' }).click();
+  await expect(notice).toHaveCount(0);
+  await expect(page).toHaveURL(/\/app\/conta$/);
+  await expect(page.getByText(/REC-/)).toHaveCount(0);
+
+  await page.locator('.pay-total button[type=submit]').click();
+  await notice.getByRole('button', { name: 'Continuar para o pagamento' }).click();
   await expect(page).toHaveURL(/pagamento=/);
   const id = new URL(page.url()).searchParams.get('pagamento') ?? '';
   const paid = await page.request.post(`/__e2e/pay/${id}`);

@@ -29,12 +29,6 @@
           alt="Quadro do vídeo no instante selecionado"
           draggable="false"
         />
-        <div
-          class="blade-line"
-          :class="{ 'is-slicing': slicing }"
-          :style="{ left: `${((cut.crop + FRAME_RATIO / 2) * 100).toFixed(1)}%` }"
-          aria-hidden="true"
-        ></div>
         <div class="crop-frame" :style="{ transform: cropShift(cut.crop, FRAME_RATIO) }" aria-hidden="true">
           <span class="crop-handle crop-handle--l"></span><span class="crop-handle crop-handle--r"></span>
           <span class="crop-corner crop-corner--tl"></span><span class="crop-corner crop-corner--tr"></span
@@ -146,7 +140,6 @@ const project = computed(() => bench.project!);
 const stage = ref<HTMLElement | null>(null);
 const video = ref<HTMLVideoElement | null>(null);
 const canvas = ref<HTMLCanvasElement | null>(null);
-const slicing = ref(false);
 const proxyUrl = computed(() => mediaUrl(`/projects/${project.value.id}/proxy`));
 const thumb = computed(() =>
   mediaUrl(`/projects/${project.value.id}/thumb?t=${Math.floor(bench.time / 10) * 10}`),
@@ -161,15 +154,8 @@ const isAt = (crop: number): boolean => Math.abs(props.cut.crop - crop) < 0.01;
 
 function place(crop: number): void {
   setCrop(props.cut, crop);
-  slice();
 }
 
-/** A lâmina risca o quadro quando o corte ou o enquadramento mudam; em movimento reduzido o CSS a desliga. */
-function slice(): void {
-  slicing.value = false;
-  requestAnimationFrame(() => (slicing.value = true));
-}
-watch(() => bench.slice, slice);
 watch(
   () => props.cut.crop,
   () => paint(),

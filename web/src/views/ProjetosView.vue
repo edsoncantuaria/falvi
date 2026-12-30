@@ -31,7 +31,7 @@
     <ul v-if="chips.length" class="chips" aria-label="Filtros ativos">
       <li v-for="chip in chips" :key="chip.key">
         <button type="button" class="chip" :aria-label="`Remover filtro ${chip.label}`" @click="chip.clear()">
-          {{ chip.label }}<X :size="14" aria-hidden="true" />
+          {{ chip.label }}<Icon name="cross-2" />
         </button>
       </li>
     </ul>
@@ -89,7 +89,7 @@
 </template>
 
 <script setup lang="ts">
-import { X } from 'lucide-vue-next';
+import Icon from '../components/ui/Icon.vue';
 import { computed, ref } from 'vue';
 import { useRouter } from 'vue-router';
 import type { ProjectSummary } from '@shared/types.ts';

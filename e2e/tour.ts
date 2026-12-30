@@ -61,6 +61,7 @@ export async function seedAccount(browser: Browser, baseURL: string): Promise<Se
 
   await page.goto('/app/conta');
   await page.locator('.pay-total button[type=submit]').click();
+  await page.getByRole('button', { name: 'Continuar para o pagamento' }).click();
   await page.waitForURL(/pagamento=/);
   const id = new URL(page.url()).searchParams.get('pagamento') ?? '';
   await page.request.post(`/__e2e/pay/${id}`);

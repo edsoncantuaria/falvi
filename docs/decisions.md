@@ -27,14 +27,15 @@ em linhas, porque a largura não comporta a proporção exata.
 
 ## Identidade
 
-| Decisão                                                                                     | Motivo                                                                 |
-| ------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| Concreto quente `#D9D5CC` no app, monitor `#121317` só para vídeo e para a faixa da landing | mesa de decupagem clara onde se lê e se decide; o preto isola o quadro |
-| Ultravioleta `#4B33F0` para ação primária, foco, marcas do corte e palavra ativa da legenda | uma só cor de ação; como texto sobre o concreto usa `#3B26D6` (AA)     |
-| Pronto `#17684a`, revisar `#8A5A00`, descartado `#B3261E`, sempre com ícone                 | o estado não depende só da cor (`web/src/styles/status.css`)           |
-| Onest (interface) e Martian Mono (tempos e palavras), pacotes locais, peso máximo 600       | família única legível em 13 px; mono só onde o tempo precisa alinhar   |
-| Barra lateral recolhível em vez de barra superior                                           | a bancada precisa de altura; largura sobra em telas largas             |
-| Gabarito: raio 4, cantoneiras e régua                                                       | a forma vem da ferramenta, sem enfeite                                 |
+| Decisão                                                                                          | Motivo                                                             |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| Fundo cinza-ardósia `#F3F5F7`, superfícies brancas, palco `#101820` só dentro do quadro de vídeo | mesa de edição clara; o escuro isola o quadro                      |
+| Azul-petróleo `#0B4F6C` para ação primária, item ativo, foco e cantoneiras                       | uma só cor de ação, com contraste AA                               |
+| Pronto `#1F6B3A`, revisar `#8A5A00`, falha `#A3321C`, sempre com texto                           | o estado não depende só da cor                                     |
+| Red Hat Display (títulos) e Red Hat Text (interface), pacotes locais; tempos na mono do sistema  | leitura densa sem fonte extra só para números                      |
+| Barra superior de duas linhas, conta no menu do avatar                                           | as três etapas do fluxo ficam à vista; a largura toda é da bancada |
+| Folha de decupagem ao lado de um quadro 9:16 na primeira dobra                                   | mostra o produto em uso                                            |
+| Radix Icons (MIT), raio 4 e 6, cantoneiras de gabarito                                           | a forma vem da ferramenta, sem enfeite                             |
 
 ## O que ficou de fora
 

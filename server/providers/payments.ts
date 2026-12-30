@@ -3,6 +3,12 @@ import { createMercadoPago } from './mercadopago.ts';
 import { createStripe } from './stripe.ts';
 import type { PaymentProvider } from './types.ts';
 
+/** Cobrança de demonstração: Stripe com chave de teste, ou o dublê `fake` dos testes de ponta a ponta. */
+export function isTestPayment(activePayment: string | null, stripeSecretKey: string | undefined): boolean {
+  if (activePayment === 'fake') return true;
+  return activePayment === 'stripe' && (stripeSecretKey?.startsWith('sk_test') ?? false);
+}
+
 /** Provedores habilitados pelo ambiente, indexados pelo nome usado na rota do webhook. */
 export function createPaymentProviders(config: Config): Map<string, PaymentProvider> {
   const providers = new Map<string, PaymentProvider>();

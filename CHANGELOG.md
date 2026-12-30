@@ -2,9 +2,12 @@
 
 ## Unreleased
 
+- Light slate-gray identity with a deep petrol-blue accent, Red Hat Display and Red Hat Text bundled locally, Radix Icons. The sidebar and phone tab bar give way to a two-line top bar; account lives in the avatar menu.
+- New landing built around a cut sheet: numbered suggested cuts with timecodes next to a single 9:16 frame.
+- Test-mode payments (Stripe `sk_test` keys) show a notice with the test cards, in Portuguese, English or Spanish, before leaving for checkout.
+- Behind a trusted proxy the rate limit keys on `CF-Connecting-IP`, then `X-Forwarded-For`. A lost connection shows a retry notice without signing out, and a repeated read cancels the older one.
+- The demo photo under CC BY-SA was replaced by a Pexels one.
 - Renamed from Snipa to Falvi (the earlier name was too close to a crowded "snip" family of tools). Internals follow: `cli/falvi.ts`, `FALVI_PORT`, `falvi.db`, the `falvi_session` cookie and the `falvi-data` Compose volume. Existing installs: see "Migrating from Snipa" in the README.
-- New identity: warm concrete field, black monitor, ultraviolet as the cut color; Onest and Martian Mono bundled locally. Collapsible sidebar navigation (tab bar on phones) with Lucide icons; no counters in navigation.
-- New landing with an interactive proof that runs the server's real suggestion rule on a labelled example excerpt (pause threshold, suggested cuts, sliding 9:16 window, word-by-word caption, batch).
 - Cancel a video that is processing (nothing is charged) or a running batch and resume only the missing clips; revoke the public review link; cancel an open order before any minute is credited; a signed refund webhook takes the minutes back and marks the receipt.
 - Drag-and-drop for video and subtitle files, own tooltip, own slider, status filter with removable chips on the video list.
 - Production configuration fails loudly when a payment provider is selected without its keys; the session cookie is `Secure` by default when `APP_URL` is https.

@@ -8,21 +8,18 @@
       :aria-label="label"
       @click.stop="open = !open"
     >
-      <slot name="trigger"><Ellipsis :size="18" aria-hidden="true" /></slot>
+      <slot name="trigger"><Icon name="dots-horizontal" :size="18" /></slot>
     </button>
-    <div
-      class="menu-list"
-      :class="{ 'is-open': open, 'menu-list--up': up }"
-      role="menu"
-      @click="open = false"
-    >
-      <slot />
-    </div>
+    <Transition name="pop">
+      <div v-show="open" class="menu-list" :class="{ 'menu-list--up': up }" role="menu" @click="open = false">
+        <slot />
+      </div>
+    </Transition>
   </div>
 </template>
 
 <script setup lang="ts">
-import { Ellipsis } from 'lucide-vue-next';
+import Icon from './Icon.vue';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 
 withDefaults(defineProps<{ label: string; triggerClass?: string; up?: boolean }>(), {

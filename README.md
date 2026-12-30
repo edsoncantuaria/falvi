@@ -117,7 +117,7 @@ Transcription works with any server that implements `POST /audio/transcriptions`
 
 1. A Linux server with Docker. Clone, create `.env` with `APP_URL=https://your.domain`, `COOKIE_SECURE=1` and `TRUST_PROXY=1`.
 2. `docker compose up -d --build`. Data lives in the `falvi-data` volume.
-3. Put a reverse proxy with HTTPS in front (Caddy, Nginx or a tunnel) that appends `X-Forwarded-For` and accepts uploads up to 4 GB. Do not expose port 8787 directly while `TRUST_PROXY=1`.
+3. Put a reverse proxy with HTTPS in front (Caddy, Nginx or a tunnel) that sets `CF-Connecting-IP` or appends `X-Forwarded-For` and accepts uploads up to 4 GB. Do not expose port 8787 directly while `TRUST_PROXY=1`.
 4. Register the webhook at the payment provider:
    - Mercado Pago: `https://your.domain/api/webhooks/mercadopago`, topic _payments_; copy the secret to `MERCADOPAGO_WEBHOOK_SECRET`.
    - Stripe: `https://your.domain/api/webhooks/stripe`, events `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, `charge.refunded`. Card installments depend on your Stripe account; Mercado Pago is the safer choice for Brazil.

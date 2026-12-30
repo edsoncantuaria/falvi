@@ -117,7 +117,7 @@ La transcripción funciona con cualquier servicio que implemente `POST /audio/tr
 
 1. Servidor Linux con Docker. Clone y cree `.env` con `APP_URL=https://su.dominio`, `COOKIE_SECURE=1` y `TRUST_PROXY=1`.
 2. `docker compose up -d --build`. Los datos quedan en el volumen `falvi-data`.
-3. Ponga delante un proxy inverso con HTTPS que agregue `X-Forwarded-For` y acepte subidas de hasta 4 GB. Con `TRUST_PROXY=1` no exponga el puerto 8787 directamente.
+3. Ponga delante un proxy inverso con HTTPS que envíe `CF-Connecting-IP` o agregue `X-Forwarded-For` y acepte subidas de hasta 4 GB. Con `TRUST_PROXY=1` no exponga el puerto 8787 directamente.
 4. Registre el webhook en el proveedor de pagos: `https://su.dominio/api/webhooks/mercadopago` (tema pagos) o `https://su.dominio/api/webhooks/stripe` (eventos `checkout.session.*` y `charge.refunded`), y guarde el secreto en la variable correspondiente.
 5. Haga copia de seguridad del volumen.
 

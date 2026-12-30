@@ -8,8 +8,8 @@
   grid-template-columns: 148px minmax(0, 1fr) auto;
   gap: 4px 20px;
   padding: 16px 20px;
-  background: var(--sheet);
-  border: 1px solid var(--grid);
+  background: var(--superficie);
+  border: 1px solid var(--fio-forte);
   align-items: start;
 }
 .reel + .reel {
@@ -19,12 +19,12 @@
   grid-row: 1 / span 2;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: var(--radius-surface);
-  background: var(--monitor);
+  border-radius: var(--r-painel);
+  background: var(--palco);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--ink-2);
+  color: var(--tinta-2);
   font-size: 12px;
 }
 .reel-poster img {
@@ -34,7 +34,7 @@
   display: block;
 }
 .reel-poster span {
-  color: var(--mon-ink-2);
+  color: var(--palco-tinta);
 }
 .reel-main {
   min-width: 0;
@@ -53,7 +53,7 @@
 }
 .reel-meta {
   font-size: var(--text-sm);
-  color: var(--ink-2);
+  color: var(--tinta-2);
 }
 .reel-actions {
   display: flex;
@@ -65,15 +65,15 @@
   height: 36px;
   margin-top: 8px;
   background:
-    repeating-linear-gradient(90deg, var(--ink-2) 0 1px, transparent 1px 10%) bottom / 100% 8px no-repeat,
-    var(--mat);
+    repeating-linear-gradient(90deg, var(--tinta-2) 0 1px, transparent 1px 10%) bottom / 100% 8px no-repeat,
+    var(--fundo);
 }
 .cut-map span {
   position: absolute;
   top: 4px;
   width: 2.2%;
   height: 24px;
-  background: var(--warn);
+  background: var(--revisar);
 }
 .cut-map span.is-ok {
   background: var(--ok);
@@ -105,8 +105,8 @@
   gap: 2px;
   padding: 8px 10px;
   min-height: 52px;
-  background: var(--mat);
-  border-bottom: 4px solid var(--grid);
+  background: var(--fundo);
+  border-bottom: 4px solid var(--fio-forte);
   font-size: 12px;
 }
 .proc-step b {
@@ -118,36 +118,36 @@
   position: relative;
   z-index: 1;
   font-style: normal;
-  color: var(--ink-2);
+  color: var(--tinta-2);
   font-weight: 600;
 }
 .proc-fill {
   position: absolute;
   inset: 0;
-  background: var(--cut-tint);
+  background: var(--acento-suave);
   transform-origin: left;
   transition: transform 900ms linear;
 }
 .proc-step.is-now {
-  border-bottom-color: var(--cut);
+  border-bottom-color: var(--acento);
 }
 .proc-step.is-done {
   border-bottom-color: var(--ok);
 }
 .proc-step.is-done .proc-fill {
-  background: var(--ok-tint);
+  background: var(--ok-fundo);
 }
 .reel--failed {
-  border-left: 4px solid var(--err);
+  border-left: 4px solid var(--falha);
 }
 .reel--busy {
-  border-left: 4px solid var(--cut);
+  border-left: 4px solid var(--acento);
 }
 .reel-error {
   margin-top: 6px;
   padding: 8px 12px;
-  background: var(--err-tint);
-  border-left: 3px solid var(--err);
+  background: var(--falha-fundo);
+  border-left: 3px solid var(--falha);
   font-size: var(--text-sm);
 }
 

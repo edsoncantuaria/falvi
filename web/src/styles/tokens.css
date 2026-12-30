@@ -1,51 +1,49 @@
-/* Falvi — tokens. Mesa de decupagem: concreto quente, monitor preto, ultravioleta como corte.
-   Onest (interface) e Martian Mono (tempo e palavras) vêm do pacote @fontsource-variable, sem CDN;
+/* Falvi — tokens. Mesa de edição clara em cinza-ardósia frio, azul-petróleo como ação.
+   Red Hat Display (títulos) e Red Hat Text (interface) vêm do pacote @fontsource-variable, sem CDN;
    as fontes são importadas em main.ts. */
 
 :root {
-  /* Concreto quente no app; monitor preto na landing e no vídeo; ultravioleta é o acento */
-  --mat: #d9d5cc; /* fundo do app: concreto quente */
-  --mat-deep: #cbc6ba; /* rebaixo */
-  --sheet: #e7e4dc; /* superfície */
-  --sheet-tint: #f2f0ea; /* superfície ativa / hover */
-  --monitor: #121317; /* palco-monitor (exclusivo vídeo/timecode) */
-  --monitor-stage: #1a1c22; /* interior do quadro 16:9 */
-  --ink: #17181c; /* texto primário (>12:1) */
-  --mon-ink: #f1efe9; /* texto sobre o monitor */
-  --mon-ink-2: #b4b2ab;
-  --cut-text-on-monitor: #b5a9ff;
-  --ink-2: #4b4d56; /* texto secundário (>6:1) */
-  --grid: #a39e91; /* borda estrutural */
-  --grid-soft: rgba(23, 24, 28, 0.1);
-  --cut: #4b33f0; /* ultravioleta: ação primária e foco */
-  --cut-press: #3922cc;
-  --cut-text: #3b26d6; /* acento como texto (>6:1) */
-  --on-cut: #ffffff;
-  --cut-tint: #dcd8f4; /* destaque suave de item ativo */
-  --ok: #17684a;
-  --ok-tint: #cfe3d6;
-  --warn: #8a5a00;
-  --warn-tint: #ecddb8;
-  --err: #b3261e;
-  --err-text: #a3201a;
-  --err-press: #8f1d17;
-  --err-tint: #efd0cc;
+  --fundo: #f3f5f7;
+  --superficie: #ffffff;
+  --superficie-sutil: #e9edf1;
+  --fio: rgb(20 32 43 / 0.11);
+  --fio-forte: rgb(20 32 43 / 0.22);
+  --tinta: #14202b;
+  --tinta-2: #4a5966;
+  --tinta-3: #64727e;
+  --acento: #0b4f6c; /* azul-petróleo: ação primária, item ativo, foco */
+  --acento-forte: #083b52; /* hover e pressionado */
+  --acento-suave: #e3eef3;
+  --sobre-acento: #ffffff;
+  --palco: #101820; /* só dentro do quadro de vídeo e da prévia 9:16 */
+  --palco-tinta: #eef3f6;
+  --ok: #1f6b3a;
+  --ok-fundo: #e6f2ea;
+  --revisar: #8a5a00;
+  --revisar-fundo: #fbf1dc;
+  --falha: #a3321c;
+  --falha-fundo: #fbeae6;
 
-  /* Tipografia — família única */
-  --font: 'Onest Variable', 'Onest', system-ui, -apple-system, sans-serif;
-  --mono: 'Martian Mono Variable', 'Martian Mono', ui-monospace, monospace;
+  --r-controle: 4px;
+  --r-painel: 6px;
+  --sombra-1: 0 1px 2px rgb(20 32 43 / 0.05);
+  --sombra-flutuante: 0 18px 40px -24px rgb(20 32 43 / 0.26);
 
-  /* Escala landing (1.333) e UI (1.2) */
-  --text-micro: 0.6875rem; /* 12px */
-  --text-sm: 0.8125rem; /* 14px */
-  --text-base: 0.8125rem; /* 16px */
-  --text-lead: 0.9375rem; /* 19.2px */
-  --text-h3: 0.875rem; /* 23px */
-  --text-h2: 1.25rem;
-  --text-h1: 1.5rem;
-  --text-display: 2rem;
+  --f-display: 'Red Hat Display Variable', system-ui, sans-serif;
+  --f-ui: 'Red Hat Text Variable', system-ui, -apple-system, sans-serif;
+  --f-mono: ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
-  /* Espaçamento 4/8pt */
+  --ease-entrada: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-movimento: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+
+  /* Tipografia */
+  --text-micro: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.95rem;
+
+  /* Espaçamento */
   --sp-1: 4px;
   --sp-2: 8px;
   --sp-3: 12px;
@@ -55,25 +53,14 @@
   --sp-7: 48px;
   --sp-8: 64px;
   --sp-9: 96px;
-
-  /* Forma de gabarito */
-  --radius-chip: 4px;
-  --radius-surface: 6px;
-  --radius-btn: 6px;
-
-  /* Movimento */
-  --dur-fast: 140ms;
-  --dur-base: 320ms;
-  --dur-slow: 520ms;
-  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --sp-10: 120px;
 
   /* Layout */
-  --rail-w: 64px;
-  --ctx-h: 52px;
-  --mobile-bar-h: calc(64px + env(safe-area-inset-bottom, 0px));
+  --topo-1: 52px;
+  --topo-2: 45px;
+  --topo: calc(var(--topo-1) + var(--topo-2));
   --dock-h: 64px;
-  --container-max: 1280px;
+  --container-max: 1180px;
 }
 
 *,
@@ -95,22 +82,22 @@ html {
 body {
   margin: 0;
   color-scheme: light;
-  font-family: var(--font);
+  font-family: var(--f-ui);
   font-size: var(--text-base);
-  line-height: 1.5;
-  color: var(--ink);
-  background-color: var(--mat);
+  line-height: 1.55;
+  color: var(--tinta);
+  background-color: var(--fundo);
   min-height: 100dvh;
   overflow-x: clip;
 }
 
 ::selection {
-  background-color: var(--cut);
-  color: var(--on-cut);
+  background-color: var(--acento);
+  color: var(--sobre-acento);
 }
 
 :focus-visible {
-  outline: 2px solid var(--cut);
+  outline: 2px solid var(--acento);
   outline-offset: 2px;
 }
 
@@ -119,14 +106,35 @@ h2,
 h3,
 h4 {
   margin: 0;
-  color: var(--ink);
-  font-weight: 600;
+  color: var(--tinta);
+  font-family: var(--f-display);
+  font-weight: 700;
+  line-height: 1.2;
   text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(1.3rem, 1.7vw, 1.6rem);
+  letter-spacing: -0.015em;
+}
+
+h2 {
+  font-size: 1.0625rem;
+}
+
+h3,
+h4 {
+  font-size: 0.95rem;
 }
 
 p {
   margin: 0;
   text-wrap: pretty;
+}
+
+b,
+strong {
+  font-weight: 600;
 }
 
 a {
@@ -158,25 +166,18 @@ textarea {
   border: 0;
 }
 
-/* Textura sutil de tapete de corte (grade milimetrada) */
-.mat-grid-bg {
-  background-color: var(--mat);
-  background-image:
-    linear-gradient(to right, rgba(23, 24, 28, 0.07) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(23, 24, 28, 0.07) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
-
-/* Skip link */
 .skip-link {
   position: absolute;
   left: 16px;
   top: -100px;
   z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 12px 16px;
-  background: var(--ink);
-  color: var(--sheet);
-  border-radius: var(--radius-btn);
+  background: var(--tinta);
+  color: var(--superficie);
+  border-radius: var(--r-controle);
   text-decoration: none;
   font-weight: 600;
 }
@@ -193,7 +194,9 @@ textarea {
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
   }
 }

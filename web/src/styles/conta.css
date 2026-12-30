@@ -14,9 +14,11 @@
   font-weight: 600;
   text-decoration: none;
 }
-.subnav a:hover {
-  background: rgba(23, 24, 28, 0.08);
-  border-radius: var(--radius-btn);
+@media (hover: hover) and (pointer: fine) {
+  .subnav a:hover {
+    background: color-mix(in srgb, var(--tinta) 8%, transparent);
+    border-radius: var(--r-controle);
+  }
 }
 .minutos {
   padding: 12px 18px 18px;
@@ -43,61 +45,65 @@
   height: 22px;
   font-size: 11px;
   font-weight: 600;
-  color: var(--ink-2);
+  color: var(--tinta-2);
 }
 .ruler-ticks span {
   position: absolute;
   top: 0;
   padding-left: 4px;
-  border-left: 1px solid var(--ink-2);
+  border-left: 1px solid var(--tinta-2);
   line-height: 20px;
   white-space: nowrap;
 }
 .ruler-ticks .tick-now {
   top: 0;
-  color: var(--ink);
-  border-left: 2px solid var(--ink);
-  background: var(--sheet);
+  color: var(--tinta);
+  border-left: 2px solid var(--tinta);
+  background: var(--superficie);
   z-index: 1;
   padding-inline: 4px 6px;
 }
 .ruler-ticks .tick-end {
   transform: translateX(-100%);
   border-left: 0;
-  border-right: 1px solid var(--ink-2);
+  border-right: 1px solid var(--tinta-2);
   padding: 0 4px 0 0;
 }
 .ruler-bar {
   display: flex;
   height: 44px;
-  border: 1px solid var(--ink-2);
-  background: var(--sheet);
+  border: 1px solid var(--tinta-2);
+  background: var(--superficie);
   overflow: hidden;
 }
 .seg {
   flex: none;
   height: 100%;
-  border-right: 2px solid var(--sheet);
+  border-right: 2px solid var(--superficie);
   position: relative;
 }
 .seg--m1 {
-  background: var(--ink);
+  background: var(--tinta);
 }
 .seg--m2 {
-  background: var(--ink-2);
+  background: var(--tinta-2);
 }
 .seg--m3 {
-  background: var(--warn);
+  background: var(--revisar);
 }
 .seg--free {
-  background: repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px 12px);
-  border-right: 3px solid var(--ink);
+  background: repeating-linear-gradient(90deg, var(--fio-forte) 0 1px, transparent 1px 12px);
+  border-right: 3px solid var(--tinta);
 }
 .seg--new {
-  background: var(--cut-tint);
-  border: 2px solid var(--cut);
+  background: var(--acento-suave);
+  border: 2px solid var(--acento);
   border-left: 0;
-  background-image: repeating-linear-gradient(135deg, rgba(232, 106, 23, 0.28) 0 2px, transparent 2px 9px);
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--acento) 28%, transparent) 0 2px,
+    transparent 2px 9px
+  );
   transform-origin: left;
   display: flex;
   align-items: center;
@@ -106,19 +112,6 @@
 .seg--new b {
   font-size: 14px;
   white-space: nowrap;
-}
-.seg--new.is-fresh {
-  animation: falvi-anexa 320ms var(--ease-out);
-}
-@keyframes falvi-anexa {
-  from {
-    transform: scaleX(0.4);
-    opacity: 0.2;
-  }
-  to {
-    transform: scaleX(1);
-    opacity: 1;
-  }
 }
 .meter-key {
   list-style: none;
@@ -138,28 +131,28 @@
   content: '';
   width: 12px;
   height: 12px;
-  background: var(--ink);
+  background: var(--tinta);
 }
 .meter-key .m2::before {
-  background: var(--ink-2);
+  background: var(--tinta-2);
 }
 .meter-key .m3::before {
-  background: var(--warn);
+  background: var(--revisar);
 }
 .meter-key .free::before {
-  background: var(--sheet);
-  border: 1px solid var(--ink-2);
+  background: var(--superficie);
+  border: 1px solid var(--tinta-2);
 }
 .meter-key .new::before {
-  background: var(--cut-tint);
-  border: 2px solid var(--cut);
+  background: var(--acento-suave);
+  border: 2px solid var(--acento);
 }
 .checkout {
   display: flex;
   flex-direction: column;
   gap: 12px;
   padding-top: 12px;
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid var(--tinta);
 }
 .buy-row {
   display: flex;
@@ -181,7 +174,7 @@
 .opts--plan .opt em {
   font-style: normal;
   font-weight: 600;
-  color: var(--ink-2);
+  color: var(--tinta-2);
 }
 .pay-row {
   display: flex;
@@ -195,8 +188,8 @@
   gap: 12px;
   flex-wrap: wrap;
   padding: 0 12px;
-  border-left: 3px solid var(--warn);
-  background: var(--warn-tint);
+  border-left: 3px solid var(--revisar);
+  background: var(--revisar-fundo);
   font-size: var(--text-sm);
 }
 .open-balance a {
@@ -220,14 +213,14 @@
 }
 .pay-total span {
   font-size: var(--text-sm);
-  color: var(--ink-2);
+  color: var(--tinta-2);
 }
 .acc-lane {
   display: grid;
   grid-template-columns: 240px minmax(0, 1fr);
   gap: 24px;
   padding-top: 16px;
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid var(--tinta);
   scroll-margin-top: 90px;
 }
 .lane-head {
@@ -238,7 +231,7 @@
 }
 .lane-head p {
   font-size: var(--text-sm);
-  color: var(--ink-2);
+  color: var(--tinta-2);
 }
 .lane-head .search-wrap {
   width: 100%;
@@ -260,7 +253,7 @@
   gap: 12px;
   align-items: center;
   min-height: 58px;
-  border-bottom: 1px solid var(--grid);
+  border-bottom: 1px solid var(--fio-forte);
 }
 .member div:first-child {
   display: flex;
@@ -270,7 +263,7 @@
 }
 .member div:first-child span {
   font-size: 12px;
-  color: var(--ink-2);
+  color: var(--tinta-2);
   overflow-wrap: anywhere;
 }
 .member-role {
@@ -297,12 +290,12 @@
   gap: 12px;
   align-items: center;
   padding: 8px 14px;
-  border-bottom: 1px solid var(--grid);
+  border-bottom: 1px solid var(--fio-forte);
   font-size: var(--text-sm);
 }
 .ledger-row small {
   display: block;
-  color: var(--ink-2);
+  color: var(--tinta-2);
 }
 .ledger-actions {
   display: flex;
@@ -319,8 +312,8 @@
 }
 .receipt-box {
   padding: 18px;
-  background: var(--mat);
-  border: 1px solid var(--ink-2);
+  background: var(--fundo);
+  border: 1px solid var(--tinta-2);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -330,7 +323,7 @@
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  border-bottom: 1px dashed var(--grid);
+  border-bottom: 1px dashed var(--fio-forte);
   padding-bottom: 6px;
 }
 
@@ -386,7 +379,25 @@
   .ruler-ticks .tick-now {
     transform: translateX(-100%);
     border-left: 0;
-    border-right: 2px solid var(--ink);
+    border-right: 2px solid var(--tinta);
     padding-inline: 6px 4px;
   }
+}
+
+.test-cards {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+  margin: 0;
+  padding: 12px 0;
+  border-block: 1px solid var(--fio);
+}
+.test-cards dd {
+  margin: 0;
+  font-family: var(--f-mono);
+}
+#conta-minutos,
+#conta-equipe,
+#conta-recibos {
+  scroll-margin-top: calc(var(--topo) + 8px);
 }

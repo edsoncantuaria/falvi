@@ -4,7 +4,7 @@
   grid-template-columns: minmax(0, 1fr) 360px;
   grid-template-areas: 'partitura player';
   gap: 12px;
-  height: max(620px, calc(100dvh - 164px));
+  height: max(520px, calc(100dvh - var(--topo) - 113px));
 }
 .partitura {
   grid-area: partitura;
@@ -21,7 +21,7 @@
   flex-wrap: wrap;
   gap: 6px 12px;
   padding: 8px 14px 6px;
-  border-bottom: 1px solid var(--grid);
+  border-bottom: 1px solid var(--fio-forte);
 }
 .script-head .cut-tabs {
   margin-right: auto;
@@ -47,7 +47,7 @@
 }
 .cut-tc {
   font-size: 13px;
-  color: var(--ink-2);
+  color: var(--tinta-2);
   font-weight: 600;
 }
 .script-title .info-btn {
@@ -63,7 +63,7 @@
   flex: 1;
   min-height: 0;
   scrollbar-width: thin;
-  scrollbar-color: var(--ink-2) var(--mat);
+  scrollbar-color: var(--tinta-2) var(--fundo);
 }
 .fiada,
 .quebra,
@@ -97,7 +97,7 @@
 .fiada-tc {
   font-size: 12px;
   font-weight: 600;
-  color: var(--ink-2);
+  color: var(--tinta-2);
   line-height: 18px;
 }
 .fiada-thumb {
@@ -105,8 +105,8 @@
   display: block;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: var(--radius-surface);
-  background: var(--monitor);
+  border-radius: var(--r-painel);
+  background: var(--palco);
 }
 .fiada-thumb img {
   display: block;
@@ -119,8 +119,8 @@
   top: 0;
   bottom: 0;
   width: 31.64%;
-  border: 1.5px solid var(--cut);
-  background: rgba(232, 106, 23, 0.12);
+  border: 1.5px solid var(--acento);
+  background: color-mix(in srgb, var(--acento) 12%, transparent);
 }
 
 .fiada-band {
@@ -130,16 +130,16 @@
 .fiada-ticks {
   position: relative;
   height: 16px;
-  border-bottom: 1px solid var(--ink-2);
+  border-bottom: 1px solid var(--tinta-2);
   font-size: 10px;
   font-weight: 600;
-  color: var(--ink-2);
+  color: var(--tinta-2);
 }
 .fiada-ticks i {
   position: absolute;
   bottom: 0;
   height: 4px;
-  border-left: 1px solid var(--ink-2);
+  border-left: 1px solid var(--tinta-2);
 }
 .fiada-ticks i.is-major {
   height: 9px;
@@ -157,7 +157,7 @@
 }
 .fiada-wavebox {
   height: 38px;
-  background: var(--mat);
+  background: var(--fundo);
   cursor: text;
 }
 .fiada-wave {
@@ -167,11 +167,11 @@
 }
 .fiada-wave path {
   fill: none;
-  stroke: var(--ink-2);
+  stroke: var(--tinta-2);
   stroke-width: 2.4;
 }
 .fiada:not(.is-active) .fiada-wave path {
-  stroke: var(--ink-2);
+  stroke: var(--tinta-2);
 }
 .fiada-head {
   position: absolute;
@@ -179,7 +179,7 @@
   bottom: 0;
   left: -1px;
   width: 2px;
-  background: var(--ink);
+  background: var(--tinta);
   pointer-events: none;
   z-index: 3;
 }
@@ -189,7 +189,7 @@
   left: -5px;
   top: 0;
   border: 6px solid transparent;
-  border-top-color: var(--ink);
+  border-top-color: var(--tinta);
 }
 .fiada-head[hidden] {
   display: none;
@@ -209,17 +209,17 @@
   padding: 3px 0;
   border: 0;
   background: transparent;
-  border-radius: 2px;
+  border-radius: var(--r-controle);
   cursor: pointer;
   font: inherit;
-  color: var(--ink);
+  color: var(--tinta);
   text-align: left;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .fiada:not(.is-active) .word {
-  color: var(--ink-2);
+  color: var(--tinta-2);
 }
 /* na bancada as palavras correm como texto; o tempo fica na onda, na régua e na agulha */
 .partitura .fiada-words {
@@ -229,23 +229,25 @@
   flex: 0 0 auto;
   padding-inline: 4px;
 }
-.word:hover {
-  background: var(--mat);
+@media (hover: hover) and (pointer: fine) {
+  .word:hover {
+    background: var(--fundo);
+  }
 }
 .word.is-out {
-  color: var(--ink-2);
+  color: var(--tinta-2);
   text-decoration: line-through;
 }
 .word.is-now {
-  background: var(--ink);
-  color: var(--sheet);
+  background: var(--tinta);
+  color: var(--superficie);
 }
 .word.is-picked {
-  box-shadow: 0 0 0 2px var(--cut);
+  box-shadow: 0 0 0 2px var(--acento);
 }
 .word.is-in.is-now,
 .word.is-end.is-now {
-  background: var(--ink);
+  background: var(--tinta);
 }
 
 /* colchete do corte: abraça onda e palavras, com alças de 44 px nas pontas */
@@ -253,16 +255,16 @@
   position: absolute;
   top: -1px;
   bottom: -1px;
-  border-block: 3px solid var(--cut);
-  background: rgba(232, 106, 23, 0.07);
+  border-block: 3px solid var(--acento);
+  background: color-mix(in srgb, var(--acento) 7%, transparent);
   pointer-events: none;
   z-index: 2;
 }
 .fiada-cut.has-in {
-  border-left: 3px solid var(--cut);
+  border-left: 3px solid var(--acento);
 }
 .fiada-cut.has-out {
-  border-right: 3px solid var(--cut);
+  border-right: 3px solid var(--acento);
 }
 .trim {
   position: absolute;
@@ -288,8 +290,8 @@
 }
 .trim i {
   width: 14px;
-  background: var(--cut);
-  border-radius: 3px;
+  background: var(--acento);
+  border-radius: var(--r-controle);
   position: relative;
 }
 .trim i::after {
@@ -300,10 +302,12 @@
   width: 4px;
   height: 18px;
   margin-top: -9px;
-  border-inline: 1px solid var(--sheet);
+  border-inline: 1px solid var(--superficie);
 }
-.trim:hover i {
-  background: var(--cut-press);
+@media (hover: hover) and (pointer: fine) {
+  .trim:hover i {
+    background: var(--acento-forte);
+  }
 }
 .fiada-foot {
   position: relative;
@@ -314,16 +318,16 @@
   position: absolute;
   top: 0;
   padding: 0 8px;
-  border-radius: var(--radius-chip);
-  background: var(--cut);
-  color: var(--on-cut);
+  border-radius: var(--r-controle);
+  background: var(--acento);
+  color: var(--sobre-acento);
   font-size: 12px;
   font-weight: 600;
   line-height: 22px;
   white-space: nowrap;
 }
 .fiada.is-active .fiada-side .fiada-tc {
-  color: var(--cut-text);
+  color: var(--acento);
 }
 
 .cue-editor {
@@ -359,7 +363,7 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--ink-2);
+  color: var(--tinta-2);
   font: inherit;
   font-size: 12px;
   font-weight: 600;
@@ -372,14 +376,14 @@
   min-width: 6px;
   background: repeating-linear-gradient(
     135deg,
-    rgba(232, 106, 23, 0.55) 0 2px,
-    rgba(18, 63, 94, 0.8) 2px 5px
+    color-mix(in srgb, var(--acento) 55%, transparent) 0 2px,
+    color-mix(in srgb, var(--palco) 80%, transparent) 2px 5px
   );
 }
 .quebra-btn::after {
   content: '';
   flex: 1;
-  border-top: 1px dashed var(--ink-2);
+  border-top: 1px dashed var(--tinta-2);
 }
 .quebra-btn span {
   order: 2;
@@ -388,16 +392,18 @@
 .quebra-btn::after {
   order: 3;
 }
-.quebra-btn:hover {
-  color: var(--cut-text);
+@media (hover: hover) and (pointer: fine) {
+  .quebra-btn:hover {
+    color: var(--acento);
+  }
 }
 .gap-row {
   align-items: center;
   min-height: 44px;
   font-size: 12px;
-  color: var(--ink-2);
-  border-block: 1px dotted var(--grid);
-  background: var(--mat);
+  color: var(--tinta-2);
+  border-block: 1px dotted var(--fio-forte);
+  background: var(--fundo);
 }
 .gap-row span:first-child {
   font-weight: 600;
@@ -410,23 +416,19 @@
   gap: 8px;
   flex-wrap: wrap;
   padding: 8px 14px;
-  border-top: 1px solid var(--grid);
-  background: var(--sheet);
+  border-top: 1px solid var(--fio-forte);
+  background: var(--superficie);
 }
 .word-bar span {
   flex: 1;
   min-width: 140px;
   font-size: 13px;
-  color: var(--ink-2);
+  color: var(--tinta-2);
   line-height: 1.3;
 }
 .word-bar.is-ready {
-  background: var(--cut-tint);
-  border-top-color: var(--cut);
-}
-.word-bar.is-ready .btn {
-  border-color: var(--cut);
-  background: var(--sheet);
+  background: var(--acento-suave);
+  border-top-color: var(--acento);
 }
 
 .dock,
@@ -452,15 +454,10 @@
 @media (max-width: 767px) {
   /* o conteúdo rola acima da barra de ações e da régua-mestre: nada passa por baixo delas */
   #view-bancada {
-    flex: 1;
-    min-height: 0;
     padding: 0;
     gap: 0;
   }
   .bench {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
     align-content: start;
     grid-auto-rows: max-content;
     gap: 8px;
@@ -494,7 +491,7 @@
   }
   .fiadas {
     flex: none;
-    max-height: 460px;
+    overflow: visible;
     padding-bottom: 20px;
   }
   /* no celular a fiada ocupa a largura toda: onda no alto, palavras quebram em linhas, alças de 44 px sobre a onda */
@@ -550,20 +547,23 @@
   .word-bar.is-ready {
     display: flex;
     position: sticky;
-    bottom: 0;
+    bottom: var(--dock-h);
     z-index: 5;
-    border-top: 2px solid var(--cut);
+    border-top: 2px solid var(--acento);
   }
   /* barra de decisão na zona do polegar, em fluxo entre a partitura e a régua-mestre */
   .dock {
     display: flex;
+    position: sticky;
+    bottom: 0;
+    z-index: 6;
     flex: none;
     height: var(--dock-h);
     align-items: center;
     gap: 8px;
     padding: 8px 10px;
-    background: var(--sheet);
-    border-top: 1px solid var(--grid);
+    background: var(--superficie);
+    border-top: 1px solid var(--fio-forte);
   }
   .dock .btn-primary {
     flex: 1.5;
@@ -599,13 +599,13 @@
     justify-content: flex-end;
     gap: 8px;
     padding: 10px 14px;
-    background: var(--sheet);
-    border-top: 1px solid var(--grid);
+    background: var(--superficie);
+    border-top: 1px solid var(--fio-forte);
   }
   .player {
     align-self: start;
     position: sticky;
-    top: 0;
+    top: calc(var(--topo) + 8px);
   }
   .player-row {
     flex: none;

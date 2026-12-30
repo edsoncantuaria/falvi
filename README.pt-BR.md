@@ -117,7 +117,7 @@ A transcrição funciona com qualquer serviço que implemente `POST /audio/trans
 
 1. Servidor Linux com Docker. Clone e crie o `.env` com `APP_URL=https://seu.dominio`, `COOKIE_SECURE=1` e `TRUST_PROXY=1`.
 2. `docker compose up -d --build`. Os dados ficam no volume `falvi-data`.
-3. Coloque na frente um proxy reverso com HTTPS (Caddy, Nginx ou túnel) que acrescente `X-Forwarded-For` e aceite envio de até 4 GB. Com `TRUST_PROXY=1`, não exponha a porta 8787 direto.
+3. Coloque na frente um proxy reverso com HTTPS (Caddy, Nginx ou túnel) que envie `CF-Connecting-IP` ou acrescente `X-Forwarded-For` e aceite envio de até 4 GB. Com `TRUST_PROXY=1`, não exponha a porta 8787 direto.
 4. Cadastre o webhook no provedor de pagamento:
    - Mercado Pago: `https://seu.dominio/api/webhooks/mercadopago`, tópico _pagamentos_; copie o segredo para `MERCADOPAGO_WEBHOOK_SECRET`.
    - Stripe: `https://seu.dominio/api/webhooks/stripe`, eventos `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`, `checkout.session.expired`, `charge.refunded`. Parcelamento no cartão depende da conta Stripe; para o Brasil, o Mercado Pago é o caminho seguro.

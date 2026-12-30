@@ -67,15 +67,15 @@ async function recordGif(page: Page): Promise<void> {
 async function socialImage(browser: Browser): Promise<void> {
   const shot = readFileSync(join(SHOTS, 'bancada.png')).toString('base64');
   const font = readFileSync(
-    'node_modules/@fontsource-variable/onest/files/onest-latin-wght-normal.woff2',
+    'node_modules/@fontsource-variable/red-hat-display/files/red-hat-display-latin-wght-normal.woff2',
   ).toString('base64');
   const page = await browser.newPage({ viewport: { width: 1280, height: 640 } });
   await page.setContent(`<style>
     @font-face{font-family:H;src:url(data:font/woff2;base64,${font})}
-    body{margin:0;width:1280px;height:640px;overflow:hidden;background:#121317;color:#f1efe9;font-family:H;font-weight:600}
-    h1{margin:44px 64px 0;font-size:64px;letter-spacing:-.03em}p{margin:4px 64px 28px;font-size:28px;font-weight:400;color:#b5a9ff}
-    img{display:block;margin:0 64px;width:1152px;border:1px solid #4a4c55;border-radius:6px}
-  </style><h1>Falvi</h1><p>Vídeo longo em Shorts 9:16 que você revisa antes de publicar.</p>
+    body{margin:0;width:1280px;height:640px;overflow:hidden;background:#f3f5f7;color:#14202b;font-family:H;font-weight:700}
+    h1{margin:44px 64px 0;font-size:64px;letter-spacing:-.03em}p{margin:4px 64px 28px;font-size:28px;font-weight:400;color:#0b4f6c}
+    img{display:block;margin:0 64px;width:1152px;border:1px solid #c9ced3;border-radius:6px}
+  </style><h1><svg width="52" height="52" viewBox="0 0 32 32" style="vertical-align:-6px;margin-right:16px"><rect width="32" height="32" rx="4" fill="#0b4f6c"/><rect x="10.375" y="6" width="11.25" height="20" rx="1" fill="#fff"/></svg>Falvi</h1><p>Vídeo longo em Shorts 9:16 que você revisa antes de publicar.</p>
   <img src="data:image/png;base64,${shot}">`);
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: 'web/public/og.png' });

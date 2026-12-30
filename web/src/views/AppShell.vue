@@ -1,7 +1,7 @@
 <template>
   <a class="skip-link" href="#app-main">Pular para o conteúdo</a>
   <div class="shell">
-    <SideNav @leave="leave" />
+    <TopNav @leave="leave" />
     <main id="app-main">
       <RouterView />
     </main>
@@ -11,7 +11,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, watch } from 'vue';
 import { RouterView, useRoute, useRouter } from 'vue-router';
-import SideNav from '../components/SideNav.vue';
+import TopNav from '../components/TopNav.vue';
 import { bench, refreshProjects, restoreProject, startPolling, stopPolling } from '../state/bench.ts';
 import { logout } from '../state/session.ts';
 

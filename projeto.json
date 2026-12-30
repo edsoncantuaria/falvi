@@ -4,36 +4,38 @@
   "nome_anterior": "Snipa (reprovado em 21/12/2026: derivação literal de snip, pronúncia ambígua, saturação snip* na categoria, snipa.com registrado)",
   "descricao": "Corta vídeo longo em Shorts 9:16 revisáveis, sem caixa-preta: transcreve, sugere cortes pelas pausas, gabarito móvel, legendas e lote exportado.",
   "paleta": [
-    "#D9D5CC campo-concreto-quente",
-    "#E7E4DC folha",
-    "#F2F0EA folha-ativa",
-    "#121317 monitor",
-    "#17181C tinta",
-    "#4B4D56 tinta-secundaria",
-    "#A39E91 grade",
-    "#4B33F0 corte-ultravioleta",
-    "#3B26D6 corte-como-texto",
-    "#17684a pronto",
+    "#F3F5F7 fundo",
+    "#FFFFFF superficie",
+    "#E9EDF1 superficie-sutil",
+    "#14202B tinta",
+    "#4A5966 tinta-2",
+    "#0B4F6C acento",
+    "#083B52 acento-forte",
+    "#101820 palco",
+    "#1F6B3A ok",
     "#8A5A00 revisar",
-    "#B3261E descartado"
+    "#A3321C falha"
   ],
-  "fontes": ["Onest Variable (interface)", "Martian Mono Variable (tempos e palavras)"],
+  "fontes": [
+    "Red Hat Display Variable (títulos)",
+    "Red Hat Text Variable (interface)",
+    "monoespaçada do sistema (tempos)"
+  ],
   "fingerprint": {
-    "layout": "landing em duas faixas: faixa de monitor preto com manchete à esquerda e a prova interativa em largura total (transcrição com pausas, quadro 16:9 com gabarito 9:16 deslizante, prévia vertical, lote), depois mesa de concreto com manifesto de arquivos em linhas, quadro faz/não faz e preços em régua; app com barra lateral recolhível e bancada com partitura + painel do 9:16",
-    "tipografia": "Onest Variable 600 em manchete e interface; Martian Mono Variable para tempo, palavras e extensões; sem serifa",
-    "cor_campo": "concreto quente #D9D5CC no app, monitor #121317 na landing e no vídeo, ultravioleta #4B33F0 só como corte/ação",
-    "forma": "gabarito de corte com cantoneiras, raio 4-8, trilho fino de slider; sem pílula decorativa",
-    "navegacao": "barra lateral de 216px (vídeos, bancada, lote, conta) que recolhe para 60px só com ícones; barra de abas inferior no celular; sem contadores",
-    "movimento": "prova interativa: scrub de cinco fases (frase, cortes, gabarito desliza, legenda palavra a palavra, lote) com regra real de sugestão; só transform e opacity; reduced-motion deixa o estado final"
+    "layout": "folha de decupagem (lista numerada de cortes com timecode) ao lado de um quadro 9:16 na primeira dobra; seções em fios; app com bancada em partitura + quadro",
+    "tipografia": "Red Hat Display em títulos, Red Hat Text na interface, mono do sistema em timecodes",
+    "cor_campo": "cinza-ardósia frio claro com azul-petróleo profundo como ação; escuro só dentro do quadro de vídeo",
+    "forma": "cantoneiras de gabarito 2px, raio 4 e 6, fios horizontais, sem pílula decorativa",
+    "navegacao": "barra superior de duas linhas com três abas; conta no menu do avatar",
+    "movimento": "selecionar corte troca o quadro por opacidade, ajusta as cantoneiras e desenha o filete da linha"
   },
-  "comparacao": "diferença em 6/6 contra o Snipa anterior (campo, tipografia, forma de navegação, composição da landing, acento e movimento) e em pelo menos 5/6 contra Tovena, Dofri, Mirton, Bivon, Habora, Lelko, Trunva, Jovara, Sazumi, Nuncia, Vekaro e Velmia",
   "anti_padrao": [
     "hero em 2 colunas iguais com mockup",
     "grade de cards iguais",
     "glow, aurora ou gradiente decorativo",
     "sidebar saturada"
   ],
-  "navegacao": "barra lateral recolhível de 216px/60px com ícones lucide; barra de abas no celular",
-  "campo": "concreto quente (#D9D5CC) no app; faixa de monitor preto (#121317) na landing",
-  "layout": "Forma: gabarito de corte com cantoneiras, raio 4-8; Navegação: barra lateral recolhível, abas no celular; Campo: concreto quente + monitor preto; animação-assinatura: scrub de cinco fases da prova (frase → cortes → gabarito desliza → legenda palavra a palavra → lote)"
+  "navegacao": "barra superior de duas linhas com três abas; conta no menu do avatar",
+  "campo": "cinza-ardósia frio claro com azul-petróleo profundo como ação; escuro só dentro do quadro de vídeo",
+  "layout": "folha de decupagem (lista numerada de cortes com timecode) ao lado de um quadro 9:16 na primeira dobra; seções em fios; app com bancada em partitura + quadro"
 }

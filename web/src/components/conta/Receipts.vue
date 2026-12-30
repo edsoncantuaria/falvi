@@ -4,7 +4,7 @@
       <h2>Recibos</h2>
       <p>Compras e saldo em aberto, do mais recente ao mais antigo.</p>
       <div class="search-wrap">
-        <Search :size="16" aria-hidden="true" />
+        <Icon name="magnifying-glass" />
         <label for="invoice-search" class="sr-only">Buscar recibos</label>
         <input
           id="invoice-search"
@@ -63,7 +63,7 @@
 </template>
 
 <script setup lang="ts">
-import { Search } from 'lucide-vue-next';
+import Icon from '../ui/Icon.vue';
 import { computed, ref } from 'vue';
 import type { Receipt } from '@shared/types.ts';
 import { brl } from '../../lib/format.ts';

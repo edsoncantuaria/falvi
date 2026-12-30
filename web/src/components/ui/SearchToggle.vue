@@ -9,10 +9,10 @@
       aria-expanded="false"
       @click="openSearch"
     >
-      <Search :size="16" aria-hidden="true" />
+      <Icon name="magnifying-glass" />
     </button>
     <div v-else class="search-wrap search-wrap--expanded">
-      <Search :size="16" aria-hidden="true" />
+      <Icon name="magnifying-glass" />
       <label :for="id" class="sr-only">{{ label }}</label>
       <input
         :id="id"
@@ -31,14 +31,14 @@
         aria-label="Fechar busca"
         @click="closeSearch"
       >
-        <X :size="16" aria-hidden="true" />
+        <Icon name="cross-2" />
       </button>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { Search, X } from 'lucide-vue-next';
+import Icon from './Icon.vue';
 import { computed, nextTick, ref } from 'vue';
 
 const props = defineProps<{

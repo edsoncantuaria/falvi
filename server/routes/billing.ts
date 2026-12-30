@@ -8,6 +8,7 @@ import { limits, rateLimit } from '../auth/rate-limit.ts';
 import * as billing from '../db/billing.ts';
 import * as projects from '../db/projects.ts';
 import type { Deps } from '../deps.ts';
+import { isTestPayment } from '../providers/payments.ts';
 import { HttpError, appUrl, notFound, readBody, type Env } from '../http.ts';
 
 const checkoutSchema = z
@@ -39,6 +40,7 @@ export function billingRoutes(deps: Deps): Hono<Env> {
       receipts: billing.listReceipts(deps.db, p.workspaceId),
       plans: Object.values(PLANS),
       paymentsEnabled: deps.activePayment !== null,
+      pagamentoTeste: isTestPayment(deps.activePayment, deps.config.STRIPE_SECRET_KEY),
     });
   });
 

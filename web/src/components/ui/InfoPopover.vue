@@ -7,21 +7,24 @@
       :aria-label="label"
       @click.stop="open = !open"
     >
-      <Info :size="16" aria-hidden="true" />
+      <Icon name="info-circled" />
     </button>
-    <span
-      class="info-popover"
-      :class="[{ 'is-open': open }, left ? 'info-popover--left' : '']"
-      role="region"
-      :aria-label="label"
-    >
-      <slot />
-    </span>
+    <Transition name="pop">
+      <span
+        v-show="open"
+        class="info-popover"
+        :class="left ? 'info-popover--left' : ''"
+        role="region"
+        :aria-label="label"
+      >
+        <slot />
+      </span>
+    </Transition>
   </span>
 </template>
 
 <script setup lang="ts">
-import { Info } from 'lucide-vue-next';
+import Icon from './Icon.vue';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 
 defineProps<{ label: string; left?: boolean }>();

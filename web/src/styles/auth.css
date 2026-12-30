@@ -19,52 +19,18 @@
 }
 
 .auth-head h1 {
-  font-size: clamp(1.75rem, 4vw, 2.75rem);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  max-width: 18ch;
+  max-width: 22ch;
 }
 
 .auth-form-side {
   width: min(440px, 100%);
 }
 
-/* Cantoneiras do gabarito em volta do formulário */
-.gauge-corner {
-  position: absolute;
-  width: 28px;
-  height: 28px;
-  border: 2.5px solid var(--ink);
-  pointer-events: none;
-}
-
-.gauge-corner--tl {
-  left: -10px;
-  top: -10px;
-  border-width: 2.5px 0 0 2.5px;
-}
-.gauge-corner--tr {
-  right: -10px;
-  top: -10px;
-  border-width: 2.5px 2.5px 0 0;
-}
-.gauge-corner--bl {
-  left: -10px;
-  bottom: -10px;
-  border-width: 0 0 2.5px 2.5px;
-}
-.gauge-corner--br {
-  right: -10px;
-  bottom: -10px;
-  border-width: 0 2.5px 2.5px 0;
-}
-
 .auth-card {
-  position: relative;
   width: 100%;
-  background: var(--sheet);
-  border: 1px solid var(--grid);
-  border-radius: var(--radius-surface);
+  background: var(--superficie);
+  border: 1px solid var(--fio-forte);
+  border-radius: var(--r-painel);
   padding: 28px;
   display: flex;
   flex-direction: column;
@@ -74,28 +40,24 @@
 .auth-tabs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 4px;
-  padding: 4px;
-  background: var(--mat);
-  border: 1px solid var(--grid);
-  border-radius: var(--radius-btn);
+  border-bottom: 1px solid var(--fio);
 }
 
 .auth-tab {
   min-height: 44px;
   border: 0;
-  border-radius: var(--radius-surface);
+  border-bottom: 2px solid transparent;
   background: transparent;
-  color: var(--ink-2);
+  color: var(--tinta-2);
   font-size: var(--text-sm);
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
 }
 
 .auth-tab[aria-selected='true'] {
-  background: var(--sheet);
-  color: var(--ink);
-  box-shadow: inset 0 -2px 0 var(--cut);
+  border-bottom-color: var(--acento);
+  color: var(--acento);
+  font-weight: 600;
 }
 
 .auth-panel {
@@ -108,7 +70,7 @@
   display: flex;
 }
 
-/* 404 na metáfora do tapete de corte */
+/* 404 */
 .notfound-wrap {
   min-height: 100dvh;
   display: flex;
@@ -119,9 +81,9 @@
 
 .notfound-card {
   width: min(560px, 100%);
-  background: var(--sheet);
-  border: 1px solid var(--grid);
-  border-radius: var(--radius-surface);
+  background: var(--superficie);
+  border: 1px solid var(--fio-forte);
+  border-radius: var(--r-painel);
   padding: 36px;
   display: flex;
   flex-direction: column;
@@ -130,11 +92,11 @@
 }
 
 .notfound-code {
+  font-family: var(--f-display);
   font-size: clamp(3rem, 8vw, 4.75rem);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 0.95;
-  letter-spacing: -0.04em;
-  color: var(--cut-text);
+  color: var(--acento);
 }
 
 @media (max-width: 900px) {

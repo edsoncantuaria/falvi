@@ -37,5 +37,6 @@ export function showToast(message: string, variant: ToastVariant = 'ok', action?
   const toast = reactive<Toast>({ id: (next += 1), message, variant, action, open: false });
   toasts.push(toast);
   requestAnimationFrame(() => (toast.open = true));
-  setTimeout(() => dismissToast(toast.id), action ? ACTION_MS : VISIBLE_MS);
+  // erro fica na tela até a pessoa fechar
+  if (variant !== 'err') setTimeout(() => dismissToast(toast.id), action ? ACTION_MS : VISIBLE_MS);
 }

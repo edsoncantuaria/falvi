@@ -44,7 +44,14 @@ export const router = createRouter({
 });
 
 router.beforeEach(async (to) => {
-  if (!session.loaded) await loadMe();
+  if (!session.loaded) {
+    try {
+      await loadMe();
+    } catch {
+      // sem resposta do servidor não se conclui que a pessoa saiu: a tela abre com o aviso de rede
+      return true;
+    }
+  }
   if (to.meta.auth && !session.me) return { path: '/entrar', query: { next: to.fullPath } };
   if (to.meta.guest && session.me) return '/app';
   return true;

@@ -30,7 +30,7 @@
             :aria-checked="showOriginal"
             @click="showOriginal = !showOriginal"
           >
-            <Check v-if="showOriginal" :size="14" aria-hidden="true" /> Texto original
+            <Icon v-if="showOriginal" name="check" /> Texto original
           </button>
         </MenuButton>
       </div>
@@ -97,14 +97,14 @@
       <button type="button" class="btn btn-secondary btn-sm" @click="trimAtWord('start')">Entrar aqui</button>
       <button type="button" class="btn btn-secondary btn-sm" @click="trimAtWord('end')">Sair aqui</button>
       <button type="button" class="btn btn-ghost btn-icon" aria-label="Limpar seleção" @click="picked = null">
-        <X :size="16" aria-hidden="true" />
+        <Icon name="cross-2" />
       </button>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { Check, X } from 'lucide-vue-next';
+import Icon from '../ui/Icon.vue';
 import { computed, nextTick, reactive, ref, watch } from 'vue';
 import type { Cut, Word } from '@shared/types.ts';
 import { buildItems, rulerSpan, type PieceItem } from '../../lib/partitura.ts';

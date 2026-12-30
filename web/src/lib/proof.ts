@@ -1,5 +1,11 @@
 import { groupWords, spreadWords } from '@shared/cues.ts';
-import { CENTERED_CROP, suggestCuts, type Pick } from '@shared/suggest.ts';
+import {
+  buildCandidates,
+  CENTERED_CROP,
+  pickNonOverlapping,
+  titleFromText,
+  type Pick,
+} from '@shared/suggest.ts';
 import type { Cue, Silence, Word } from '@shared/types.ts';
 
 /** Trecho de exemplo da landing: fala fictícia, rotulada como demonstração. As pausas são reais no tempo. */
@@ -34,6 +40,50 @@ const SENTENCES: { gap: number; text: string }[] = [
   {
     gap: 1.4,
     text: 'Se o cliente precisa aprovar, um link de revisão mostra só o que foi liberado e vale por sete dias.',
+  },
+  {
+    gap: 2.1,
+    text: 'Entrevista longa costuma render mais de um corte, porque cada pergunta abre uma ideia própria.',
+  },
+  {
+    gap: 0.8,
+    text: 'Vale conferir o nome próprio e o termo técnico na legenda antes de aprovar o trecho.',
+  },
+  {
+    gap: 1.8,
+    text: 'Quando a janela fica fora de quem fala, basta arrastar o gabarito até o rosto certo.',
+  },
+  {
+    gap: 0.7,
+    text: 'A folha de cortes mostra o tempo de entrada e de saída de cada clipe do lote.',
+  },
+  {
+    gap: 1.6,
+    text: 'Um trecho fraco é descartado na revisão e simplesmente não entra no arquivo final.',
+  },
+  {
+    gap: 0.9,
+    text: 'O resto segue para o render em 1080 por 1920 com a legenda já no lugar.',
+  },
+  {
+    gap: 2.0,
+    text: 'Quem produz para clientes ganha um histórico claro do que foi aprovado e do que ficou de fora.',
+  },
+  {
+    gap: 0.8,
+    text: 'O link de revisão evita arquivo pesado em conversa e resposta perdida no meio do caminho.',
+  },
+  {
+    gap: 1.9,
+    text: 'Estúdio pequeno costuma gravar uma vez por semana e publicar recortes durante vários dias.',
+  },
+  {
+    gap: 0.7,
+    text: 'Com a lista de tempos em mãos, qualquer editor reabre o material e ajusta o que quiser.',
+  },
+  {
+    gap: 1.7,
+    text: 'No fim, o lote chega em um arquivo compactado, com vídeo, legenda e tempos de cada corte.',
   },
 ];
 
@@ -72,6 +122,9 @@ export function silencesAbove(words: Word[], minSeconds: number): Silence[] {
   return out;
 }
 
+/** A folha de exemplo mostra mais candidatos do que a sugestão automática daria a um trecho tão curto. */
+const PROOF_CUTS = 5;
+
 /** Roda a regra do servidor (falas por pausa, nota por densidade/duração/pausas) sobre o trecho de exemplo. */
 export function runProof(pauseSeconds: number): ProofRun {
   const words = BASE_WORDS;
@@ -79,7 +132,13 @@ export function runProof(pauseSeconds: number): ProofRun {
   const durationS = last ? last.end + 1 : 0;
   const silences = silencesAbove(words, pauseSeconds);
   const cues = groupWords(words, pauseSeconds);
-  return { words, cues, silences, cuts: suggestCuts(cues, silences, durationS), durationS };
+  const cuts = pickNonOverlapping(buildCandidates(cues, silences), PROOF_CUTS).map((c) => ({
+    title: titleFromText(c.text),
+    start: c.start,
+    end: c.end,
+    crop: CENTERED_CROP,
+  }));
+  return { words, cues, silences, cuts, durationS };
 }
 
 export interface ProofFrame {
@@ -89,17 +148,23 @@ export interface ProofFrame {
   speaker: number;
 }
 
-export const PROOF_FRAMES: ProofFrame[] = [
-  {
-    src: '/demo/q2.jpg',
-    alt: 'Uma pessoa à esquerda fala ao microfone e a outra a ouve, de perfil, à direita',
-    speaker: 0.02,
-  },
-  {
-    src: '/demo/q1.jpg',
-    alt: 'Duas pessoas frente a frente numa mesa de gravação, com um microfone para cada uma',
-    speaker: 0.012,
-  },
-];
+const Q1 = {
+  src: '/demo/q1.jpg',
+  alt: 'Duas pessoas frente a frente numa mesa de gravação, com um microfone para cada uma',
+};
+const Q2 = {
+  src: '/demo/q2.jpg',
+  alt: 'Uma pessoa à esquerda fala ao microfone e a outra a ouve, de perfil, à direita',
+};
+const Q3 = {
+  src: '/demo/q3.jpg',
+  alt: 'Uma pessoa fala ao microfone enquanto a outra, de costas, a escuta',
+};
 
-export const PROOF_START_CROP = CENTERED_CROP;
+export const PROOF_FRAMES: ProofFrame[] = [
+  { ...Q2, speaker: 0.02 },
+  { ...Q1, speaker: 0.684 },
+  { ...Q3, speaker: 0.15 },
+  { ...Q1, speaker: 0.012 },
+  { ...Q2, speaker: 0.54 },
+];

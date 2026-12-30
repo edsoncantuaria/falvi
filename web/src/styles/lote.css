@@ -28,7 +28,7 @@
   gap: 4px 12px;
   flex-wrap: wrap;
   padding: 6px 16px;
-  border-bottom: 1px solid var(--grid);
+  border-bottom: 1px solid var(--fio-forte);
 }
 .folha-head h2 {
   font-size: 1.0625rem;
@@ -50,7 +50,7 @@
   gap: 16px;
   align-items: center;
   padding: 12px 16px;
-  border-bottom: 1px solid var(--grid);
+  border-bottom: 1px solid var(--fio-forte);
 }
 .strip.is-off .strip-frame {
   opacity: 0.45;
@@ -60,8 +60,8 @@
   width: 108px;
   aspect-ratio: 9 / 16;
   overflow: hidden;
-  background: var(--monitor);
-  border-radius: 2px;
+  background: var(--palco);
+  border-radius: var(--r-controle);
 }
 .strip-frame .out-img {
   position: absolute;
@@ -81,15 +81,15 @@
   display: inline-block;
   padding: 0 6px;
   margin-right: 4px;
-  background: var(--ink);
-  color: var(--sheet);
-  border-radius: var(--radius-chip);
+  background: var(--tinta);
+  color: var(--superficie);
+  border-radius: var(--r-controle);
   font-size: 12px;
   line-height: 20px;
 }
 .strip-info p {
   font-size: var(--text-sm);
-  color: var(--ink-2);
+  color: var(--tinta-2);
 }
 .strip-legend {
   font-size: 13px;
@@ -99,8 +99,8 @@
   height: 12px;
   margin-block: 4px;
   background:
-    repeating-linear-gradient(90deg, var(--ink-2) 0 1px, transparent 1px 10%) bottom / 100% 6px no-repeat,
-    var(--mat);
+    repeating-linear-gradient(90deg, var(--tinta-2) 0 1px, transparent 1px 10%) bottom / 100% 6px no-repeat,
+    var(--fundo);
 }
 .strip-map span {
   position: absolute;
@@ -117,19 +117,19 @@
 .strip-prog {
   width: 100%;
   height: 6px;
-  background: var(--mat);
+  background: var(--fundo);
   overflow: hidden;
 }
 .strip-prog i {
   display: block;
   height: 100%;
-  background: var(--cut);
+  background: var(--acento);
   transform-origin: left;
 }
 .safe-note {
   padding: 10px 16px;
   font-size: var(--text-sm);
-  color: var(--ink-2);
+  color: var(--tinta-2);
 }
 /* romaneio: o pacote separado da folha */
 .romaneio {
@@ -137,7 +137,7 @@
   flex-direction: column;
   gap: 10px;
   padding: 14px 16px;
-  border-top: 4px solid var(--ink);
+  border-top: 4px solid var(--tinta);
 }
 .romaneio h2 {
   font-size: 1.0625rem;
@@ -152,18 +152,18 @@
   flex-direction: column;
   gap: 2px;
   padding: 8px 0;
-  border-bottom: 1px dashed var(--grid);
+  border-bottom: 1px dashed var(--fio-forte);
   font-size: var(--text-sm);
 }
 .romaneio li span {
-  color: var(--ink-2);
+  color: var(--tinta-2);
 }
 .romaneio .btn {
   width: 100%;
 }
 .render-progress {
   height: 8px;
-  background: var(--mat);
+  background: var(--fundo);
   overflow: hidden;
 }
 .render-progress span {
@@ -177,7 +177,7 @@
 .render-status {
   min-height: 0;
   font-size: 13px;
-  color: var(--ink-2);
+  color: var(--tinta-2);
 }
 .render-status:empty {
   display: none;
@@ -193,14 +193,14 @@
   font-style: normal;
   background: repeating-linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.2) 0 2px,
-    rgba(13, 17, 20, 0.3) 2px 9px
+    color-mix(in srgb, var(--superficie) 20%, transparent) 0 2px,
+    color-mix(in srgb, var(--palco) 30%, transparent) 2px 9px
   );
 }
 .safe u {
   display: block;
   text-decoration: none;
-  background: var(--sheet);
+  background: var(--superficie);
 }
 .safe-top {
   left: 0;
@@ -237,7 +237,7 @@
 .safe-bottom u {
   height: 5px;
   width: 62%;
-  border-radius: 3px;
+  border-radius: var(--r-controle);
 }
 .safe-bottom u + u {
   width: 44%;
@@ -255,7 +255,7 @@
   color: #fff;
 }
 .cap--caixa {
-  background: rgba(13, 17, 20, 0.9);
+  background: color-mix(in srgb, var(--palco) 90%, transparent);
   padding: 3px;
 }
 .cap--palavra {
@@ -265,7 +265,7 @@
 }
 .cap--palavra mark {
   background: #ffd23f;
-  color: var(--monitor);
+  color: var(--palco);
   text-shadow: none;
   padding: 0 2px;
 }
@@ -281,7 +281,7 @@
   height: 44px;
   border: 0;
   border-radius: 50%;
-  background: rgba(13, 17, 20, 0.85);
+  background: color-mix(in srgb, var(--palco) 85%, transparent);
   cursor: pointer;
   z-index: 3;
 }
@@ -319,10 +319,10 @@
   color: #fff;
   font-size: 17px;
   font-weight: 600;
-  border-radius: 2px;
+  border-radius: var(--r-controle);
 }
 .sample.cap--caixa {
-  background: var(--monitor);
+  background: var(--palco);
   padding: 0;
 }
 .sample.cap--contorno {
@@ -380,21 +380,4 @@
   .opts--swatch {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-}
-
-/* clean-ux B2: drawer de ajustes de exportacao (ancorado a direita) */
-.drawer-backdrop {
-  justify-content: flex-end;
-  padding: 0;
-}
-.drawer-box {
-  width: min(380px, 94vw);
-  height: 100dvh;
-  overflow-y: auto;
-  background: var(--sheet);
-  border-left: 1.5px solid var(--ink-2);
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
 }

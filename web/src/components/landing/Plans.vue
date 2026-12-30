@@ -31,9 +31,7 @@
             ><span class="plan-ruler-lbl tabular">{{ p.minutes }} min</span>
           </div>
           <div class="plan-price tabular">{{ brl(p.priceCents).replace(',00', '') }}</div>
-          <RouterLink class="btn btn-secondary" :to="`/cadastro?plano=${p.id}`"
-            >Escolher {{ p.name }}</RouterLink
-          >
+          <RouterLink class="btn" :to="`/cadastro?plano=${p.id}`">Escolher {{ p.name }}</RouterLink>
         </li>
       </ul>
       <div class="plan-sim" aria-label="Simulador de formas de pagamento">

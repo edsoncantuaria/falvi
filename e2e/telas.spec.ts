@@ -57,23 +57,54 @@ for (const width of WIDTHS) {
   });
 }
 
-test('no celular o miolo termina onde a barra de abas começa e a fiada ativa fica acima da barra', async () => {
+test('no celular o miolo começa abaixo da barra superior e a fiada ativa fica acima da barra de decisão', async () => {
   const page = await seeded.context.newPage();
   await page.setViewportSize({ width: 390, height: 844 });
   for (const name of ['projetos', 'bancada', 'lote', 'conta']) {
     const screen = SCREENS.find((s) => s.name === name);
     if (!screen) throw new Error(`tela desconhecida: ${name}`);
     await openScreen(page, screen);
+    await expect(page.locator('.tabbar'), 'barra inferior removida').toHaveCount(0);
+    const top = await page.locator('.topo').boundingBox();
+    const start = await page.locator('#app-main .app-view').first().boundingBox();
+    expect(top && start && start.y >= top.y + top.height - 0.5, `${name}: conteúdo sob a barra`).toBe(true);
+    for (const tab of await page.locator('.aba').all())
+      expect((await tab.boundingBox())?.height, `${name}: aba baixa`).toBeGreaterThanOrEqual(43.5);
+    await expect(page.locator('.abas').getByRole('link', { name: 'Conta' })).toHaveCount(0);
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
     const main = await page.locator('#app-main .app-view').first().boundingBox();
-    const bar = await page.locator('.tabbar').boundingBox();
-    expect(main && bar && main.y + main.height <= bar.y + 0.5, `${name}: conteúdo sob a barra`).toBe(true);
-    expect(bar && bar.y + bar.height <= 844.5, `${name}: barra cortada`).toBe(true);
+    expect(main && main.y + main.height <= 844.5, `${name}: fim do conteúdo cortado`).toBe(true);
     if (name !== 'bancada') continue;
     const words = await page.locator('.fiada.is-first .fiada-words').boundingBox();
     const dock = await page.locator('.dock').boundingBox();
     expect(words && dock && words.y + words.height <= dock.y, 'fiada ativa sob a barra').toBe(true);
   }
+  await page.close();
+});
+
+test('landing segue a ordem das seções e o modal trava o scroll do fundo', async ({ browser, baseURL }) => {
+  const visitor = await browser.newContext({ baseURL, locale: 'pt-BR' });
+  const landing = await visitor.newPage();
+  await landing.goto('/');
+  await expect(landing.locator('main h2')).toHaveText([
+    'Folha de decupagem',
+    'Como a regra decide.',
+    'O que sai de um lote.',
+    'Faz e não faz.',
+    /Pacotes por minutos/,
+    'Perguntas diretas.',
+  ]);
+  await landing.locator('.folha-linha').nth(2).click();
+  await expect(landing.getByText('Saída 9:16 · C03')).toBeVisible();
+  await visitor.close();
+
+  const page = await seeded.context.newPage();
+  await page.goto('/app/projetos');
+  await page.getByRole('button', { name: 'Enviar vídeo' }).click();
+  await expect(page.locator('body')).toHaveCSS('overflow', 'hidden');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');
+  await expect(page.getByRole('button', { name: 'Enviar vídeo' })).toBeFocused();
   await page.close();
 });
 

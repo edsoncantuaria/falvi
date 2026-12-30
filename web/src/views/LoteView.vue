@@ -110,42 +110,23 @@
       </div>
     </div>
 
-    <Teleport to="body">
-      <div
-        v-if="ajustesOpen"
-        class="modal-backdrop is-open drawer-backdrop"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="ajustes-title"
-        @mousedown.self="ajustesOpen = false"
-        @keydown="onDrawerKey"
-      >
-        <div class="drawer-box">
-          <div class="modal-head">
-            <h2 id="ajustes-title" class="modal-title">Ajustes de exportação</h2>
-            <button
-              type="button"
-              class="btn btn-ghost btn-icon"
-              aria-label="Fechar"
-              @click="ajustesOpen = false"
-            >
-              <X :size="18" aria-hidden="true" />
-            </button>
-          </div>
-          <Ajustes
-            v-model:style="settings.style"
-            v-model:zone="settings.zone"
-            v-model:guide="settings.guide"
-            v-model:fps="settings.fps"
-          />
-          <div class="modal-actions">
-            <button type="button" class="btn btn-primary" @click="ajustesOpen = false">
-              Aplicar ajustes
-            </button>
-          </div>
-        </div>
+    <ModalDialog
+      :open="ajustesOpen"
+      title="Ajustes de exportação"
+      title-id="ajustes-title"
+      top
+      @close="ajustesOpen = false"
+    >
+      <Ajustes
+        v-model:style="settings.style"
+        v-model:zone="settings.zone"
+        v-model:guide="settings.guide"
+        v-model:fps="settings.fps"
+      />
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary" @click="ajustesOpen = false">Aplicar ajustes</button>
       </div>
-    </Teleport>
+    </ModalDialog>
 
     <ModalDialog
       :open="cliOpen"
@@ -167,7 +148,6 @@
 </template>
 
 <script setup lang="ts">
-import { X } from 'lucide-vue-next';
 import { computed, onMounted, reactive, ref, watch } from 'vue';
 import { useRouter } from 'vue-router';
 import type { CaptionStyle, SafeZone } from '@shared/types.ts';
@@ -201,10 +181,6 @@ const reviewUrl = ref('');
 const reviewActive = ref(false);
 const cliOpen = ref(false);
 const ajustesOpen = ref(false);
-
-function onDrawerKey(e: KeyboardEvent): void {
-  if (e.key === 'Escape') ajustesOpen.value = false;
-}
 
 const projectId = computed(() => project.value?.id);
 const { job, running, percent, load, start, retry, cancel, resume } = useRenderJob(projectId);

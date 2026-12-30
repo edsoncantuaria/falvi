@@ -13,7 +13,7 @@
         <a href="#conta-equipe" @click.prevent="goto('conta-equipe')">Equipe</a>
         <a href="#conta-recibos" @click.prevent="goto('conta-recibos')">Recibos</a>
         <MenuButton v-if="isOwner" label="Opções da conta" trigger-class="btn btn-secondary btn-sm">
-          <template #trigger>Opções da conta <ChevronDown :size="14" aria-hidden="true" /></template>
+          <template #trigger>Opções da conta <Icon name="chevron-down" /></template>
           <button type="button" class="menu-item menu-item--danger" role="menuitem" @click="deleteAccount">
             Apagar conta
           </button>
@@ -47,6 +47,7 @@
       <Checkout
         v-if="isOwner"
         :enabled="state.paymentsEnabled"
+        :test-mode="state.pagamentoTeste"
         :open-balance="openBalance"
         @goto="goto"
         @minutes="add = $event"
@@ -61,6 +62,13 @@
       @receipt="showReceipt = $event"
       @pay="payRest"
       @cancel="cancelOrder"
+    />
+
+    <TestPaymentDialog
+      :open="Boolean(testCharge)"
+      :pix="Boolean(testCharge?.how.includes('Pix'))"
+      @close="testCharge = null"
+      @proceed="proceedCharge"
     />
 
     <ModalDialog
@@ -95,7 +103,7 @@
 </template>
 
 <script setup lang="ts">
-import { ChevronDown } from 'lucide-vue-next';
+import Icon from '../components/ui/Icon.vue';
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import type { MinutesBalance, Receipt } from '@shared/types.ts';
@@ -104,6 +112,7 @@ import Checkout from '../components/conta/Checkout.vue';
 import Receipts from '../components/conta/Receipts.vue';
 import Ruler from '../components/conta/Ruler.vue';
 import Team from '../components/conta/Team.vue';
+import TestPaymentDialog from '../components/conta/TestPaymentDialog.vue';
 import InfoPopover from '../components/ui/InfoPopover.vue';
 import MenuButton from '../components/ui/MenuButton.vue';
 import ModalDialog from '../components/ui/ModalDialog.vue';
@@ -117,6 +126,7 @@ interface BillingState {
   balance: MinutesBalance;
   receipts: Receipt[];
   paymentsEnabled: boolean;
+  pagamentoTeste: boolean;
 }
 
 const route = useRoute();
@@ -126,6 +136,7 @@ const error = ref('');
 const add = ref(0);
 const waiting = ref('');
 const showReceipt = ref<Receipt | null>(null);
+const testCharge = ref<Receipt | null>(null);
 let poll: ReturnType<typeof setTimeout> | null = null;
 
 const isOwner = computed(() => session.me?.role === 'Dona');
@@ -171,20 +182,30 @@ async function watchPayment(id: string, tries = 0): Promise<void> {
   else waiting.value = 'O provedor ainda não confirmou o pagamento';
 }
 
+function proceedCharge(): void {
+  const r = testCharge.value;
+  testCharge.value = null;
+  if (r) void openCharge(r);
+}
+
+async function openCharge(r: Receipt): Promise<void> {
+  try {
+    const { url } = await api<{ url: string }>('POST', `/billing/payments/${r.id}/charge`);
+    window.location.assign(url);
+  } catch (e) {
+    showToast(e instanceof ApiError ? e.message : 'Não foi possível abrir o pagamento.', 'err');
+  }
+}
+
 function payRest(r: Receipt): void {
+  // na demonstração, o aviso com os cartões de teste já é a confirmação
+  if (state.value?.pagamentoTeste) return void (testCharge.value = r);
   confirmDialog({
     title: 'Pagar o restante agora?',
     message: `${r.what}: ${brl(r.cents)}. O recibo é emitido após a confirmação do provedor.`,
     confirmLabel: `Pagar ${brl(r.cents)}`,
     danger: false,
-    onConfirm: async () => {
-      try {
-        const { url } = await api<{ url: string }>('POST', `/billing/payments/${r.id}/charge`);
-        window.location.assign(url);
-      } catch (e) {
-        showToast(e instanceof ApiError ? e.message : 'Não foi possível abrir o pagamento.', 'err');
-      }
-    },
+    onConfirm: () => openCharge(r),
   });
 }
 

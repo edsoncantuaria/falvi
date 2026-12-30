@@ -42,6 +42,7 @@
       </button>
     </div>
   </form>
+  <TestPaymentDialog :open="notice" :pix="method === 'pix'" @close="notice = false" @proceed="proceed" />
 </template>
 
 <script setup lang="ts">
@@ -50,11 +51,12 @@ import { MAX_INSTALLMENTS, MIN_INSTALLMENTS, PLANS, quoteOrder } from '@shared/l
 import type { PayMethod, PlanId } from '@shared/types.ts';
 import { api, ApiError } from '../../api/http.ts';
 import { brl } from '../../lib/format.ts';
+import TestPaymentDialog from './TestPaymentDialog.vue';
 import ChoiceGroup, { type ChoiceOption } from '../ui/ChoiceGroup.vue';
 import SelectBox from '../ui/SelectBox.vue';
 import ToggleControl from '../ui/ToggleControl.vue';
 
-defineProps<{ enabled: boolean; openBalance: string }>();
+const props = defineProps<{ enabled: boolean; openBalance: string; testMode: boolean }>();
 const emit = defineEmits<{ goto: [id: string]; minutes: [add: number] }>();
 
 const PLAN_OPTIONS: ChoiceOption[] = Object.values(PLANS).map((p) => ({
@@ -110,7 +112,20 @@ const cta = computed(
 
 watch(def, (d) => emit('minutes', d.minutes), { immediate: true });
 
-async function submit(): Promise<void> {
+const notice = ref(false);
+
+/** Na demonstração, o aviso vem antes: cancelar não cria cobrança nem sai da página. */
+function submit(): void {
+  if (props.testMode) notice.value = true;
+  else void openCheckout();
+}
+
+function proceed(): void {
+  notice.value = false;
+  void openCheckout();
+}
+
+async function openCheckout(): Promise<void> {
   failure.value = '';
   busy.value = true;
   try {

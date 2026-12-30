@@ -10,27 +10,30 @@
       @click="toggle"
       @keydown.down.prevent="show"
     >
-      <span class="sel-text">{{ current?.label }}</span><i aria-hidden="true"></i>
+      <span class="sel-text">{{ current?.label }}</span><Icon name="chevron-down" />
     </button>
-    <ul class="sel-list" role="listbox" :aria-labelledby="labelledby" @keydown="onKey">
-      <li
-        v-for="o in options"
-        :key="o.value"
-        ref="items"
-        role="option"
-        tabindex="-1"
-        :data-value="o.value"
-        :aria-selected="o.value === modelValue"
-        @click="pick(o.value)"
-      >
-        {{ o.label }}
-      </li>
-    </ul>
+    <Transition name="pop">
+      <ul v-show="open" class="sel-list" role="listbox" :aria-labelledby="labelledby" @keydown="onKey">
+        <li
+          v-for="o in options"
+          :key="o.value"
+          ref="items"
+          role="option"
+          tabindex="-1"
+          :data-value="o.value"
+          :aria-selected="o.value === modelValue"
+          @click="pick(o.value)"
+        >
+          {{ o.label }}
+        </li>
+      </ul>
+    </Transition>
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
+import Icon from './Icon.vue';
 import type { ChoiceOption } from './ChoiceGroup.vue';
 
 const props = defineProps<{ modelValue: string; options: ChoiceOption[]; labelledby: string }>();

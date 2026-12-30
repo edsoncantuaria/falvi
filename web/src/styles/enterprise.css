@@ -1,229 +1,82 @@
-/* Base densa do app (13px, alvos de toque preservados). Cores e fontes vêm de tokens.css. */
-body {
-  font-size: 13px;
-  line-height: 1.45;
-  background: var(--mat-deep);
-  color: var(--ink);
-}
-
-h1 {
-  font-size: 17px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
-
-h2 {
-  font-size: 14px;
-  font-weight: 600;
-}
-
-h3,
-h4 {
-  font-size: 13px;
-  font-weight: 600;
-}
-
-b,
-strong {
-  font-weight: 600;
-}
+/* Densidade do app; botões, campos, status e toast ficam em components.css. */
 
 .sheet,
 .panel {
-  background: var(--sheet);
-  border: 1px solid var(--grid);
-  border-radius: 6px;
+  background: var(--superficie);
+  border: 1px solid var(--fio-forte);
+  border-radius: var(--r-controle);
   box-shadow: none;
-}
-
-.btn {
-  min-height: 34px;
-  padding: 0 12px;
-  border: 1px solid var(--grid);
-  border-radius: 6px;
-  background: var(--sheet);
-  color: var(--ink);
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.btn:hover:not(:disabled) {
-  background: var(--mat-deep);
-  transform: none;
-}
-
-.btn:active:not(:disabled) {
-  transform: none;
-}
-
-.btn-primary {
-  background: var(--cut);
-  border-color: var(--cut);
-  color: var(--on-cut);
-  font-weight: 600;
-}
-
-.btn-primary:hover:not(:disabled) {
-  background: var(--cut-press);
-  border-color: var(--cut-press);
-}
-
-.btn-secondary {
-  background: var(--sheet);
-  border-color: var(--grid);
-}
-
-.btn-ghost:hover:not(:disabled) {
-  background: var(--sheet-tint);
-  border-color: transparent;
-}
-
-.btn-danger {
-  background: var(--sheet);
-  border-color: var(--grid);
-  color: var(--err-text);
-}
-
-.btn-danger:hover:not(:disabled) {
-  background: var(--mat-deep);
-}
-
-.btn-sm {
-  min-height: 32px;
-  padding: 0 10px;
-}
-
-.btn-icon {
-  min-width: 34px;
-  min-height: 34px;
-}
-
-.btn svg {
-  width: 16px;
-  height: 16px;
-}
-
-.cut-chip {
-  min-height: 22px;
-  padding: 2px 7px;
-  border: 1px solid var(--grid);
-  border-left: 2px solid var(--grid);
-  border-radius: 4px;
-  background: var(--mat-deep);
-  color: var(--ink-2);
-  font-size: 11px;
-  font-weight: 500;
-}
-
-.cut-chip--ok {
-  border-left-color: var(--ok);
-  color: var(--ok);
-  background: var(--sheet);
-}
-
-.cut-chip--warn {
-  border-left-color: var(--warn);
-  color: var(--warn);
-  background: var(--sheet);
-}
-
-.cut-chip--active {
-  border-left-color: var(--cut);
-  color: var(--cut-text);
-  background: var(--sheet);
-}
-
-.cut-chip--err {
-  border-left-color: var(--err-text);
-  color: var(--err-text);
-  background: var(--sheet);
-}
-
-input,
-textarea,
-select {
-  font-size: 13px;
-}
-
-.view-header h1 {
-  font-size: 17px;
 }
 
 .view-sub {
   font-size: 13px;
-  color: var(--ink-2);
+  color: var(--tinta-2);
 }
 
 .panel h2 {
   font-size: 14px;
 }
-
-/* landing: tapete de corte azul com grade (tokens da landing.css) */
-
-/* inspetor / bancada: chrome azul profundo, monitor preto */
 .player,
 .review-cut,
 .fiada {
-  border-color: var(--grid);
+  border-color: var(--fio-forte);
 }
 
 .screen figcaption {
-  color: var(--ink-2);
+  color: var(--tinta-2);
   font-size: 12px;
 }
 
 .play-btn {
-  background: var(--monitor);
-  color: var(--sheet);
-  border-radius: 6px;
+  background: var(--palco);
+  color: var(--superficie);
+  border-radius: var(--r-controle);
 }
 
 .pos-btn {
-  background: var(--sheet);
-  border: 1px solid var(--grid);
-  border-radius: 6px;
-  color: var(--ink);
+  background: var(--superficie);
+  border: 1px solid var(--fio-forte);
+  border-radius: var(--r-controle);
+  color: var(--tinta);
   font-weight: 500;
   min-height: 34px;
 }
 
 .crop-frame {
-  border-color: var(--cut);
-}
-
-.blade-line {
-  background: var(--cut);
+  border-color: var(--acento);
 }
 
 .fiada-cut {
-  border-block: 2px solid var(--cut);
+  border-block: 2px solid var(--acento);
   background: transparent;
 }
 
 .fiada-cut.has-in {
-  border-left: 2px solid var(--cut);
+  border-left: 2px solid var(--acento);
 }
 
 .fiada-cut.has-out {
-  border-right: 2px solid var(--cut);
+  border-right: 2px solid var(--acento);
 }
 
 .trim i {
   width: 6px;
-  background: var(--cut);
-  border-radius: 2px;
+  background: var(--acento);
+  border-radius: var(--r-controle);
 }
 
 .word.is-now,
 .word.is-in.is-now,
 .word.is-end.is-now {
-  background: var(--sheet-tint);
-  color: var(--ink);
-  box-shadow: inset 0 -2px 0 var(--cut);
+  background: var(--superficie-sutil);
+  color: var(--tinta);
+  box-shadow: inset 0 -2px 0 var(--acento);
 }
 
-.word:hover {
-  background: var(--mat-deep);
+@media (hover: hover) and (pointer: fine) {
+  .word:hover {
+    background: var(--superficie-sutil);
+  }
 }
 
 .fiada-words {
@@ -231,11 +84,11 @@ select {
 }
 
 .flag {
-  background: var(--sheet);
-  color: var(--cut-text);
-  border: 1px solid var(--grid);
-  border-left: 2px solid var(--cut);
-  border-radius: 4px;
+  background: var(--superficie);
+  color: var(--acento);
+  border: 1px solid var(--fio-forte);
+  border-left: 2px solid var(--acento);
+  border-radius: var(--r-controle);
   font-size: 11px;
   font-weight: 600;
   line-height: 20px;
@@ -243,15 +96,15 @@ select {
 
 .quebra-bar {
   height: 8px;
-  background: repeating-linear-gradient(135deg, var(--grid) 0 2px, transparent 2px 5px);
+  background: repeating-linear-gradient(135deg, var(--fio-forte) 0 2px, transparent 2px 5px);
 }
 
 .cut-tab {
   min-height: 36px;
-  border-bottom: 2px solid var(--grid);
-  background: var(--sheet);
+  border-bottom: 2px solid var(--fio-forte);
+  background: var(--superficie);
   font-weight: 600;
-  border-radius: 6px 6px 0 0;
+  border-radius: var(--r-controle) var(--r-controle) 0 0;
 }
 
 .cut-tab--aprovado {
@@ -259,41 +112,41 @@ select {
 }
 
 .cut-tab--descartado {
-  border-bottom-color: var(--err-text);
+  border-bottom-color: var(--falha);
 }
 
 .cut-tab[aria-pressed='true'] {
-  background: var(--sheet-tint);
-  color: var(--ink);
-  box-shadow: inset 0 -2px 0 var(--cut);
+  background: var(--superficie-sutil);
+  color: var(--tinta);
+  box-shadow: inset 0 -2px 0 var(--acento);
 }
 
 .clip-out-caption,
 .crop-caption {
-  background: rgba(13, 17, 20, 0.9);
-  color: var(--mon-ink);
+  background: color-mix(in srgb, var(--palco) 90%, transparent);
+  color: var(--palco-tinta);
   font-weight: 500;
 }
 
 .clip-out-caption mark {
   background: transparent;
-  color: var(--cut-text-on-monitor);
-  box-shadow: inset 0 -2px 0 var(--cut-text);
+  color: var(--acento-suave);
+  box-shadow: inset 0 -2px 0 var(--acento);
 }
 
 .cut-map {
   height: 28px;
-  background-color: var(--mat-deep);
+  background-color: var(--superficie-sutil);
 }
 
 .cut-map span {
   top: 10px;
   height: 8px;
-  background: var(--grid);
+  background: var(--fio-forte);
 }
 
 .cut-map span.is-ok {
-  background: var(--cut);
+  background: var(--acento);
 }
 
 .reel-title {
@@ -302,38 +155,15 @@ select {
 }
 
 .proc-step {
-  background: var(--mat-deep);
-  border-bottom: 2px solid var(--grid);
+  background: var(--superficie-sutil);
+  border-bottom: 2px solid var(--fio-forte);
 }
-
-/* alvos de toque de 44px (regra do proprio e2e de telas) */
-.btn,
-.btn-sm,
 .pos-btn,
 .cut-tab,
 .menu-item {
   min-height: 44px;
 }
 
-.btn-icon {
-  min-width: 44px;
-  width: 44px;
-  height: 44px;
-}
-
-.skip-link {
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-}
-
-input,
-select,
-textarea {
-  min-height: 44px;
-}
-
-.input,
 .tog,
 .opt,
 .sel-btn {
@@ -341,26 +171,14 @@ textarea {
   height: auto;
 }
 
-/* clean-ux: busca expansível, legenda inline, texto original sob demanda, toast acionável */
-.btn {
-  border-bottom-width: 1px;
-}
-
 .pos-btn {
   border-bottom-width: 1px;
-}
-
-.input:focus,
-.select:focus,
-.textarea:focus {
-  border-color: var(--cut);
-  box-shadow: 0 0 0 2px rgba(232, 106, 23, 0.35);
 }
 
 .info-popover,
 .menu-list,
 .sel-list {
-  border: 1px solid var(--grid);
+  border: 1px solid var(--fio-forte);
   box-shadow: none;
 }
 
@@ -378,34 +196,34 @@ textarea {
 }
 
 .fiada {
-  border-bottom: 1px solid var(--sheet-tint);
+  border-bottom: 1px solid var(--superficie-sutil);
 }
 
 .fiada-thumb i {
-  border-color: var(--cut);
-  background: rgba(232, 106, 23, 0.18);
+  border-color: var(--acento);
+  background: color-mix(in srgb, var(--acento) 18%, transparent);
 }
 
 .fiada-original {
   margin: 4px 0 2px;
   padding: 4px 8px;
-  border-left: 2px solid var(--grid);
-  background: var(--mat-deep);
-  color: var(--ink-2);
+  border-left: 2px solid var(--fio-forte);
+  background: var(--superficie-sutil);
+  color: var(--tinta-2);
   font-size: 12px;
   line-height: 1.4;
 }
 
 .fiada-original span {
   font-weight: 600;
-  color: var(--ink);
+  color: var(--tinta);
 }
 
 .cue-inline-input {
   min-height: 56px;
   padding: 8px 10px;
-  border: 1px solid var(--grid);
-  border-radius: 6px;
+  border: 1px solid var(--fio-forte);
+  border-radius: var(--r-controle);
   font-size: 13px;
   line-height: 1.45;
 }
@@ -427,26 +245,26 @@ textarea {
 .search-wrap--expanded .input {
   padding-left: 34px;
   padding-right: 44px;
-  border: 1px solid var(--grid);
+  border: 1px solid var(--fio-forte);
 }
 
 .search-close-btn {
   position: absolute;
   right: 0;
   top: 0;
-  color: var(--ink-2);
+  color: var(--tinta-2);
 }
 
 .original-toggle {
-  color: var(--ink-2);
+  color: var(--tinta-2);
   border-color: transparent;
 }
 
 .original-toggle.is-active {
-  background: var(--sheet-tint);
-  border-color: var(--grid);
-  color: var(--ink);
-  box-shadow: inset 2px 0 0 var(--cut);
+  background: var(--superficie-sutil);
+  border-color: var(--fio-forte);
+  color: var(--tinta);
+  box-shadow: inset 2px 0 0 var(--acento);
 }
 
 .romaneio-secondary {
@@ -466,39 +284,4 @@ textarea {
 .lane-action {
   margin-top: 10px;
   align-self: flex-start;
-}
-
-.toast {
-  background: var(--monitor);
-  color: var(--sheet);
-  border: 1px solid var(--monitor);
-  border-left: 3px solid var(--ok);
-  border-radius: 6px;
-  box-shadow: none;
-}
-
-.toast--warn {
-  border-left-color: var(--warn);
-}
-
-.toast--err {
-  border-left-color: var(--err-text);
-}
-
-.toast-action {
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0 10px;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 6px;
-  background: transparent;
-  color: var(--sheet);
-  font-size: 12px;
-  font-weight: 500;
-  cursor: pointer;
-  white-space: nowrap;
-}
-
-.toast-action:hover {
-  background: rgba(255, 255, 255, 0.12);
 }

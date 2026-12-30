@@ -2,8 +2,8 @@ import { createApp } from 'vue';
 import App from './App.vue';
 import { vTip } from './lib/tooltip.ts';
 import { router } from './router.ts';
-import '@fontsource-variable/onest';
-import '@fontsource-variable/martian-mono';
+import '@fontsource-variable/red-hat-display';
+import '@fontsource-variable/red-hat-text';
 import './styles/tokens.css';
 import './styles/components.css';
 import './styles/landing.css';
@@ -18,6 +18,6 @@ import './styles/conta.css';
 import './styles/auth.css';
 import './styles/extra.css';
 import './styles/status.css';
+import './styles/enterprise.css';
 
 createApp(App).directive('tip', vTip).use(router).mount('#app');
-import './styles/enterprise.css';
