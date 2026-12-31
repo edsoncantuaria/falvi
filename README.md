@@ -8,7 +8,7 @@
 <p align="center"><b>English</b> · <a href="README.pt-BR.md">Português</a> · <a href="README.es.md">Español</a></p>
 <p align="center">
   <img src="https://github.com/edsoncantuaria/falvi/actions/workflows/ci.yml/badge.svg" alt="CI">
-  <img src="https://img.shields.io/badge/license-MIT-4B33F0" alt="MIT">
+  <img src="https://img.shields.io/badge/license-MIT-0B4F6C" alt="MIT">
 </p>
 
 > [!IMPORTANT]
